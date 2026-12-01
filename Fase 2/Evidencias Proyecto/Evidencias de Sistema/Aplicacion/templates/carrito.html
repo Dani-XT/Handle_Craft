@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi carrito | Handle Kraft</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --cream-2:#f1ede8;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#727272;
+    --white:#fff;
+    --border:#e6e2dd;
+    --green:#18794e;
+    --red:#b42318;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#fff;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* BARRA SUPERIOR */
+
+.top-strip{
+    min-height:34px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:.78rem;
+    display:flex;
+    align-items:center;
+}
+
+.top-strip .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.top-strip-left,
+.top-strip-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.top-separator{
+    width:1px;
+    height:13px;
+    background:rgba(255,255,255,.45);
+}
+
+/* NAVBAR */
+
+.main-navbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1050;
+}
+
+.navbar-inner{
+    min-height:74px;
+    display:flex;
+    align-items:center;
+    gap:34px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--dark);
+    flex-shrink:0;
+}
+
+.brand:hover{
+    color:var(--dark);
+}
+
+.brand-mark{
+    color:var(--kraft);
+    font-size:1.65rem;
+    line-height:1;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    letter-spacing:-4px;
+    width:39px;
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+}
+
+.brand-name{
+    font-size:1.08rem;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+
+.brand-subtitle{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:.52rem;
+    text-transform:uppercase;
+    letter-spacing:.26em;
+}
+
+.desktop-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+    flex:1;
+}
+
+.desktop-nav a{
+    color:#333;
+    font-size:.9rem;
+    position:relative;
+    padding:27px 0 25px;
+}
+
+.desktop-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:18px;
+    height:2px;
+    background:var(--kraft);
+    transform:scaleX(0);
+    transition:.2s ease;
+}
+
+.desktop-nav a:hover::after{
+    transform:scaleX(1);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.nav-icon,
+.nav-icon-button{
+    width:41px;
+    height:41px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:transparent;
+    color:#111;
+    border-radius:8px;
+    font-size:1.22rem;
+    transition:.15s ease;
+}
+
+.nav-icon:hover,
+.nav-icon-button:hover,
+.nav-icon.active{
+    background:var(--cream);
+    color:var(--kraft-dark);
+}
+
+.account-dropdown .dropdown-menu{
+    min-width:230px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px;
+    box-shadow:0 12px 32px rgba(0,0,0,.09);
+}
+
+.account-dropdown .dropdown-item{
+    border-radius:6px;
+    padding:10px 12px;
+    font-size:.9rem;
+}
+
+.account-dropdown .dropdown-item:active{
+    background:var(--kraft);
+}
+
+.account-name{
+    padding:10px 12px;
+}
+
+.account-name strong{
+    display:block;
+}
+
+.account-name small{
+    display:block;
+    color:var(--muted);
+    margin-top:3px;
+    max-width:190px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.mobile-menu-button{
+    display:none;
+}
+
+/* CABECERA */
+
+.cart-header{
+    padding:42px 0 28px;
+}
+
+.cart-eyebrow{
+    color:var(--kraft-dark);
+    font-size:.73rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    margin-bottom:7px;
+}
+
+.cart-title{
+    color:#111;
+    font-size:clamp(2.1rem,3vw,3rem);
+    font-weight:800;
+    letter-spacing:-.04em;
+    margin:0;
+}
+
+.cart-description{
+    color:var(--muted);
+    font-size:.92rem;
+    margin-top:8px;
+    margin-bottom:0;
+}
+
+/* CONTENIDO */
+
+.cart-main{
+    padding:0 0 70px;
+}
+
+.cart-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 355px;
+    gap:50px;
+    align-items:start;
+}
+
+/* PRODUCTOS */
+
+.cart-products-header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:17px;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-products-title{
+    font-size:1.05rem;
+    font-weight:750;
+    color:#1a1a1a;
+    margin:0;
+}
+
+.cart-products-count{
+    color:var(--muted);
+    font-size:.8rem;
+}
+
+.cart-item{
+    display:grid;
+    grid-template-columns:105px minmax(0,1fr) auto;
+    gap:22px;
+    padding:26px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.product-image-link{
+    display:block;
+    width:105px;
+    height:105px;
+    background:#f4f1ed;
+    overflow:hidden;
+}
+
+.product-image{
+    width:105px;
+    height:105px;
+    object-fit:cover;
+    display:block;
+}
+
+.product-placeholder{
+    width:105px;
+    height:105px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f4f1ed;
+    color:#aaa;
+    font-size:1.4rem;
+}
+
+.product-main-info{
+    min-width:0;
+}
+
+.product-name{
+    color:#171717;
+    font-size:1rem;
+    font-weight:750;
+    line-height:1.35;
+}
+
+.product-name:hover{
+    color:var(--kraft-dark);
+}
+
+.variant-text{
+    color:var(--muted);
+    font-size:.78rem;
+    margin-top:6px;
+    line-height:1.5;
+}
+
+.product-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:10px;
+}
+
+.product-tag{
+    display:inline-flex;
+    align-items:center;
+    min-height:23px;
+    padding:3px 8px;
+    border:1px solid var(--border);
+    color:#666;
+    font-size:.67rem;
+    font-weight:650;
+}
+
+.product-tag.personalized{
+    color:var(--kraft-dark);
+    border-color:#d8c2ad;
+    background:#faf5ef;
+}
+
+/* PERSONALIZACIÓN */
+
+.personalization-details{
+    margin-top:15px;
+    padding:14px 0 2px;
+    border-top:1px solid var(--border);
+}
+
+.personalization-content{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+}
+
+.personalization-logo{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+    border:1px solid var(--border);
+    background:#fff;
+}
+
+.personalization-label{
+    color:#8a8a8a;
+    font-size:.67rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:3px;
+}
+
+.personalization-observation{
+    color:#555;
+    font-size:.78rem;
+    line-height:1.45;
+}
+
+/* CONTROLES DEL PRODUCTO */
+
+.item-actions{
+    min-width:180px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+}
+
+.item-price-label{
+    color:#8a8a8a;
+    font-size:.69rem;
+}
+
+.item-price{
+    color:#1b1b1b;
+    font-size:.88rem;
+    font-weight:700;
+}
+
+.item-subtotal{
+    color:#171717;
+    font-size:1.02rem;
+    font-weight:800;
+    margin-top:11px;
+}
+
+.quantity-control{
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.quantity-label{
+    color:#777;
+    font-size:.72rem;
+}
+
+.quantity-input{
+    width:82px;
+    height:38px;
+    border:1px solid #d8d3cd;
+    border-radius:4px;
+    text-align:center;
+    padding:5px 8px;
+}
+
+.quantity-input:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .15rem rgba(169,119,71,.12);
+    outline:none;
+}
+
+.remove-button{
+    margin-top:12px;
+    border:0;
+    background:transparent;
+    color:#a24238;
+    font-size:.76rem;
+    padding:0;
+}
+
+.remove-button:hover{
+    color:#7d1f18;
+    text-decoration:underline;
+}
+
+/* ACCIONES DEL CARRITO */
+
+.cart-actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding-top:22px;
+}
+
+.cart-secondary-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.text-action{
+    border:0;
+    background:transparent;
+    padding:0;
+    color:#555;
+    font-size:.8rem;
+}
+
+.text-action:hover{
+    color:var(--kraft-dark);
+    text-decoration:underline;
+}
+
+.text-action.danger{
+    color:#a24238;
+}
+
+.text-action.danger:hover{
+    color:#7d1f18;
+}
+
+.btn-outline-kraft{
+    border:1px solid var(--kraft-dark);
+    background:#fff;
+    color:#222;
+    border-radius:5px;
+    padding:.64rem 1rem;
+    font-size:.84rem;
+    font-weight:650;
+}
+
+.btn-outline-kraft:hover{
+    background:var(--kraft-dark);
+    color:#fff;
+}
+
+/* RESUMEN */
+
+.summary{
+    position:sticky;
+    top:108px;
+    background:var(--cream);
+    padding:27px;
+}
+
+.summary-title{
+    color:#171717;
+    font-size:1.1rem;
+    font-weight:800;
+    margin-bottom:24px;
+}
+
+.summary-line{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:14px;
+    font-size:.84rem;
+}
+
+.summary-line span:first-child{
+    color:var(--muted);
+}
+
+.summary-line strong,
+.summary-line span:last-child{
+    text-align:right;
+}
+
+.summary-shipping{
+    font-size:.75rem;
+    color:#777;
+}
+
+.summary-total{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    border-top:1px solid #d8d2cb;
+    padding-top:20px;
+    margin-top:20px;
+}
+
+.summary-total-label{
+    color:#222;
+    font-size:.88rem;
+    font-weight:700;
+}
+
+.summary-total-value{
+    color:#111;
+    font-size:1.45rem;
+    font-weight:800;
+}
+
+.btn-kraft{
+    background:var(--kraft);
+    border:1px solid var(--kraft);
+    color:#fff;
+    border-radius:6px;
+    font-weight:700;
+}
+
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+
+.checkout-button{
+    min-height:51px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:25px;
+}
+
+.continue-shopping{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    color:#555;
+    font-size:.8rem;
+}
+
+.continue-shopping:hover{
+    color:var(--kraft-dark);
+}
+
+.summary-note{
+    border-top:1px solid #ddd7d0;
+    padding-top:17px;
+    margin-top:22px;
+    color:#777;
+    font-size:.73rem;
+    line-height:1.5;
+}
+
+/* CARRITO VACÍO */
+
+.empty-cart{
+    max-width:650px;
+    margin:35px auto 40px;
+    text-align:center;
+    padding:65px 20px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.empty-icon{
+    color:var(--kraft);
+    font-size:2rem;
+    margin-bottom:19px;
+}
+
+.empty-title{
+    color:#171717;
+    font-size:1.65rem;
+    font-weight:800;
+    margin-bottom:11px;
+}
+
+.empty-text{
+    color:var(--muted);
+    max-width:470px;
+    margin:0 auto 26px;
+    font-size:.9rem;
+    line-height:1.6;
+}
+
+/* INFORMACIÓN INFERIOR */
+
+.checkout-benefits{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    margin-top:65px;
+}
+
+.checkout-benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.checkout-benefit{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:25px 30px;
+    border-right:1px solid var(--border);
+}
+
+.checkout-benefit:first-child{
+    padding-left:0;
+}
+
+.checkout-benefit:last-child{
+    border-right:0;
+    padding-right:0;
+}
+
+.checkout-benefit-icon{
+    color:var(--kraft-dark);
+    font-size:1.2rem;
+}
+
+.checkout-benefit-title{
+    color:#222;
+    font-size:.83rem;
+    font-weight:750;
+    margin-bottom:3px;
+}
+
+.checkout-benefit-text{
+    color:var(--muted);
+    font-size:.75rem;
+    line-height:1.5;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#f8f7f5;
+    border-top:1px solid var(--border);
+    padding:42px 0 22px;
+    margin-top:70px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr repeat(3,1fr);
+    gap:50px;
+}
+
+.footer-brand{
+    margin-bottom:16px;
+}
+
+.footer-description{
+    color:var(--muted);
+    max-width:340px;
+    line-height:1.6;
+    font-size:.86rem;
+}
+
+.footer-title{
+    color:#222;
+    font-size:.84rem;
+    font-weight:750;
+    margin-bottom:13px;
+}
+
+.footer-link,
+.footer-text{
+    display:block;
+    color:#777;
+    font-size:.8rem;
+    margin-bottom:8px;
+}
+
+.footer-link:hover{
+    color:var(--kraft-dark);
+}
+
+.footer-bottom{
+    margin-top:35px;
+    padding-top:19px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    color:#888;
+    font-size:.72rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991.98px){
+
+    .top-strip-right{
+        display:none;
+    }
+
+    .desktop-nav{
+        display:none;
+    }
+
+    .mobile-menu-button{
+        display:inline-flex;
+    }
+
+    .navbar-inner{
+        min-height:68px;
+        gap:10px;
+    }
+
+    .nav-actions{
+        margin-left:auto;
+    }
+
+    .cart-layout{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .summary{
+        position:static;
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:767.98px){
+
+    .cart-item{
+        grid-template-columns:90px minmax(0,1fr);
+        gap:17px;
+    }
+
+    .product-image-link,
+    .product-image,
+    .product-placeholder{
+        width:90px;
+        height:90px;
+    }
+
+    .item-actions{
+        grid-column:1 / -1;
+        width:100%;
+        min-width:0;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        align-items:end;
+        gap:12px 20px;
+        padding-left:107px;
+    }
+
+    .item-price-area{
+        grid-column:1;
+    }
+
+    .quantity-control{
+        grid-column:2;
+        margin:0;
+        justify-content:flex-end;
+    }
+
+    .remove-button{
+        grid-column:1 / -1;
+        justify-self:end;
+        margin-top:0;
+    }
+
+    .checkout-benefits-grid{
+        grid-template-columns:1fr;
+    }
+
+    .checkout-benefit,
+    .checkout-benefit:first-child,
+    .checkout-benefit:last-child{
+        padding:20px 0;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .checkout-benefit:last-child{
+        border-bottom:0;
+    }
+
+}
+
+@media(max-width:575.98px){
+
+    .top-strip{
+        display:none;
+    }
+
+    .brand-subtitle{
+        display:none;
+    }
+
+    .brand-name{
+        font-size:.92rem;
+    }
+
+    .brand-mark{
+        font-size:1.4rem;
+        width:34px;
+    }
+
+    .nav-icon,
+    .nav-icon-button{
+        width:36px;
+        height:36px;
+    }
+
+    .cart-header{
+        padding:30px 0 22px;
+    }
+
+    .cart-title{
+        font-size:2.25rem;
+    }
+
+    .cart-item{
+        grid-template-columns:76px minmax(0,1fr);
+    }
+
+    .product-image-link,
+    .product-image,
+    .product-placeholder{
+        width:76px;
+        height:76px;
+    }
+
+    .item-actions{
+        padding-left:93px;
+        grid-template-columns:1fr;
+    }
+
+    .quantity-control{
+        grid-column:1;
+        justify-content:flex-start;
+    }
+
+    .remove-button{
+        justify-self:start;
+    }
+
+    .cart-actions{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .cart-secondary-actions{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .summary{
+        padding:23px 20px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA SUPERIOR -->
+
+<div class="top-strip">
+<div class="container">
+
+<div class="top-strip-left">
+
+<span>
+<i class="bi bi-truck me-1"></i>
+Despachos a todo Chile
+</span>
+
+<span class="top-separator"></span>
+
+<span>
+<i class="bi bi-credit-card me-1"></i>
+Compra online de forma segura
+</span>
+
+</div>
+
+<div class="top-strip-right">
+
+<span>
+¿Quieres agregar algo más?
+</span>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="text-white fw-semibold"
+>
+Ver catálogo
+<i class="bi bi-arrow-right ms-1"></i>
+</a>
+
+</div>
+
+</div>
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="main-navbar">
+
+<div class="container">
+
+<div class="navbar-inner">
+
+<a
+href="{{ url_for('index') }}"
+class="brand notranslate"
+translate="no"
+>
+
+<div class="brand-mark">
+HK
+</div>
+
+<div class="brand-text">
+
+<span class="brand-name">
+HANDLE KRAFT
+</span>
+
+<span class="brand-subtitle">
+Packaging
+</span>
+
+</div>
+
+</a>
+
+<div class="desktop-nav">
+
+<a href="{{ url_for('index') }}">
+Inicio
+</a>
+
+<a href="{{ url_for('index') }}#catalogo">
+Productos
+</a>
+
+<a href="{{ url_for('index') }}#personalizacion">
+Personalización
+</a>
+
+</div>
+
+<div class="nav-actions">
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="nav-icon"
+title="Buscar productos"
+aria-label="Buscar productos"
+>
+<i class="bi bi-search"></i>
+</a>
+
+<div class="dropdown account-dropdown">
+
+<button
+class="nav-icon-button"
+type="button"
+data-bs-toggle="dropdown"
+aria-expanded="false"
+title="Mi cuenta"
+aria-label="Mi cuenta"
+>
+<i class="bi bi-person"></i>
+</button>
+
+<div class="dropdown-menu dropdown-menu-end">
+
+{% if current_user.is_authenticated %}
+
+<div class="account-name">
+
+<strong>
+{{ current_user.nombre }}
+</strong>
+
+<small>
+{{ current_user.email }}
+</small>
+
+</div>
+
+<div class="dropdown-divider"></div>
+
+<a
+href="{{ url_for('auth.perfil') }}"
+class="dropdown-item"
+>
+<i class="bi bi-person-circle me-2"></i>
+Mi cuenta
+</a>
+
+<a
+href="{{ url_for('cliente.mis_pedidos') }}"
+class="dropdown-item"
+>
+<i class="bi bi-box-seam me-2"></i>
+Mis pedidos
+</a>
+
+{% if current_user.rol == "admin"
+or current_user.rol == "desarrollador" %}
+
+<a
+href="{{ url_for('admin.panel_admin') }}"
+class="dropdown-item"
+>
+<i class="bi bi-speedometer2 me-2"></i>
+Administración
+</a>
+
+{% endif %}
+
+<div class="dropdown-divider"></div>
+
+<a
+href="{{ url_for('auth.logout') }}"
+class="dropdown-item text-danger"
+>
+<i class="bi bi-box-arrow-right me-2"></i>
+Cerrar sesión
+</a>
+
+{% else %}
+
+<a
+href="{{ url_for('auth.login') }}"
+class="dropdown-item"
+>
+<i class="bi bi-box-arrow-in-right me-2"></i>
+Iniciar sesión
+</a>
+
+<a
+href="{{ url_for('auth.register') }}"
+class="dropdown-item"
+>
+<i class="bi bi-person-plus me-2"></i>
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="nav-icon active"
+title="Carrito"
+aria-label="Carrito"
+>
+<i class="bi bi-bag"></i>
+</a>
+
+<button
+class="nav-icon-button mobile-menu-button"
+type="button"
+data-bs-toggle="offcanvas"
+data-bs-target="#mobileMenu"
+aria-label="Abrir menú"
+>
+<i class="bi bi-list"></i>
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- MENÚ MÓVIL -->
+
+<div
+class="offcanvas offcanvas-end"
+tabindex="-1"
+id="mobileMenu"
+>
+
+<div class="offcanvas-header">
+
+<h5
+class="offcanvas-title fw-bold notranslate"
+translate="no"
+>
+HANDLE KRAFT
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="offcanvas"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+<div class="offcanvas-body">
+
+<div class="d-grid gap-2">
+
+<a
+href="{{ url_for('index') }}"
+class="btn btn-light text-start"
+>
+Inicio
+</a>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="btn btn-light text-start"
+>
+Productos
+</a>
+
+<a
+href="{{ url_for('auth.perfil') }}"
+class="btn btn-light text-start"
+>
+Mi cuenta
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MENSAJES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+<div class="container pt-3">
+
+{% for category, message in messages %}
+
+<div
+class="alert alert-{{ category }} alert-dismissible fade show"
+role="alert"
+>
+
+{{ message }}
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="alert"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+<!-- CABECERA -->
+
+<header class="cart-header">
+
+<div class="container">
+
+<div class="cart-eyebrow">
+Tu compra
+</div>
+
+<h1 class="cart-title">
+Mi carrito
+</h1>
+
+<p class="cart-description">
+Revisa los productos y cantidades antes de continuar.
+</p>
+
+</div>
+
+</header>
+
+<!-- CONTENIDO -->
+
+<main class="cart-main">
+
+<div class="container">
+
+{% if not items %}
+
+<section class="empty-cart">
+
+<div class="empty-icon">
+<i class="bi bi-bag"></i>
+</div>
+
+<h2 class="empty-title">
+Tu carrito está vacío
+</h2>
+
+<p class="empty-text">
+
+Aún no has agregado productos.
+Revisa nuestro catálogo y encuentra
+el packaging que necesitas para tu negocio.
+
+</p>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="btn btn-kraft px-4 py-2"
+>
+Ver productos
+<i class="bi bi-arrow-right ms-2"></i>
+</a>
+
+</section>
+
+{% else %}
+
+<div class="cart-layout">
+
+<!-- PRODUCTOS -->
+
+<section>
+
+<div class="cart-products-header">
+
+<div>
+
+<h2 class="cart-products-title">
+Productos
+</h2>
+
+<div class="cart-products-count mt-1">
+{{ items|length }}
+{% if items|length == 1 %}
+producto
+{% else %}
+productos
+{% endif %}
+</div>
+
+</div>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="text-action"
+>
+<i class="bi bi-plus-lg me-1"></i>
+Agregar productos
+</a>
+
+</div>
+
+<form
+method="POST"
+action="{{ url_for('cart.actualizar_carrito') }}"
+>
+
+<input
+type="hidden"
+name="csrf_token"
+value="{{ csrf_token() }}"
+>
+
+{% for item in items %}
+
+<article class="cart-item">
+
+<!-- IMAGEN -->
+
+<div>
+
+{% if item.producto.imagen_url %}
+
+<a
+href="{{ url_for('product.detalle_producto', producto_id=item.producto.id) }}"
+class="product-image-link"
+>
+
+<img
+src="{{ url_for('static', filename=item.producto.imagen_url) }}"
+alt="{{ item.producto.nombre }}"
+class="product-image"
+>
+
+</a>
+
+{% else %}
+
+<div class="product-placeholder">
+<i class="bi bi-box"></i>
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- INFORMACIÓN -->
+
+<div class="product-main-info">
+
+<a
+href="{{ url_for('product.detalle_producto', producto_id=item.producto.id) }}"
+class="product-name"
+>
+{{ item.producto.nombre }}
+</a>
+
+{% if item.variante %}
+
+<div class="variant-text">
+
+{% if item.variante.color %}
+{{ item.variante.color }}
+{% endif %}
+
+{% if item.variante.ancho_cm
+and item.variante.alto_cm %}
+
+{% if item.variante.color %}
+·
+{% endif %}
+
+{{ item.variante.ancho_cm }}
+×
+{{ item.variante.alto_cm }}
+
+{% if item.variante.fuelle_cm %}
+× {{ item.variante.fuelle_cm }}
+{% endif %}
+
+cm
+
+{% endif %}
+
+{% if item.variante.tipo_asa %}
+· {{ item.variante.tipo_asa }}
+{% endif %}
+
+</div>
+
+{% endif %}
+
+<div class="product-tags">
+
+{% if item.personalizado %}
+
+<span class="product-tag personalized">
+Personalizado con logo
+</span>
+
+{% else %}
+
+<span class="product-tag">
+Sin personalización
+</span>
+
+{% endif %}
+
+</div>
+
+{% if item.personalizado %}
+
+<div class="personalization-details">
+
+<div class="personalization-content">
+
+{% if item.logo_url %}
+
+<div>
+
+<div class="personalization-label">
+Logo
+</div>
+
+<img
+src="{{ url_for('static', filename=item.logo_url) }}"
+alt="Logo para personalización"
+class="personalization-logo"
+>
+
+</div>
+
+{% endif %}
+
+<div>
+
+<div class="personalization-label">
+Indicaciones
+</div>
+
+{% if item.observaciones_personalizacion %}
+
+<div class="personalization-observation">
+{{ item.observaciones_personalizacion }}
+</div>
+
+{% else %}
+
+<div class="personalization-observation text-muted">
+Sin observaciones adicionales.
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- PRECIO Y CONTROLES -->
+
+<div class="item-actions">
+
+<div class="item-price-area text-end">
+
+<div class="item-price-label">
+Precio unitario
+</div>
+
+<div class="item-price">
+${{ item.precio_unitario|clp }}
+</div>
+
+<div class="item-subtotal">
+${{ item.subtotal|clp }}
+</div>
+
+</div>
+
+<div class="quantity-control">
+
+<label
+for="cantidad_{{ item.clave }}"
+class="quantity-label"
+>
+Cantidad
+</label>
+
+<input
+type="number"
+class="quantity-input"
+id="cantidad_{{ item.clave }}"
+name="cantidad_{{ item.clave }}"
+value="{{ item.cantidad }}"
+min="1"
+required
+>
+
+</div>
+
+<button
+type="submit"
+class="remove-button"
+formaction="{{ url_for('cart.eliminar_item', clave=item.clave) }}"
+formmethod="POST"
+onclick="return confirm('¿Quieres eliminar este producto del carrito?');"
+>
+<i class="bi bi-trash3 me-1"></i>
+Eliminar
+</button>
+
+</div>
+
+</article>
+
+{% endfor %}
+
+<div class="cart-actions">
+
+<div class="cart-secondary-actions">
+
+<button
+type="submit"
+class="btn btn-outline-kraft"
+>
+Actualizar cantidades
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<div class="mt-3">
+
+<form
+method="POST"
+action="{{ url_for('cart.vaciar_carrito') }}"
+onsubmit="return confirm('¿Seguro que quieres vaciar todo el carrito?');"
+>
+
+<input
+type="hidden"
+name="csrf_token"
+value="{{ csrf_token() }}"
+>
+
+<button
+type="submit"
+class="text-action danger"
+>
+<i class="bi bi-trash3 me-1"></i>
+Vaciar carrito
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- RESUMEN -->
+
+<aside class="summary">
+
+<h2 class="summary-title">
+Resumen
+</h2>
+
+<div class="summary-line">
+
+<span>
+Productos
+</span>
+
+<strong>
+{{ items|length }}
+</strong>
+
+</div>
+
+<div class="summary-line">
+
+<span>
+Subtotal
+</span>
+
+<strong>
+${{ subtotal|clp }}
+</strong>
+
+</div>
+
+<div class="summary-line">
+
+<span>
+Despacho
+</span>
+
+<span class="summary-shipping">
+Se calcula después
+</span>
+
+</div>
+
+<div class="summary-total">
+
+<div class="summary-total-label">
+Subtotal
+</div>
+
+<div class="summary-total-value">
+${{ subtotal|clp }}
+</div>
+
+</div>
+
+<a
+href="{{ url_for('cart.resumen_compra') }}"
+class="btn btn-kraft w-100 checkout-button"
+>
+Continuar compra
+<i class="bi bi-arrow-right ms-2"></i>
+</a>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="continue-shopping"
+>
+Seguir comprando
+</a>
+
+<div class="summary-note">
+
+<i class="bi bi-info-circle me-1"></i>
+
+En el siguiente paso podrás elegir
+el tipo de entrega y revisar el pago
+antes de confirmar tu pedido.
+
+</div>
+
+</aside>
+
+</div>
+
+<!-- INFORMACIÓN -->
+
+<section class="checkout-benefits">
+
+<div class="checkout-benefits-grid">
+
+<div class="checkout-benefit">
+
+<div class="checkout-benefit-icon">
+<i class="bi bi-shield-check"></i>
+</div>
+
+<div>
+
+<div class="checkout-benefit-title">
+Compra segura
+</div>
+
+<div class="checkout-benefit-text">
+Revisamos cada pedido antes de iniciar el proceso.
+</div>
+
+</div>
+
+</div>
+
+<div class="checkout-benefit">
+
+<div class="checkout-benefit-icon">
+<i class="bi bi-pencil"></i>
+</div>
+
+<div>
+
+<div class="checkout-benefit-title">
+Diseños personalizados
+</div>
+
+<div class="checkout-benefit-text">
+Las propuestas con logo se revisan antes de producir.
+</div>
+
+</div>
+
+</div>
+
+<div class="checkout-benefit">
+
+<div class="checkout-benefit-icon">
+<i class="bi bi-truck"></i>
+</div>
+
+<div>
+
+<div class="checkout-benefit-title">
+Despachos a todo Chile
+</div>
+
+<div class="checkout-benefit-text">
+El costo se calcula según tu comuna.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endif %}
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<a
+href="{{ url_for('index') }}"
+class="brand footer-brand notranslate"
+translate="no"
+>
+
+<div class="brand-mark">
+HK
+</div>
+
+<div class="brand-text">
+
+<span class="brand-name">
+HANDLE KRAFT
+</span>
+
+<span class="brand-subtitle">
+Packaging
+</span>
+
+</div>
+
+</a>
+
+<p class="footer-description">
+
+Packaging para emprendedores, marcas y comercios
+que buscan presentar sus productos de forma profesional.
+
+</p>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Tienda
+</div>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="footer-link"
+>
+Productos
+</a>
+
+<a
+href="{{ url_for('index') }}#personalizacion"
+class="footer-link"
+>
+Personalizados
+</a>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="footer-link"
+>
+Carrito
+</a>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Mi cuenta
+</div>
+
+{% if current_user.is_authenticated %}
+
+<a
+href="{{ url_for('auth.perfil') }}"
+class="footer-link"
+>
+Mi perfil
+</a>
+
+<a
+href="{{ url_for('cliente.mis_pedidos') }}"
+class="footer-link"
+>
+Mis pedidos
+</a>
+
+{% else %}
+
+<a
+href="{{ url_for('auth.login') }}"
+class="footer-link"
+>
+Iniciar sesión
+</a>
+
+<a
+href="{{ url_for('auth.register') }}"
+class="footer-link"
+>
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Handle Kraft
+</div>
+
+<span class="footer-text">
+Despachos a todo Chile
+</span>
+
+<span class="footer-text">
+Venta online
+</span>
+
+<span class="footer-text">
+Packaging personalizado
+</span>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© 2026 Handle Kraft. Todos los derechos reservados.
+</span>
+
+<span>
+Packaging para tu marca
+</span>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

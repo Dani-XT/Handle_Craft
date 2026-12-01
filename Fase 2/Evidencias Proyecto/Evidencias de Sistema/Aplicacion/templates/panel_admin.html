@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>Administración | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --cream-2:#f1ede8;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#747474;
+    --white:#ffffff;
+    --border:#e5e2de;
+    --surface:#f6f6f4;
+    --success:#18794e;
+    --danger:#b42318;
+    --warning:#946200;
+    --info:#28658f;
+}
+*{
+    box-sizing:border-box;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    margin:0;
+    background:var(--surface);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+a{
+    text-decoration:none;
+}
+/* =========================================================
+   ESTRUCTURA GENERAL
+========================================================= */
+.admin-layout{
+    min-height:100vh;
+    display:flex;
+}
+.sidebar{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:238px;
+    background:#fff;
+    color:var(--text);
+    padding:24px 16px;
+    overflow-y:auto;
+    border-right:1px solid var(--border);
+    z-index:1000;
+}
+.main-content{
+    width:calc(100% - 238px);
+    margin-left:238px;
+    min-height:100vh;
+}
+/* =========================================================
+   SIDEBAR
+========================================================= */
+.brand{
+    padding:0 10px 22px;
+    border-bottom:1px solid var(--border);
+}
+.brand-name{
+    color:#111;
+    font-size:1.05rem;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+.brand-subtitle{
+    color:var(--muted);
+    font-size:.7rem;
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+.sidebar-menu{
+    margin-top:19px;
+}
+.menu-label{
+    padding:0 10px;
+    margin:22px 0 8px;
+    color:#aaa39d;
+    font-size:.64rem;
+    font-weight:800;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+}
+.menu-link{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:10px 11px;
+    margin-bottom:2px;
+    border-radius:5px;
+    color:#555;
+    font-size:.83rem;
+    text-decoration:none;
+    transition:.15s ease;
+}
+.menu-link:hover{
+    background:#f5f2ee;
+    color:#111;
+}
+.menu-link.active{
+    background:#f3ece5;
+    color:var(--kraft-dark);
+    font-weight:700;
+}
+.menu-icon{
+    width:20px;
+    text-align:center;
+    color:#8b827a;
+    font-size:1rem;
+}
+.menu-link.active .menu-icon{
+    color:var(--kraft);
+}
+.disabled-link{
+    opacity:.42;
+    cursor:not-allowed;
+}
+.sidebar-user{
+    margin-top:30px;
+    padding:16px 10px 0;
+    border-top:1px solid var(--border);
+    background:transparent;
+}
+.sidebar-user-name{
+    color:#222;
+    font-weight:700;
+    font-size:.82rem;
+}
+.sidebar-user-role{
+    color:var(--muted);
+    font-size:.7rem;
+    margin-top:2px;
+}
+.sidebar-user .btn{
+    border-color:#d7d2cc;
+    color:#555;
+    background:#fff;
+}
+.sidebar-user .btn:hover{
+    color:#111;
+    border-color:#aaa29b;
+}
+/* =========================================================
+   TOPBAR
+========================================================= */
+.topbar{
+    min-height:72px;
+    padding:13px 30px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:900;
+}
+.topbar-title{
+    color:#151515;
+    font-weight:800;
+    margin:0;
+    letter-spacing:-.02em;
+}
+.topbar-description{
+    color:var(--muted);
+    font-size:.76rem;
+    margin-top:2px;
+}
+.mobile-menu-button{
+    display:none;
+    border-color:#d8d3ce;
+    border-radius:5px;
+}
+.topbar-actions{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+/* =========================================================
+   NOTIFICACIONES
+========================================================= */
+.notification-button{
+    position:relative;
+    width:40px;
+    height:40px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:#fff;
+    color:#333;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.05rem;
+    transition:.15s ease;
+}
+.notification-button:hover{
+    background:#f8f5f2;
+    border-color:#cfbba8;
+    color:var(--kraft-dark);
+}
+.notification-count{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+    min-width:20px;
+    height:20px;
+    padding:0 5px;
+    border-radius:999px;
+    background:#c63a31;
+    color:#fff;
+    border:2px solid #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.64rem;
+    font-weight:800;
+    line-height:1;
+}
+.notification-dropdown{
+    width:min(370px,calc(100vw - 28px));
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 14px 35px rgba(0,0,0,.12);
+    overflow:hidden;
+    padding:0;
+}
+.notification-header{
+    padding:14px 16px;
+    background:#faf9f7;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.notification-list{
+    max-height:360px;
+    overflow-y:auto;
+}
+.notification-item{
+    display:block;
+    width:100%;
+    padding:13px 16px;
+    border:0;
+    border-bottom:1px solid var(--border);
+    background:#fff;
+    text-align:left;
+}
+.notification-item:hover{
+    background:#faf8f5;
+}
+.notification-item:last-child{
+    border-bottom:0;
+}
+.notification-order{
+    font-weight:800;
+    color:#333;
+    font-size:.82rem;
+}
+.notification-detail{
+    display:block;
+    color:var(--muted);
+    font-size:.73rem;
+    margin-top:3px;
+}
+.notification-empty{
+    padding:24px 16px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.8rem;
+}
+/* =========================================================
+   CONTENIDO
+========================================================= */
+.page-content{
+    padding:28px 32px 42px;
+}
+.new-orders-alert{
+    border:0;
+    border-left:3px solid var(--kraft);
+    background:#f8f1e9;
+    color:#4f3b27;
+    border-radius:0;
+    padding:12px 15px;
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+.pedido-row-new > td{
+    background:#fff9f0 !important;
+}
+.pedido-row-new:hover > td{
+    background:#fff4e3 !important;
+}
+.badge-new-order{
+    background:#c63a31;
+    color:#fff;
+    font-size:.61rem;
+    letter-spacing:.05em;
+    vertical-align:middle;
+    border-radius:3px;
+}
+.notification-toast{
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 16px 35px rgba(0,0,0,.16);
+    overflow:hidden;
+}
+/* =========================================================
+   ENCABEZADO DASHBOARD
+========================================================= */
+.welcome-card{
+    background:transparent;
+    color:var(--dark);
+    border-radius:0;
+    padding:3px 0 25px;
+    margin-bottom:22px;
+    border-bottom:1px solid var(--border);
+}
+.welcome-card p{
+    color:var(--muted);
+    margin-bottom:0;
+    max-width:680px;
+    font-size:.82rem;
+}
+.welcome-card .text-uppercase{
+    color:var(--kraft-dark);
+    font-size:.67rem;
+    letter-spacing:.14em;
+}
+.welcome-card h2{
+    color:#111;
+    font-size:1.85rem;
+    letter-spacing:-.03em;
+}
+.welcome-card .btn-light{
+    background:#fff;
+    border:1px solid var(--kraft);
+    color:var(--kraft-dark);
+    border-radius:5px;
+    font-weight:700;
+}
+.welcome-card .btn-light:hover{
+    background:var(--kraft);
+    color:#fff;
+}
+/* =========================================================
+   BOTONES
+========================================================= */
+.btn-kraft{
+    background:var(--kraft);
+    border-color:var(--kraft);
+    color:#fff;
+    border-radius:5px;
+    font-weight:650;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+.btn-outline-primary{
+    color:#555;
+    border-color:#cfc9c3;
+}
+.btn-outline-primary:hover{
+    background:#555;
+    border-color:#555;
+}
+.btn-outline-success,
+.btn-outline-danger,
+.btn-outline-secondary,
+.btn-outline-dark{
+    border-radius:5px;
+}
+/* =========================================================
+   MÉTRICAS
+========================================================= */
+.metric-card,
+.content-card{
+    box-shadow:none !important;
+}
+.metric-card{
+    height:100%;
+    border:0;
+    border-right:1px solid var(--border);
+    border-radius:0;
+    background:transparent;
+}
+.page-content > .row > div:last-child .metric-card{
+    border-right:0;
+}
+.metric-card:hover{
+    transform:none;
+    box-shadow:none !important;
+}
+.metric-card .card-body{
+    padding:10px 22px !important;
+}
+.metric-label{
+    color:var(--muted);
+    font-size:.72rem;
+}
+.metric-number{
+    color:#111;
+    font-size:1.8rem;
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-.03em;
+}
+.metric-icon{
+    display:none;
+}
+/* =========================================================
+   TABLAS
+========================================================= */
+.content-card{
+    border:0 !important;
+    border-radius:0 !important;
+    background:#fff;
+    overflow:hidden;
+    border-top:1px solid var(--border) !important;
+    border-bottom:1px solid var(--border) !important;
+}
+.section-header{
+    padding:19px 20px;
+    border-bottom:1px solid var(--border);
+    background:#fff;
+}
+.section-title{
+    color:#171717;
+    font-size:.98rem;
+    font-weight:800;
+    margin-bottom:3px;
+}
+.section-description{
+    color:var(--muted);
+    margin:0;
+    font-size:.76rem;
+    max-width:760px;
+    line-height:1.45;
+}
+.table{
+    --bs-table-bg:#fff;
+    --bs-table-hover-bg:#faf9f7;
+    font-size:.78rem;
+}
+.table thead th{
+    background:#faf9f7;
+    color:#706b66;
+    border:0;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+    font-size:.67rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    padding-top:12px;
+    padding-bottom:12px;
+}
+.table tbody td{
+    vertical-align:middle;
+    border-color:#efedea;
+    padding-top:13px;
+    padding-bottom:13px;
+}
+.product-name{
+    min-width:210px;
+}
+.action-cell{
+    min-width:205px;
+}
+.order-state-cell{
+    min-width:155px;
+}
+.order-change-cell{
+    min-width:290px;
+}
+.pedido-link{
+    border:0;
+    background:transparent;
+    padding:0;
+    color:#333;
+    font-weight:800;
+    text-decoration:none;
+    cursor:pointer;
+}
+.pedido-link:hover{
+    color:var(--kraft-dark);
+}
+.badge{
+    border-radius:4px;
+    font-weight:700;
+}
+.badge-soft-success{
+    color:#146c43;
+    background:#eaf5ef;
+}
+.badge-soft-secondary{
+    color:#555;
+    background:#eeeeec;
+}
+.estado-recibido{
+    background:#eeeeec;
+    color:#555;
+}
+.estado-proceso{
+    background:#edf6fb;
+    color:#28658f;
+}
+.estado-camino{
+    background:#edf3fb;
+    color:#315f91;
+}
+.estado-entregado{
+    background:#edf7f1;
+    color:#18794e;
+}
+.estado-otro{
+    background:#fff6df;
+    color:#8a6200;
+}
+.estado-form{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    min-width:270px;
+}
+.estado-form .form-select{
+    min-width:155px;
+    border-radius:5px;
+    font-size:.76rem;
+    border-color:#d8d3ce;
+}
+.estado-form .btn{
+    white-space:nowrap;
+}
+.shipping-admin{
+    margin-top:18px;
+    padding:18px;
+    background:#faf7f3;
+    border-left:3px solid var(--kraft);
+}
+.shipping-admin-title{
+    font-size:.82rem;
+    font-weight:800;
+    color:#3f3023;
+    margin-bottom:5px;
+}
+.shipping-admin-text{
+    color:var(--muted);
+    font-size:.73rem;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+.shipping-admin-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+.shipping-admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+.shipping-code{
+    font-family:monospace;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+.empty-state{
+    text-align:center;
+    padding:45px 25px;
+    color:var(--muted);
+}
+/* =========================================================
+   MODAL
+========================================================= */
+.modal-content{
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 25px 65px rgba(0,0,0,.18);
+}
+.modal-header-kraft{
+    background:#fff;
+    color:#171717;
+    border:0;
+    border-bottom:1px solid var(--border);
+    padding:20px 24px;
+}
+.modal-header-kraft .text-white-50{
+    color:var(--muted) !important;
+}
+.modal-header-kraft .btn-close{
+    filter:none;
+}
+.modal-body{
+    background:#fff;
+}
+.modal-section-title{
+    color:#171717;
+    font-size:.9rem !important;
+    font-weight:800;
+    margin-bottom:14px;
+    padding-bottom:9px;
+    border-bottom:1px solid var(--border);
+}
+.pedido-info-card{
+    border:0;
+    border-radius:0;
+    padding:11px 0;
+    background:transparent;
+    height:100%;
+}
+.pedido-info-title{
+    font-size:.63rem;
+    text-transform:uppercase;
+    color:#999;
+    letter-spacing:.06em;
+    font-weight:800;
+    margin-bottom:4px;
+}
+.pedido-info-value{
+    font-size:.8rem;
+    font-weight:700;
+    color:#333;
+}
+.detalle-producto{
+    border:0;
+    border-top:1px solid var(--border);
+    border-radius:0;
+    padding:18px 0;
+    margin-bottom:0;
+    background:#fff;
+}
+.detalle-producto:last-child{
+    border-bottom:1px solid var(--border);
+}
+.detalle-producto-nombre{
+    font-size:.9rem;
+    font-weight:800;
+    color:#222;
+}
+.detalle-producto-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px 20px;
+    margin-top:15px;
+}
+.detalle-label{
+    font-size:.62rem;
+    color:#999;
+    text-transform:uppercase;
+    font-weight:800;
+    letter-spacing:.05em;
+}
+.detalle-value{
+    color:#333;
+    font-size:.78rem;
+    font-weight:650;
+}
+.personalizacion-admin{
+    margin-top:18px;
+    padding:18px;
+    border:0;
+    border-left:3px solid var(--kraft);
+    border-radius:0;
+    background:#faf7f3;
+}
+.personalizacion-admin-logo{
+    width:112px;
+    height:112px;
+    object-fit:contain;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:#fff;
+}
+.personalizacion-admin-archivo{
+    max-width:240px;
+    overflow-wrap:anywhere;
+}
+.personalizacion-admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+}
+.propuesta-admin{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+}
+.propuesta-preview{
+    width:145px;
+    height:145px;
+    object-fit:contain;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:#fff;
+}
+.propuesta-pdf{
+    width:145px;
+    min-height:105px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:#fff;
+    font-weight:700;
+    color:var(--kraft-dark);
+}
+.propuesta-form{
+    max-width:620px;
+}
+.payment-admin-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--border);
+}
+.payment-admin-card{
+    border:0;
+    border-bottom:1px solid var(--border);
+    border-radius:0;
+    padding:18px 0;
+    background:#fff;
+}
+.payment-admin-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px 18px;
+    margin-top:14px;
+}
+.payment-admin-reference{
+    font-family:monospace;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+.payment-admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+}
+.payment-status-pending{
+    background:#fff6df;
+    color:#946200;
+}
+.payment-status-paid{
+    background:#edf7f1;
+    color:#18794e;
+}
+.payment-status-rejected{
+    background:#fceeed;
+    color:#a43d35;
+}
+.payment-status-review{
+    background:#edf6fb;
+    color:#28658f;
+}
+.resumen-pedido{
+    background:#f7f2ec;
+    border-radius:0;
+    border-left:3px solid var(--kraft);
+    padding:18px;
+}
+.resumen-linea{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:7px 0;
+    font-size:.8rem;
+}
+.resumen-total{
+    margin-top:10px;
+    padding-top:14px;
+    border-top:1px solid #d8cec4;
+    font-size:1rem;
+    font-weight:800;
+}
+.modal-footer{
+    border-top:1px solid var(--border);
+}
+/* =========================================================
+   FORMULARIOS
+========================================================= */
+.form-control,
+.form-select{
+    border-color:#d8d3ce;
+    border-radius:5px;
+    font-size:.8rem;
+}
+.form-control:focus,
+.form-select:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .16rem rgba(169,119,71,.12);
+}
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:1199.98px){
+    .detalle-producto-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:991.98px){
+    .sidebar{
+        transform:translateX(-100%);
+        transition:transform .25s ease;
+        box-shadow:10px 0 35px rgba(0,0,0,.08);
+    }
+    .sidebar.open{
+        transform:translateX(0);
+    }
+    .main-content{
+        width:100%;
+        margin-left:0;
+    }
+    .mobile-menu-button{
+        display:inline-block;
+    }
+    .page-content{
+        padding:22px 16px 35px;
+    }
+    .topbar{
+        padding:12px 16px;
+    }
+    .topbar-actions .btn-kraft{
+        display:none;
+    }
+    .metric-card{
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+    .page-content > .row > div:last-child .metric-card{
+        border-bottom:0;
+    }
+}
+@media(max-width:575.98px){
+    .topbar-description{
+        display:none;
+    }
+    .welcome-card h2{
+        font-size:1.55rem;
+    }
+    .detalle-producto-grid{
+        grid-template-columns:1fr;
+    }
+    .payment-admin-grid,
+    .shipping-admin-grid{
+        grid-template-columns:1fr;
+    }
+    .estado-form{
+        min-width:240px;
+    }
+    .new-orders-alert{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<div
+    class="brand-name notranslate"
+    translate="no"
+>
+HANDLE KRAFT
+</div>
+<div class="brand-subtitle">
+Panel de administración
+</div>
+</div>
+<nav class="sidebar-menu">
+<div class="menu-label">
+Principal
+</div>
+<a
+    class="menu-link active"
+    href="{{ url_for('admin.panel_admin') }}"
+>
+<span class="menu-icon">
+<i class="bi bi-grid"></i>
+</span>
+Dashboard
+</a>
+<a
+    class="menu-link"
+    href="#productos"
+>
+<span class="menu-icon">
+<i class="bi bi-box-seam"></i>
+</span>
+Productos
+</a>
+<a
+    class="menu-link"
+    href="{{ url_for('admin.nuevo_producto') }}"
+>
+<span class="menu-icon">
+<i class="bi bi-plus-lg"></i>
+</span>
+Crear producto
+</a>
+<a
+    class="menu-link"
+    href="{{ url_for('admin.listar_categorias') }}"
+>
+<span class="menu-icon">
+<i class="bi bi-tags"></i>
+</span>
+Tipos de producto
+</a>
+<div class="menu-label">
+Operaciones
+</div>
+<a
+    class="menu-link"
+    href="#pedidos"
+>
+<span class="menu-icon">
+<i class="bi bi-receipt"></i>
+</span>
+Pedidos
+</a>
+<a
+    class="menu-link"
+    href="{{ url_for('admin.pedidos_anteriores') }}"
+>
+<span class="menu-icon">
+<i class="bi bi-archive"></i>
+</span>
+Pedidos anteriores
+</a>
+<span class="menu-link disabled-link">
+<span class="menu-icon">
+<i class="bi bi-people"></i>
+</span>
+Clientes
+</span>
+<span class="menu-link disabled-link">
+<span class="menu-icon">
+<i class="bi bi-pencil"></i>
+</span>
+Personalizaciones
+</span>
+<span class="menu-link disabled-link">
+<span class="menu-icon">
+<i class="bi bi-truck"></i>
+</span>
+Despachos
+</span>
+<div class="menu-label">
+Sistema
+</div>
+<a
+    class="menu-link"
+    href="{{ url_for('index') }}"
+>
+<span class="menu-icon">
+<i class="bi bi-box-arrow-up-right"></i>
+</span>
+Ver tienda
+</a>
+<span class="menu-link disabled-link">
+<span class="menu-icon">
+<i class="bi bi-gear"></i>
+</span>
+Configuración
+</span>
+</nav>
+<div class="sidebar-user">
+<div class="sidebar-user-name">
+{{ current_user.nombre }}
+</div>
+<div class="sidebar-user-role">
+{{ current_user.rol|title }}
+</div>
+<a
+    href="{{ url_for('auth.logout') }}"
+    class="btn btn-outline-light btn-sm w-100 mt-3"
+>
+Cerrar sesión
+</a>
+</div>
+</aside>
+<!-- =====================================================
+     CONTENIDO PRINCIPAL
+===================================================== -->
+<div class="main-content">
+<header class="topbar">
+<div class="d-flex align-items-center gap-3">
+<button
+    type="button"
+    class="btn btn-outline-dark mobile-menu-button"
+    id="menuButton"
+>
+<i class="bi bi-list"></i>
+</button>
+<div>
+<h1 class="topbar-title h4">
+Dashboard
+</h1>
+<div class="topbar-description">
+Administración general de Handle Kraft
+</div>
+</div>
+</div>
+<div class="topbar-actions">
+<div class="dropdown">
+<button
+    type="button"
+    class="notification-button"
+    id="notificationButton"
+    data-bs-toggle="dropdown"
+    data-bs-auto-close="outside"
+    aria-expanded="false"
+    aria-label="Notificaciones de pedidos"
+>
+<i class="bi bi-bell"></i>
+<span
+    id="notificationCount"
+    class="notification-count {% if pedidos_nuevos == 0 %}d-none{% endif %}"
+>
+{{ pedidos_nuevos }}
+</span>
+</button>
+<div class="dropdown-menu dropdown-menu-end notification-dropdown">
+<div class="notification-header">
+<div>
+<div class="fw-bold">
+Notificaciones
+</div>
+<div class="small text-muted">
+Pedidos pendientes de revisar
+</div>
+</div>
+<span
+    class="badge {% if pedidos_nuevos > 0 %}bg-danger{% else %}bg-secondary{% endif %}"
+    id="notificationDropdownCount"
+>
+{{ pedidos_nuevos }}
+</span>
+</div>
+<div
+    class="notification-list"
+    id="notificationList"
+>
+{% if pedidos_nuevos > 0 %}
+{% for pedido in pedidos_recientes %}
+{% if not pedido.visto_admin %}
+<button
+    type="button"
+    class="notification-item js-notification-order"
+    data-pedido-id="{{ pedido.id }}"
+>
+<span class="notification-order">
+Nuevo · Pedido #{{ "%06d"|format(pedido.id) }}
+</span>
+<span class="notification-detail">
+{% if pedido.cliente %}
+{{ pedido.cliente.nombre }} ·
+{% endif %}
+${{ pedido.total_clp|clp }}
+</span>
+</button>
+{% endif %}
+{% endfor %}
+{% else %}
+<div class="notification-empty">
+No tienes pedidos nuevos.
+</div>
+{% endif %}
+</div>
+</div>
+</div>
+<a
+    href="{{ url_for('admin.nuevo_producto') }}"
+    class="btn btn-kraft"
+>
++ Nuevo producto
+</a>
+</div>
+</header>
+<main class="page-content">
+<!-- =====================================================
+     MENSAJES
+===================================================== -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+<div
+    class="alert alert-{{ category }} alert-dismissible fade show"
+    role="alert"
+>
+{{ msg }}
+<button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Cerrar"
+></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<!-- =====================================================
+     PEDIDOS NUEVOS
+===================================================== -->
+<div
+    id="newOrdersAlert"
+    class="new-orders-alert {% if pedidos_nuevos == 0 %}d-none{% endif %}"
+>
+<div>
+<strong>
+<i class="bi bi-bell me-1"></i>
+Tienes
+<span id="newOrdersAlertCount">
+{{ pedidos_nuevos }}
+</span>
+pedido(s) nuevo(s).
+</strong>
+<div class="small mt-1">
+Revísalos para quitar la etiqueta NUEVO.
+</div>
+</div>
+<a
+    href="#pedidos"
+    class="btn btn-sm btn-outline-dark"
+>
+Ver pedidos
+</a>
+</div>
+<!-- =====================================================
+     INTRO
+===================================================== -->
+<section class="welcome-card">
+<div class="row align-items-center g-4">
+<div class="col-12 col-lg-8">
+<p class="text-uppercase fw-semibold mb-2">
+Bienvenido
+</p>
+<h2 class="fw-bold mb-3">
+Hola, {{ current_user.nombre }}
+</h2>
+<p>
+Desde este panel puedes administrar productos,
+precios, stock y pedidos de Handle Kraft.
+</p>
+</div>
+<div class="col-12 col-lg-4 text-lg-end">
+<a
+    href="{{ url_for('admin.nuevo_producto') }}"
+    class="btn btn-light btn-lg"
+>
+Crear producto
+</a>
+</div>
+</div>
+</section>
+<!-- =====================================================
+     MÉTRICAS
+===================================================== -->
+<section class="row g-4 mb-4">
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="card metric-card shadow-sm">
+<div class="card-body p-4">
+<div class="d-flex justify-content-between align-items-start">
+<div>
+<div class="metric-label">
+Productos totales
+</div>
+<div class="metric-number mt-2">
+{{ total_productos }}
+</div>
+</div>
+<div class="metric-icon">
+<i class="bi bi-box-seam"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="card metric-card shadow-sm">
+<div class="card-body p-4">
+<div class="d-flex justify-content-between align-items-start">
+<div>
+<div class="metric-label">
+Productos activos
+</div>
+<div class="metric-number mt-2">
+{{ productos_activos }}
+</div>
+</div>
+<div class="metric-icon">
+<i class="bi bi-check2-circle"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="card metric-card shadow-sm">
+<div class="card-body p-4">
+<div class="d-flex justify-content-between align-items-start">
+<div>
+<div class="metric-label">
+Pedidos pendientes
+</div>
+<div class="metric-number mt-2">
+{{ pedidos_pendientes }}
+</div>
+</div>
+<div class="metric-icon">
+<i class="bi bi-receipt"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-12 col-sm-6 col-xl-3">
+<div class="card metric-card shadow-sm">
+<div class="card-body p-4">
+<div class="d-flex justify-content-between align-items-start">
+<div>
+<div class="metric-label">
+Pedidos activos
+</div>
+<div class="metric-number mt-2">
+{{ pedidos_recientes|length }}
+</div>
+</div>
+<div class="metric-icon">
+<i class="bi bi-arrow-repeat"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =====================================================
+     PRODUCTOS
+===================================================== -->
+<section
+    class="card content-card shadow-sm mb-4"
+    id="productos"
+>
+<div class="section-header">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div>
+<h2 class="section-title">
+Productos
+</h2>
+<p class="section-description">
+Productos registrados en Handle Kraft.
+</p>
+</div>
+<a
+    href="{{ url_for('admin.nuevo_producto') }}"
+    class="btn btn-kraft btn-sm"
+>
++ Crear producto
+</a>
+</div>
+</div>
+{% if productos %}
+<div class="table-responsive">
+<table class="table table-hover mb-0">
+<thead>
+<tr>
+<th class="ps-4">
+Código
+</th>
+<th>
+Producto
+</th>
+<th>
+Tipo de producto
+</th>
+<th>
+Precio desde
+</th>
+<th>
+Stock
+</th>
+<th>
+Presentaciones
+</th>
+<th>
+Estado
+</th>
+<th class="pe-4">
+Acciones
+</th>
+</tr>
+</thead>
+<tbody>
+{% for p in productos %}
+<tr>
+<td class="ps-4 fw-semibold">
+{{ p.codigo }}
+</td>
+<td class="product-name">
+<div class="fw-bold">
+{{ p.nombre }}
+</div>
+<small class="text-muted">
+{% if p.personalizable %}
+Personalizable
+{% else %}
+Sin personalización
+{% endif %}
+{% if p.destacado %}
+· Destacado
+{% endif %}
+</small>
+</td>
+<td>
+{% if p.categoria %}
+{{ p.categoria.nombre }}
+{% else %}
+<span class="text-muted">
+Sin tipo de producto
+</span>
+{% endif %}
+</td>
+<td>
+${{ p.precio|clp }}
+</td>
+<td>
+{{ p.stock }}
+</td>
+<td>
+{{ p.variantes|length }}
+</td>
+<td>
+{% if p.activo %}
+<span class="badge badge-soft-success">
+Activo
+</span>
+{% else %}
+<span class="badge badge-soft-secondary">
+Inactivo
+</span>
+{% endif %}
+</td>
+<td class="action-cell pe-4">
+<div class="d-flex flex-wrap gap-2">
+<a
+    href="{{ url_for('admin.editar_producto', producto_id=p.id) }}"
+    class="btn btn-sm btn-outline-primary"
+>
+Editar
+</a>
+{% if p.activo %}
+<form
+    method="POST"
+    action="{{ url_for('admin.eliminar_producto', producto_id=p.id) }}"
+    onsubmit="return confirm('¿Quieres desactivar este producto?');"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<button
+    type="submit"
+    class="btn btn-sm btn-outline-danger"
+>
+Desactivar
+</button>
+</form>
+{% else %}
+<form
+    method="POST"
+    action="{{ url_for('admin.activar_producto', producto_id=p.id) }}"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<button
+    type="submit"
+    class="btn btn-sm btn-outline-success"
+>
+Activar
+</button>
+</form>
+{% endif %}
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+<h3 class="h5 fw-bold">
+No hay productos registrados
+</h3>
+<p>
+Crea el primer producto para comenzar
+a preparar el catálogo.
+</p>
+<a
+    href="{{ url_for('admin.nuevo_producto') }}"
+    class="btn btn-kraft"
+>
+Crear primer producto
+</a>
+</div>
+{% endif %}
+</section>
+<!-- =====================================================
+     PEDIDOS
+===================================================== -->
+<section
+    class="card content-card shadow-sm"
+    id="pedidos"
+>
+<div class="section-header">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div>
+<h2 class="section-title">
+Pedidos activos
+</h2>
+<p class="section-description">
+Pedidos que todavía requieren gestión.
+Al marcarlos como entregados pasarán automáticamente
+a Pedidos anteriores.
+</p>
+</div>
+<a
+    href="{{ url_for('admin.pedidos_anteriores') }}"
+    class="btn btn-outline-secondary btn-sm"
+>
+Ver pedidos anteriores
+</a>
+</div>
+</div>
+{% if pedidos_recientes %}
+<div class="table-responsive">
+<table class="table table-hover mb-0">
+<thead>
+<tr>
+<th class="ps-4">
+Pedido
+</th>
+<th>
+Cliente
+</th>
+<th>
+Estado actual
+</th>
+<th>
+Total
+</th>
+<th>
+Fecha
+</th>
+<th class="pe-4">
+Cambiar estado
+</th>
+</tr>
+</thead>
+<tbody>
+{% for pedido in pedidos_recientes %}
+<tr
+    id="pedidoRow{{ pedido.id }}"
+    class="{% if not pedido.visto_admin %}pedido-row-new{% endif %}"
+>
+<td class="ps-4">
+<button
+    type="button"
+    class="pedido-link"
+    data-bs-toggle="modal"
+    data-bs-target="#pedidoModal{{ pedido.id }}"
+>
+Pedido #{{ "%06d"|format(pedido.id) }}
+</button>
+{% if not pedido.visto_admin %}
+<span
+    id="pedidoNuevoBadge{{ pedido.id }}"
+    class="badge badge-new-order ms-2"
+>
+NUEVO
+</span>
+{% endif %}
+</td>
+<td>
+{% if pedido.cliente %}
+{{ pedido.cliente.nombre }}
+{% else %}
+<span class="text-muted">
+Cliente no disponible
+</span>
+{% endif %}
+</td>
+<td class="order-state-cell">
+{% if pedido.estado == "recibido" %}
+<span class="badge estado-recibido">
+Recibido
+</span>
+{% elif pedido.estado == "en_produccion" %}
+<span class="badge estado-proceso">
+En proceso
+</span>
+{% elif pedido.estado == "en_camino" %}
+<span class="badge estado-camino">
+En camino
+</span>
+{% elif pedido.estado == "entregado" %}
+<span class="badge estado-entregado">
+Entregado
+</span>
+{% else %}
+<span class="badge estado-otro">
+{{ pedido.estado.replace("_"," ")|title }}
+</span>
+{% endif %}
+</td>
+<td>
+${{ pedido.total_clp|clp }}
+</td>
+<td>
+{{ pedido.creado_en.strftime("%d-%m-%Y %H:%M") }}
+</td>
+<td class="order-change-cell pe-4">
+{% if pedido.estado in ["pagado","en_produccion","listo_para_retiro","en_camino"] %}
+<form
+    method="POST"
+    action="{{ url_for('admin.cambiar_estado_pedido', pedido_id=pedido.id) }}"
+    class="estado-form"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<select
+    name="estado"
+    class="form-select form-select-sm"
+    required
+>
+<option value="" disabled {% if pedido.estado == "pagado" %}selected{% endif %}>
+Seleccionar
+</option>
+<option value="en_produccion" {% if pedido.estado == "en_produccion" %}selected{% endif %}>
+En producción
+</option>
+{% if pedido.tipo_entrega == "retiro" %}
+<option value="listo_para_retiro" {% if pedido.estado == "listo_para_retiro" %}selected{% endif %}>
+Listo para retiro
+</option>
+{% elif pedido.tipo_entrega == "despacho" and pedido.transportista_envio and pedido.codigo_seguimiento %}
+<option value="en_camino" {% if pedido.estado == "en_camino" %}selected{% endif %}>
+En camino
+</option>
+{% endif %}
+<option value="entregado">
+Entregado
+</option>
+</select>
+<button
+    type="submit"
+    class="btn btn-sm btn-kraft"
+>
+Guardar
+</button>
+</form>
+{% else %}
+<span class="small text-muted">
+Se habilita cuando el pago completo
+esté confirmado.
+</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+<h3 class="h5 fw-bold">
+No hay pedidos activos
+</h3>
+<p class="mb-3">
+No hay pedidos pendientes de gestión.
+</p>
+<a
+    href="{{ url_for('admin.pedidos_anteriores') }}"
+    class="btn btn-outline-secondary"
+>
+Ver pedidos anteriores
+</a>
+</div>
+{% endif %}
+</section>
+</main>
+</div>
+</div>
+<!-- =====================================================
+     MODALES DE PEDIDOS
+===================================================== -->
+{% for pedido in pedidos_recientes %}
+<div
+    class="modal fade"
+    id="pedidoModal{{ pedido.id }}"
+    tabindex="-1"
+    aria-hidden="true"
+    data-pedido-id="{{ pedido.id }}"
+    data-visto-admin="{{ '1' if pedido.visto_admin else '0' }}"
+    data-marcar-visto-url="{{ url_for('admin.marcar_pedido_visto', pedido_id=pedido.id) }}"
+>
+<div class="modal-dialog modal-xl modal-dialog-scrollable">
+<div class="modal-content">
+<div class="modal-header modal-header-kraft">
+<div>
+<div class="small text-white-50 mb-1">
+Detalle del pedido
+</div>
+<h2 class="modal-title h4 fw-bold">
+Pedido #{{ "%06d"|format(pedido.id) }}
+</h2>
+</div>
+<button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="modal"
+    aria-label="Cerrar"
+></button>
+</div>
+<div class="modal-body p-4">
+<!-- INFORMACIÓN GENERAL -->
+<h3 class="h5 modal-section-title">
+Información general
+</h3>
+<div class="row g-3 mb-4">
+<div class="col-12 col-md-6 col-lg-3">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Cliente
+</div>
+<div class="pedido-info-value">
+{% if pedido.cliente %}
+{{ pedido.cliente.nombre }}
+{% else %}
+No disponible
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-lg-3">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Marca / emprendimiento
+</div>
+<div class="pedido-info-value">
+{% if pedido.cliente and pedido.cliente.nombre_marca %}
+{{ pedido.cliente.nombre_marca }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-lg-3">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Fecha del pedido
+</div>
+<div class="pedido-info-value">
+{{ pedido.creado_en.strftime("%d-%m-%Y %H:%M") }}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-lg-3">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Estado
+</div>
+<div class="pedido-info-value">
+{% if pedido.estado == "recibido" %}
+Recibido
+{% elif pedido.estado == "en_produccion" %}
+En proceso
+{% elif pedido.estado == "en_camino" %}
+En camino
+{% elif pedido.estado == "entregado" %}
+Entregado
+{% else %}
+{{ pedido.estado.replace("_"," ")|title }}
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+<!-- CONTACTO -->
+<h3 class="h5 modal-section-title">
+Datos de contacto
+</h3>
+<div class="row g-3 mb-4">
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Correo
+</div>
+<div class="pedido-info-value">
+{% if pedido.cliente and pedido.cliente.email %}
+{{ pedido.cliente.email }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Teléfono / WhatsApp
+</div>
+<div class="pedido-info-value">
+{% if pedido.cliente and pedido.cliente.telefono %}
+{{ pedido.cliente.telefono }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+RUT
+</div>
+<div class="pedido-info-value">
+{% if pedido.cliente and pedido.cliente.rut %}
+{{ pedido.cliente.rut }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCTOS -->
+<h3 class="h5 modal-section-title">
+Productos del pedido
+</h3>
+{% if pedido.items %}
+{% for item in pedido.items %}
+<div class="detalle-producto">
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+<div>
+<div class="detalle-producto-nombre">
+{% if item.producto %}
+{{ item.producto.nombre }}
+{% else %}
+Producto no disponible
+{% endif %}
+</div>
+{% if item.variante %}
+<div class="text-muted small mt-1">
+SKU: {{ item.variante.sku }}
+</div>
+{% endif %}
+</div>
+<div>
+{% if item.personalizado %}
+<span class="badge bg-warning text-dark">
+Con logo
+</span>
+{% else %}
+<span class="badge bg-light text-dark border">
+Sin logo
+</span>
+{% endif %}
+</div>
+</div>
+<div class="detalle-producto-grid">
+<div>
+<div class="detalle-label">
+Cantidad
+</div>
+<div class="detalle-value">
+{{ item.cantidad }} unidades
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Color
+</div>
+<div class="detalle-value">
+{% if item.variante and item.variante.color %}
+{{ item.variante.color }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Medidas
+</div>
+<div class="detalle-value">
+{% if item.variante %}
+{% if item.variante.ancho_cm %}
+{{ item.variante.ancho_cm }}
+{% if item.variante.alto_cm %}
+× {{ item.variante.alto_cm }}
+{% endif %}
+{% if item.variante.fuelle_cm %}
+× {{ item.variante.fuelle_cm }}
+{% endif %}
+cm
+{% else %}
+No informado
+{% endif %}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Tipo de asa
+</div>
+<div class="detalle-value">
+{% if item.variante and item.variante.tipo_asa %}
+{{ item.variante.tipo_asa }}
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Gramaje
+</div>
+<div class="detalle-value">
+{% if item.variante and item.variante.gramaje %}
+{{ item.variante.gramaje }} g
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Personalización
+</div>
+<div class="detalle-value">
+{% if item.personalizado %}
+Con logo
+{% else %}
+Sin logo
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Precio unitario
+</div>
+<div class="detalle-value">
+${{ item.precio_unitario|clp }}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Subtotal
+</div>
+<div class="detalle-value">
+${{ item.subtotal|clp }}
+</div>
+</div>
+</div>
+<!-- PERSONALIZACIÓN -->
+{% if item.personalizado %}
+<div class="personalizacion-admin">
+<div class="row g-3 align-items-start">
+<div class="col-12 col-md-auto">
+<div class="detalle-label mb-2">
+Logo del cliente
+</div>
+{% if item.personalizacion and item.personalizacion.logo_url %}
+<img
+    src="{{ url_for('static', filename=item.personalizacion.logo_url) }}"
+    alt="Logo enviado por el cliente"
+    class="personalizacion-admin-logo"
+>
+<div class="small text-muted mt-2 personalizacion-admin-archivo">
+{{ item.personalizacion.logo_url.split('/')[-1] }}
+</div>
+<div class="personalizacion-admin-actions">
+<a
+    href="{{ url_for('static', filename=item.personalizacion.logo_url) }}"
+    target="_blank"
+    rel="noopener"
+    class="btn btn-sm btn-outline-secondary"
+>
+Ver logo
+</a>
+<a
+    href="{{ url_for('static', filename=item.personalizacion.logo_url) }}"
+    download
+    class="btn btn-sm btn-kraft"
+>
+Descargar logo
+</a>
+</div>
+{% else %}
+<div class="text-muted small">
+No hay un archivo de logo asociado.
+</div>
+{% endif %}
+</div>
+<div class="col">
+<div class="detalle-label">
+Observaciones del cliente
+</div>
+<div class="detalle-value mt-1">
+{% if item.personalizacion and item.personalizacion.observaciones %}
+{{ item.personalizacion.observaciones }}
+{% else %}
+<span class="text-muted">
+Sin observaciones adicionales.
+</span>
+{% endif %}
+</div>
+{% if item.personalizacion %}
+<div class="detalle-label mt-3">
+Color de impresión
+</div>
+<div class="detalle-value mt-1">
+{{ item.personalizacion.color_impresion or "Un color" }}
+</div>
+<div class="detalle-label mt-3">
+Estado del diseño
+</div>
+<div class="detalle-value mt-1">
+{% if item.personalizacion.aprobada %}
+<span class="badge bg-success">
+Diseño aprobado
+</span>
+{% elif item.personalizacion.propuesta_url %}
+<span class="badge bg-warning text-dark">
+Esperando aprobación
+</span>
+{% else %}
+<span class="badge bg-secondary">
+Pendiente de propuesta
+</span>
+{% endif %}
+</div>
+<div class="propuesta-admin">
+<div class="detalle-label mb-2">
+Propuesta de diseño
+</div>
+{% if item.personalizacion.propuesta_url %}
+{% set propuesta_nombre = item.personalizacion.propuesta_url.split('/')[-1] %}
+{% set propuesta_extension = propuesta_nombre.rsplit('.',1)[-1]|lower %}
+<div class="d-flex flex-column flex-lg-row gap-3 align-items-lg-start mb-3">
+<div>
+{% if propuesta_extension == "pdf" %}
+<div class="propuesta-pdf">
+<i class="bi bi-file-earmark-pdf me-2"></i>
+PDF
+</div>
+{% else %}
+<img
+    src="{{ url_for('static', filename=item.personalizacion.propuesta_url) }}"
+    alt="Propuesta de diseño"
+    class="propuesta-preview"
+>
+{% endif %}
+<div class="small text-muted mt-2 personalizacion-admin-archivo">
+{{ propuesta_nombre }}
+</div>
+</div>
+<div>
+<div class="fw-semibold mb-2">
+Propuesta enviada al cliente
+</div>
+<div class="small text-muted mb-3">
+El cliente podrá revisar esta propuesta
+y aprobarla desde su pedido.
+</div>
+<div class="personalizacion-admin-actions">
+<a
+    href="{{ url_for('static', filename=item.personalizacion.propuesta_url) }}"
+    target="_blank"
+    rel="noopener"
+    class="btn btn-sm btn-outline-secondary"
+>
+Ver propuesta
+</a>
+<a
+    href="{{ url_for('static', filename=item.personalizacion.propuesta_url) }}"
+    download
+    class="btn btn-sm btn-outline-dark"
+>
+Descargar propuesta
+</a>
+</div>
+</div>
+</div>
+{% else %}
+<div class="small text-muted mb-3">
+Aún no se ha enviado una propuesta
+de diseño al cliente.
+</div>
+{% endif %}
+{% set abono_confirmado = namespace(valor=false) %}
+{% for pago in pedido.pagos %}
+{% if pago.tipo == "abono" and pago.estado == "pagado" %}
+{% set abono_confirmado.valor = true %}
+{% endif %}
+{% endfor %}
+{% if abono_confirmado.valor %}
+<form
+    method="POST"
+    action="{{ url_for('admin.subir_propuesta_personalizacion', personalizacion_id=item.personalizacion.id) }}"
+    enctype="multipart/form-data"
+    class="propuesta-form"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<label class="form-label fw-semibold">
+{% if item.personalizacion.propuesta_url %}
+Reemplazar propuesta
+{% else %}
+Subir propuesta
+{% endif %}
+</label>
+<input
+    type="file"
+    name="propuesta"
+    class="form-control"
+    accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf"
+    required
+>
+<div class="form-text">
+PNG, JPG, JPEG, WEBP o PDF.
+Máximo 10 MB.
+</div>
+<button
+    type="submit"
+    class="btn btn-kraft btn-sm mt-3"
+>
+{% if item.personalizacion.propuesta_url %}
+Reemplazar y enviar al cliente
+{% else %}
+Enviar propuesta al cliente
+{% endif %}
+</button>
+</form>
+{% else %}
+<div class="alert alert-warning mb-0">
+<strong>
+Abono pendiente.
+</strong>
+Antes de enviar una propuesta de diseño,
+confirma que el 10% del pedido fue recibido
+en la cuenta bancaria de Handle Kraft.
+</div>
+{% endif %}
+</div>
+{% endif %}
+</div>
+</div>
+</div>
+{% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="alert alert-warning">
+Este pedido no tiene productos registrados.
+</div>
+{% endif %}
+<!-- ENTREGA -->
+<h3 class="h5 modal-section-title mt-4">
+Entrega
+</h3>
+<div class="row g-3 mb-4">
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Tipo de entrega
+</div>
+<div class="pedido-info-value">
+{% if pedido.tipo_entrega == "retiro" %}
+Retiro en local
+{% else %}
+Despacho por pagar
+{% endif %}
+</div>
+</div>
+</div>
+{% if pedido.tipo_entrega == "despacho" %}
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Transportista
+</div>
+<div class="pedido-info-value">
+{% if pedido.transportista_envio == "starken" %}
+Starken
+{% elif pedido.transportista_envio == "chilexpress" %}
+Chilexpress
+{% else %}
+No informado
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Modalidad
+</div>
+<div class="pedido-info-value">
+Envío por pagar
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Dirección
+</div>
+<div class="pedido-info-value">
+{{ pedido.direccion or "No informada" }}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Comuna / Región
+</div>
+<div class="pedido-info-value">
+{{ pedido.comuna or "No informada" }}
+{% if pedido.region %}
+· {{ pedido.region }}
+{% endif %}
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="pedido-info-card">
+<div class="pedido-info-title">
+Código de seguimiento
+</div>
+<div class="pedido-info-value shipping-code">
+{{ pedido.codigo_seguimiento or "Pendiente" }}
+</div>
+</div>
+</div>
+{% endif %}
+</div>
+{% if pedido.tipo_entrega == "despacho" %}
+<div class="shipping-admin mb-4">
+<div class="shipping-admin-title">
+<i class="bi bi-truck me-1"></i>Gestión del despacho
+</div>
+<div class="shipping-admin-text">
+El envío es por pagar. Handle Kraft no cobra el despacho: registra aquí el transportista y el código entregado por la empresa de transporte.
+</div>
+<form method="POST" action="{{ url_for('admin.actualizar_despacho_pedido', pedido_id=pedido.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="shipping-admin-grid">
+<div>
+<label class="form-label fw-semibold" for="transportista{{ pedido.id }}">
+Transportista
+</label>
+<select
+    class="form-select"
+    id="transportista{{ pedido.id }}"
+    name="transportista_envio"
+    required
+>
+<option value="" disabled {% if not pedido.transportista_envio %}selected{% endif %}>
+Seleccionar
+</option>
+<option value="starken" {% if pedido.transportista_envio == "starken" %}selected{% endif %}>
+Starken
+</option>
+<option value="chilexpress" {% if pedido.transportista_envio == "chilexpress" %}selected{% endif %}>
+Chilexpress
+</option>
+</select>
+</div>
+<div>
+<label class="form-label fw-semibold" for="seguimiento{{ pedido.id }}">
+Código de seguimiento
+</label>
+<input
+    type="text"
+    class="form-control"
+    id="seguimiento{{ pedido.id }}"
+    name="codigo_seguimiento"
+    maxlength="120"
+    value="{{ pedido.codigo_seguimiento or '' }}"
+    placeholder="Ingresa el código del envío"
+>
+</div>
+</div>
+<div class="shipping-admin-actions">
+<button
+    type="submit"
+    name="accion"
+    value="guardar"
+    class="btn btn-sm btn-outline-secondary"
+>
+Guardar datos
+</button>
+{% if pedido.estado in ["pagado","en_produccion","en_camino"] %}
+<button
+    type="submit"
+    name="accion"
+    value="en_camino"
+    class="btn btn-sm btn-kraft"
+    onclick="return confirm('¿Confirmas que el pedido ya fue entregado al transportista y está en camino?');"
+>
+{% if pedido.estado == "en_camino" %}
+Guardar seguimiento
+{% else %}
+Guardar y marcar En camino
+{% endif %}
+</button>
+{% else %}
+<span class="small text-muted align-self-center">
+Podrás marcarlo En camino cuando el pago completo esté confirmado.
+</span>
+{% endif %}
+</div>
+</form>
+</div>
+{% else %}
+<div class="alert alert-light border mb-4">
+<i class="bi bi-shop me-1"></i>
+Este pedido corresponde a <strong>retiro en local</strong>. Cuando esté preparado, cambia su estado a <strong>Listo para retiro</strong>.
+</div>
+{% endif %}
+<!-- PAGOS -->
+<h3 class="h5 modal-section-title">
+Pago
+</h3>
+{% if pedido.pagos %}
+<div class="payment-admin-list mb-4">
+{% for pago in pedido.pagos %}
+<div class="payment-admin-card">
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+<div>
+<div class="fw-bold">
+{% if pago.tipo == "abono" %}
+Abono inicial 10%
+{% elif pago.tipo == "saldo" %}
+Saldo restante
+{% else %}
+Pago total
+{% endif %}
+</div>
+<div class="small text-muted mt-1">
+Pago #{{ pago.id }}
+{% if pago.creado_en %}
+· {{ pago.creado_en.strftime("%d-%m-%Y %H:%M") }}
+{% endif %}
+</div>
+</div>
+<div>
+{% if pago.estado == "pagado" %}
+<span class="badge payment-status-paid">
+Pago confirmado
+</span>
+{% elif pago.estado == "en_revision" %}
+<span class="badge payment-status-review">
+En revisión
+</span>
+{% elif pago.estado == "rechazado" %}
+<span class="badge payment-status-rejected">
+Rechazado
+</span>
+{% else %}
+<span class="badge payment-status-pending">
+Pendiente
+</span>
+{% endif %}
+</div>
+</div>
+<div class="payment-admin-grid">
+<div>
+<div class="detalle-label">
+Método
+</div>
+<div class="detalle-value">
+{% if pago.metodo == "transferencia" %}
+Transferencia bancaria
+{% elif pago.metodo == "webpay" %}
+Webpay
+{% else %}
+{{ pago.metodo|title }}
+{% endif %}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Monto
+</div>
+<div class="detalle-value">
+${{ pago.monto|clp }}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Estado
+</div>
+<div class="detalle-value">
+{{ pago.estado.replace("_"," ")|title }}
+</div>
+</div>
+<div>
+<div class="detalle-label">
+Referencia
+</div>
+<div class="payment-admin-reference">
+HANDLE KRAFT - PEDIDO #{{ "%06d"|format(pedido.id) }}
+</div>
+</div>
+</div>
+{% if pago.metodo == "transferencia" and pago.estado in ["pendiente","en_revision"] %}
+<div class="payment-admin-actions">
+<div class="small text-muted flex-grow-1">
+Verifica primero que el dinero haya ingresado
+realmente a la cuenta bancaria de Handle Kraft.
+No confirmes el pago basándote en un comprobante.
+</div>
+<form
+    method="POST"
+    action="{{ url_for('admin.confirmar_pago_transferencia', pago_id=pago.id) }}"
+    onsubmit="return confirm('¿Confirmas que verificaste este pago directamente en la cuenta bancaria de Handle Kraft?');"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<button
+    type="submit"
+    class="btn btn-success btn-sm"
+>
+Confirmar pago recibido
+</button>
+</form>
+</div>
+{% elif pago.estado == "pagado" %}
+<div class="payment-admin-actions">
+<span class="text-success fw-semibold">
+✓ Pago verificado y confirmado por Handle Kraft.
+</span>
+</div>
+{% endif %}
+</div>
+{% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning mb-4">
+Este pedido no tiene pagos registrados.
+</div>
+{% endif %}
+<!-- RESUMEN -->
+<div class="resumen-pedido">
+<h3 class="h5 fw-bold mb-3">
+Resumen del pedido
+</h3>
+<div class="resumen-linea">
+<span>
+Subtotal productos
+</span>
+<strong>
+${{ pedido.subtotal_clp|clp }}
+</strong>
+</div>
+<div class="resumen-linea">
+<span>
+Entrega
+</span>
+<strong>
+{% if pedido.tipo_entrega == "retiro" %}
+Retiro en local
+{% else %}
+Envío por pagar
+{% endif %}
+</strong>
+</div>
+{% if pedido.tipo_entrega == "despacho" %}
+<div class="resumen-linea">
+<span>
+Transportista
+</span>
+<strong>
+{% if pedido.transportista_envio == "starken" %}
+Starken
+{% elif pedido.transportista_envio == "chilexpress" %}
+Chilexpress
+{% else %}
+No informado
+{% endif %}
+</strong>
+</div>
+{% endif %}
+<div class="resumen-linea">
+<span>
+Saldo pendiente
+</span>
+<strong>
+${{ pedido.saldo_pendiente|clp }}
+</strong>
+</div>
+{% set pagos_confirmados = namespace(total=0) %}
+{% for pago in pedido.pagos %}
+{% if pago.estado == "pagado" %}
+{% set pagos_confirmados.total = pagos_confirmados.total + pago.monto %}
+{% endif %}
+{% endfor %}
+<div class="resumen-linea">
+<span>
+Total pagado confirmado
+</span>
+<strong>
+${{ pagos_confirmados.total|clp }}
+</strong>
+</div>
+<div class="resumen-linea resumen-total">
+<span>
+Total Handle Kraft
+</span>
+<span>
+${{ pedido.total_clp|clp }}
+</span>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+<button
+    type="button"
+    class="btn btn-outline-secondary"
+    data-bs-dismiss="modal"
+>
+Cerrar
+</button>
+</div>
+</div>
+</div>
+</div>
+{% endfor %}
+<!-- =====================================================
+     TOAST
+===================================================== -->
+<div
+    class="toast-container position-fixed top-0 end-0 p-3"
+    style="z-index:2000"
+>
+<div
+    id="newOrderToast"
+    class="toast notification-toast"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+>
+<div class="toast-header">
+<strong class="me-auto">
+Handle Kraft
+</strong>
+<small>
+Ahora
+</small>
+<button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="toast"
+    aria-label="Cerrar"
+></button>
+</div>
+<div class="toast-body">
+<i class="bi bi-bell me-1"></i>
+<strong>
+Nuevo pedido recibido.
+</strong>
+Revisa el panel de pedidos.
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+const menuButton=
+    document.getElementById(
+        "menuButton"
+    );
+const sidebar=
+    document.getElementById(
+        "sidebar"
+    );
+const notificationCount=
+    document.getElementById(
+        "notificationCount"
+    );
+const notificationDropdownCount=
+    document.getElementById(
+        "notificationDropdownCount"
+    );
+const notificationList=
+    document.getElementById(
+        "notificationList"
+    );
+const newOrdersAlert=
+    document.getElementById(
+        "newOrdersAlert"
+    );
+const newOrdersAlertCount=
+    document.getElementById(
+        "newOrdersAlertCount"
+    );
+const csrfToken=
+    document.querySelector(
+        'meta[name="csrf-token"]'
+    ).content;
+const notificationsUrl=
+    "{{ url_for('admin.notificaciones_pedidos') }}";
+const panelUrl=
+    "{{ url_for('admin.panel_admin') }}";
+let cantidadPedidosNuevos=
+    Number(
+        "{{ pedidos_nuevos|int }}"
+    );
+/* =========================================================
+   MENÚ MÓVIL
+========================================================= */
+if(
+    menuButton &&
+    sidebar
+){
+    menuButton.addEventListener(
+        "click",
+        ()=>{
+            sidebar.classList.toggle(
+                "open"
+            );
+        }
+    );
+}
+/* =========================================================
+   FORMATO CLP
+========================================================= */
+function formatearCLP(valor){
+    return new Intl.NumberFormat(
+        "es-CL",
+        {
+            style:"currency",
+            currency:"CLP",
+            maximumFractionDigits:0
+        }
+    ).format(
+        Number(
+            valor || 0
+        )
+    );
+}
+/* =========================================================
+   CONTADORES
+========================================================= */
+function actualizarContadores(cantidad){
+    cantidadPedidosNuevos=
+        Number(
+            cantidad || 0
+        );
+    if(notificationCount){
+        notificationCount.textContent=
+            cantidadPedidosNuevos;
+        notificationCount
+            .classList
+            .toggle(
+                "d-none",
+                cantidadPedidosNuevos===0
+            );
+    }
+    if(notificationDropdownCount){
+        notificationDropdownCount.textContent=
+            cantidadPedidosNuevos;
+        notificationDropdownCount
+            .classList
+            .toggle(
+                "bg-danger",
+                cantidadPedidosNuevos>0
+            );
+        notificationDropdownCount
+            .classList
+            .toggle(
+                "bg-secondary",
+                cantidadPedidosNuevos===0
+            );
+    }
+    if(newOrdersAlert){
+        newOrdersAlert
+            .classList
+            .toggle(
+                "d-none",
+                cantidadPedidosNuevos===0
+            );
+    }
+    if(newOrdersAlertCount){
+        newOrdersAlertCount.textContent=
+            cantidadPedidosNuevos;
+    }
+}
+/* =========================================================
+   ABRIR PEDIDO
+========================================================= */
+function abrirPedidoDesdeNotificacion(
+    pedidoId
+){
+    const modalElement=
+        document.getElementById(
+            `pedidoModal${pedidoId}`
+        );
+    if(modalElement){
+        bootstrap.Modal
+            .getOrCreateInstance(
+                modalElement
+            )
+            .show();
+        return;
+    }
+    window.location.href=
+        `${panelUrl}?pedido=${pedidoId}#pedidos`;
+}
+/* =========================================================
+   BOTONES DE NOTIFICACIONES
+========================================================= */
+function conectarBotonesNotificacion(){
+    document
+        .querySelectorAll(
+            ".js-notification-order"
+        )
+        .forEach(
+            boton=>{
+                boton.addEventListener(
+                    "click",
+                    ()=>{
+                        abrirPedidoDesdeNotificacion(
+                            boton.dataset.pedidoId
+                        );
+                    }
+                );
+            }
+        );
+}
+/* =========================================================
+   RENDER NOTIFICACIONES
+========================================================= */
+function renderizarNotificaciones(
+    pedidos
+){
+    if(!notificationList){
+        return;
+    }
+    notificationList.innerHTML="";
+    if(
+        !pedidos ||
+        pedidos.length===0
+    ){
+        const vacio=
+            document.createElement(
+                "div"
+            );
+        vacio.className=
+            "notification-empty";
+        vacio.textContent=
+            "No tienes pedidos nuevos.";
+        notificationList
+            .appendChild(
+                vacio
+            );
+        return;
+    }
+    pedidos.forEach(
+        pedido=>{
+            const boton=
+                document.createElement(
+                    "button"
+                );
+            boton.type="button";
+            boton.className=
+                "notification-item js-notification-order";
+            boton.dataset.pedidoId=
+                pedido.id;
+            const titulo=
+                document.createElement(
+                    "span"
+                );
+            titulo.className=
+                "notification-order";
+            titulo.textContent=
+                `Nuevo · Pedido #${String(
+                    pedido.id
+                ).padStart(
+                    6,
+                    "0"
+                )}`;
+            const detalle=
+                document.createElement(
+                    "span"
+                );
+            detalle.className=
+                "notification-detail";
+            detalle.textContent=
+                `${pedido.cliente} · ${formatearCLP(
+                    pedido.total
+                )}`;
+            boton.appendChild(
+                titulo
+            );
+            boton.appendChild(
+                detalle
+            );
+            boton.addEventListener(
+                "click",
+                ()=>{
+                    abrirPedidoDesdeNotificacion(
+                        pedido.id
+                    );
+                }
+            );
+            notificationList
+                .appendChild(
+                    boton
+                );
+        }
+    );
+}
+/* =========================================================
+   CONSULTAR NOTIFICACIONES
+========================================================= */
+async function consultarNotificaciones(){
+    try{
+        const respuesta=
+            await fetch(
+                notificationsUrl,
+                {
+                    method:"GET",
+                    headers:{
+                        "Accept":"application/json"
+                    },
+                    cache:"no-store"
+                }
+            );
+        if(!respuesta.ok){
+            return;
+        }
+        const datos=
+            await respuesta.json();
+        if(!datos.ok){
+            return;
+        }
+        const cantidadAnterior=
+            cantidadPedidosNuevos;
+        actualizarContadores(
+            datos.cantidad
+        );
+        renderizarNotificaciones(
+            datos.pedidos
+        );
+        if(
+            datos.cantidad>
+            cantidadAnterior
+        ){
+            const toastElement=
+                document.getElementById(
+                    "newOrderToast"
+                );
+            if(toastElement){
+                bootstrap.Toast
+                    .getOrCreateInstance(
+                        toastElement,
+                        {
+                            delay:7000
+                        }
+                    )
+                    .show();
+            }
+        }
+    }catch(error){
+        console.error(
+            "No fue posible consultar las notificaciones:",
+            error
+        );
+    }
+}
+/* =========================================================
+   MARCAR PEDIDO COMO VISTO
+========================================================= */
+async function marcarPedidoComoVisto(
+    modalElement
+){
+    if(!modalElement){
+        return;
+    }
+    if(
+        modalElement.dataset.vistoAdmin===
+        "1"
+    ){
+        return;
+    }
+    const pedidoId=
+        modalElement.dataset.pedidoId;
+    const url=
+        modalElement.dataset.marcarVistoUrl;
+    if(
+        !pedidoId ||
+        !url
+    ){
+        return;
+    }
+    try{
+        const respuesta=
+            await fetch(
+                url,
+                {
+                    method:"POST",
+                    headers:{
+                        "X-CSRFToken":csrfToken,
+                        "Accept":"application/json"
+                    }
+                }
+            );
+        if(!respuesta.ok){
+            return;
+        }
+        const datos=
+            await respuesta.json();
+        if(!datos.ok){
+            return;
+        }
+        modalElement.dataset.vistoAdmin=
+            "1";
+        const badge=
+            document.getElementById(
+                `pedidoNuevoBadge${pedidoId}`
+            );
+        if(badge){
+            badge.remove();
+        }
+        const fila=
+            document.getElementById(
+                `pedidoRow${pedidoId}`
+            );
+        if(fila){
+            fila.classList.remove(
+                "pedido-row-new"
+            );
+        }
+        actualizarContadores(
+            datos.pedidos_nuevos
+        );
+        consultarNotificaciones();
+    }catch(error){
+        console.error(
+            "No fue posible marcar el pedido como visto:",
+            error
+        );
+    }
+}
+/* =========================================================
+   EVENTOS MODALES
+========================================================= */
+document
+    .querySelectorAll(
+        '[id^="pedidoModal"]'
+    )
+    .forEach(
+        modalElement=>{
+            modalElement.addEventListener(
+                "shown.bs.modal",
+                ()=>{
+                    marcarPedidoComoVisto(
+                        modalElement
+                    );
+                }
+            );
+        }
+    );
+conectarBotonesNotificacion();
+/* =========================================================
+   ABRIR PEDIDO DESDE URL
+========================================================= */
+const pedidoSolicitado=
+    new URLSearchParams(
+        window.location.search
+    ).get(
+        "pedido"
+    );
+if(pedidoSolicitado){
+    const modalSolicitado=
+        document.getElementById(
+            `pedidoModal${pedidoSolicitado}`
+        );
+    if(modalSolicitado){
+        bootstrap.Modal
+            .getOrCreateInstance(
+                modalSolicitado
+            )
+            .show();
+    }
+}
+/* =========================================================
+   POLLING
+========================================================= */
+setInterval(
+    consultarNotificaciones,
+    15000
+);
+</script>
+</body>
+</html>

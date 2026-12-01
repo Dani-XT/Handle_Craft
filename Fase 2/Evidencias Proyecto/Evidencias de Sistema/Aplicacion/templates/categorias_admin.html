@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipos de producto | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --surface:#f6f6f4;
+    --text:#252525;
+    --muted:#747474;
+    --border:#e5e2de;
+    --success:#18794e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+.admin-layout{min-height:100vh;display:flex}
+.sidebar{
+    position:fixed;inset:0 auto 0 0;width:238px;background:#fff;
+    border-right:1px solid var(--border);padding:24px 16px;
+    overflow-y:auto;z-index:1000;
+}
+.main-content{width:calc(100% - 238px);margin-left:238px;min-height:100vh}
+.brand{padding:0 10px 22px;border-bottom:1px solid var(--border)}
+.brand-name{color:#111;font-size:1.05rem;font-weight:800;letter-spacing:.16em}
+.brand-subtitle{color:var(--muted);font-size:.7rem;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+.sidebar-menu{margin-top:19px}
+.menu-label{
+    padding:0 10px;margin:22px 0 8px;color:#aaa39d;
+    font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+}
+.menu-link{
+    display:flex;align-items:center;gap:11px;padding:10px 11px;
+    margin-bottom:2px;border-radius:5px;color:#555;font-size:.83rem;transition:.15s;
+}
+.menu-link:hover{background:#f5f2ee;color:#111}
+.menu-link.active{background:#f3ece5;color:var(--kraft-dark);font-weight:700}
+.menu-icon{width:20px;text-align:center;color:#8b827a;font-size:1rem}
+.menu-link.active .menu-icon{color:var(--kraft)}
+.disabled-link{opacity:.42;cursor:not-allowed}
+.sidebar-user{margin-top:30px;padding:16px 10px 0;border-top:1px solid var(--border)}
+.sidebar-user-name{color:#222;font-weight:700;font-size:.82rem}
+.sidebar-user-role{color:var(--muted);font-size:.7rem;margin-top:2px}
+.topbar{
+    min-height:72px;padding:13px 30px;background:#fff;
+    border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    position:sticky;top:0;z-index:900;
+}
+.topbar-title{margin:0;color:#151515;font-size:1.15rem;font-weight:800}
+.topbar-description{color:var(--muted);font-size:.76rem;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.mobile-menu-button{display:none;border-radius:5px}
+.page-content{padding:30px 32px 45px}
+.page-header{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:25px;padding-bottom:25px;margin-bottom:25px;border-bottom:1px solid var(--border);
+}
+.page-eyebrow{
+    color:var(--kraft-dark);font-size:.67rem;font-weight:800;
+    text-transform:uppercase;letter-spacing:.14em;margin-bottom:7px;
+}
+.page-title{margin:0;color:#111;font-size:1.9rem;font-weight:800;letter-spacing:-.035em}
+.page-description{color:var(--muted);font-size:.8rem;line-height:1.55;max-width:650px;margin-top:7px}
+.info-strip{
+    background:#f7f2ec;border-left:3px solid var(--kraft);
+    padding:17px 19px;margin-bottom:25px;
+}
+.info-title{font-size:.81rem;font-weight:800;color:#33271d;margin-bottom:5px}
+.info-text{font-size:.73rem;color:#6c5d50;line-height:1.55;margin:0}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.example{
+    padding:4px 8px;border:1px solid #dfd3c7;background:#fff;
+    color:#6c5138;font-size:.66rem;font-weight:650;
+}
+.content-section{
+    background:#fff;border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+.section-header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:18px 20px;border-bottom:1px solid var(--border);
+}
+.section-title{font-size:.97rem;font-weight:800;color:#171717;margin:0}
+.section-description{font-size:.72rem;color:var(--muted);margin-top:4px}
+.table{margin:0;font-size:.78rem}
+.table thead th{
+    background:#faf9f7;color:#777;border-bottom:1px solid var(--border);
+    font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;
+    font-weight:800;padding-top:12px;padding-bottom:12px;white-space:nowrap;
+}
+.table tbody td{
+    padding-top:14px;padding-bottom:14px;
+    vertical-align:middle;border-color:#efedea;
+}
+.table-hover>tbody>tr:hover>*{background:#faf9f7}
+.type-name{font-size:.83rem;font-weight:800;color:#222}
+.description-cell{max-width:420px;color:#666}
+.product-count{
+    display:inline-flex;min-width:31px;height:27px;align-items:center;
+    justify-content:center;background:#f2ece6;color:var(--kraft-dark);
+    font-size:.72rem;font-weight:800;border-radius:4px;padding:0 7px;
+}
+.status{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 8px;border-radius:4px;font-size:.66rem;font-weight:750;
+}
+.status-active{background:#edf7f1;color:var(--success)}
+.status-inactive{background:#eee;color:#666}
+.btn-kraft{
+    background:var(--kraft);border-color:var(--kraft);
+    color:#fff;border-radius:5px;font-weight:700;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff;
+}
+.btn-outline-primary{color:#555;border-color:#cfc9c3;border-radius:5px}
+.btn-outline-primary:hover{background:#555;border-color:#555}
+.btn-outline-danger,.btn-outline-success,.btn-outline-secondary{border-radius:5px}
+.empty-state{padding:50px 20px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:2rem;color:var(--kraft);margin-bottom:12px}
+@media(max-width:991.98px){
+    .sidebar{transform:translateX(-100%);transition:.25s;box-shadow:10px 0 35px rgba(0,0,0,.08)}
+    .sidebar.open{transform:translateX(0)}
+    .main-content{width:100%;margin-left:0}
+    .mobile-menu-button{display:inline-block}
+    .topbar{padding:12px 16px}
+    .page-content{padding:22px 16px 35px}
+}
+@media(max-width:575.98px){
+    .topbar-description{display:none}
+    .topbar-actions .btn-kraft{display:none}
+    .page-header{flex-direction:column}
+    .page-title{font-size:1.6rem}
+    .section-header{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+    <div class="brand-name notranslate" translate="no">HANDLE KRAFT</div>
+    <div class="brand-subtitle">Panel de administración</div>
+</div>
+<nav class="sidebar-menu">
+<div class="menu-label">Principal</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}">
+    <span class="menu-icon"><i class="bi bi-grid"></i></span>
+    Dashboard
+</a>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#productos">
+    <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
+    Productos
+</a>
+<a class="menu-link" href="{{ url_for('admin.nuevo_producto') }}">
+    <span class="menu-icon"><i class="bi bi-plus-lg"></i></span>
+    Crear producto
+</a>
+<a class="menu-link active" href="{{ url_for('admin.listar_categorias') }}">
+    <span class="menu-icon"><i class="bi bi-tags"></i></span>
+    Tipos de producto
+</a>
+<div class="menu-label">Operaciones</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#pedidos">
+    <span class="menu-icon"><i class="bi bi-receipt"></i></span>
+    Pedidos
+</a>
+<a class="menu-link" href="{{ url_for('admin.pedidos_anteriores') }}">
+    <span class="menu-icon"><i class="bi bi-archive"></i></span>
+    Pedidos anteriores
+</a>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-people"></i></span>
+    Clientes
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-pencil"></i></span>
+    Personalizaciones
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-truck"></i></span>
+    Despachos
+</span>
+<div class="menu-label">Sistema</div>
+<a class="menu-link" href="{{ url_for('index') }}">
+    <span class="menu-icon"><i class="bi bi-box-arrow-up-right"></i></span>
+    Ver tienda
+</a>
+</nav>
+<div class="sidebar-user">
+    <div class="sidebar-user-name">{{ current_user.nombre }}</div>
+    <div class="sidebar-user-role">{{ current_user.rol|title }}</div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-secondary btn-sm w-100 mt-3">Cerrar sesión</a>
+</div>
+</aside>
+<div class="main-content">
+<header class="topbar">
+<div class="d-flex align-items-center gap-3">
+<button type="button" class="btn btn-outline-dark mobile-menu-button" id="menuButton">
+    <i class="bi bi-list"></i>
+</button>
+<div>
+    <h1 class="topbar-title">Tipos de producto</h1>
+    <div class="topbar-description">Organización del catálogo</div>
+</div>
+</div>
+<div class="topbar-actions">
+<a href="{{ url_for('admin.panel_admin') }}" class="btn btn-outline-secondary btn-sm">Volver al panel</a>
+<a href="{{ url_for('admin.nueva_categoria') }}" class="btn btn-kraft btn-sm">+ Nuevo tipo</a>
+</div>
+</header>
+<main class="page-content">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<section class="page-header">
+<div>
+    <div class="page-eyebrow">Administración de productos</div>
+    <h2 class="page-title">Tipos de producto</h2>
+    <div class="page-description">Define las familias de packaging que vende Handle Kraft.</div>
+</div>
+<a href="{{ url_for('admin.nueva_categoria') }}" class="btn btn-kraft">
+    <i class="bi bi-plus-lg me-1"></i>
+    Agregar tipo
+</a>
+</section>
+<section class="info-strip">
+<div class="info-title">¿Qué es un tipo de producto?</div>
+<p class="info-text">Es la familia general a la que pertenece un producto. Esto permite incorporar nuevas líneas de packaging sin modificar el código del sistema.</p>
+<div class="examples">
+    <span class="example">Bolsas de papel</span>
+    <span class="example">Bolsas para vino</span>
+    <span class="example">Cajas</span>
+    <span class="example">Bolsas zipper</span>
+    <span class="example">Sobres</span>
+    <span class="example">Etiquetas</span>
+</div>
+<p class="info-text mt-2">
+<strong>Importante:</strong>
+Kraft, blanco, negro u otros colores y acabados se configuran dentro de las presentaciones, no como tipos de producto.
+</p>
+</section>
+<section class="content-section">
+<div class="section-header">
+<div>
+    <h3 class="section-title">Tipos registrados</h3>
+    <div class="section-description">Administra las familias disponibles en el catálogo.</div>
+</div>
+<a href="{{ url_for('admin.nueva_categoria') }}" class="btn btn-kraft btn-sm">+ Nuevo tipo</a>
+</div>
+{% if categorias %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+    <th class="ps-4">Tipo de producto</th>
+    <th>Descripción</th>
+    <th class="text-center">Productos</th>
+    <th>Estado</th>
+    <th class="pe-4">Acciones</th>
+</tr>
+</thead>
+<tbody>
+{% for categoria in categorias %}
+<tr>
+<td class="ps-4">
+    <div class="type-name">{{ categoria.nombre }}</div>
+</td>
+<td class="description-cell">
+{% if categoria.descripcion %}
+{{ categoria.descripcion }}
+{% else %}
+<span class="text-muted">Sin descripción</span>
+{% endif %}
+</td>
+<td class="text-center">
+    <span class="product-count">{{ categoria.productos|length }}</span>
+</td>
+<td>
+{% if categoria.activa %}
+<span class="status status-active">
+    <i class="bi bi-check-circle"></i>
+    Activo
+</span>
+{% else %}
+<span class="status status-inactive">
+    <i class="bi bi-eye-slash"></i>
+    Inactivo
+</span>
+{% endif %}
+</td>
+<td class="pe-4">
+<div class="d-flex flex-wrap gap-2">
+<a href="{{ url_for('admin.editar_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+{% if categoria.activa %}
+<form method="POST" action="{{ url_for('admin.desactivar_categoria', categoria_id=categoria.id) }}" onsubmit="return confirm('¿Quieres desactivar este tipo de producto?');">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" class="btn btn-sm btn-outline-danger">Desactivar</button>
+</form>
+{% else %}
+<form method="POST" action="{{ url_for('admin.activar_categoria', categoria_id=categoria.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" class="btn btn-sm btn-outline-success">Activar</button>
+</form>
+{% endif %}
+{% if categoria.productos|length == 0 %}
+<form method="POST" action="{{ url_for('admin.eliminar_categoria', categoria_id=categoria.id) }}" onsubmit="return confirm('¿Seguro que deseas eliminar este tipo de producto? Esta acción no se puede deshacer.');">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" class="btn btn-sm btn-danger">
+    <i class="bi bi-trash me-1"></i>
+    Eliminar
+</button>
+</form>
+{% endif %}
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+<div class="empty-icon">
+    <i class="bi bi-tags"></i>
+</div>
+<h3 class="h6 fw-bold text-dark">No hay tipos de producto</h3>
+<p>Crea el primer tipo para comenzar a organizar el catálogo.</p>
+<a href="{{ url_for('admin.nueva_categoria') }}" class="btn btn-kraft">Crear primer tipo</a>
+</div>
+{% endif %}
+</section>
+</main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const menuButton=document.getElementById("menuButton");
+const sidebar=document.getElementById("sidebar");
+if(menuButton&&sidebar){
+    menuButton.addEventListener("click",()=>{
+        sidebar.classList.toggle("open");
+    });
+}
+</script>
+</body>
+</html>

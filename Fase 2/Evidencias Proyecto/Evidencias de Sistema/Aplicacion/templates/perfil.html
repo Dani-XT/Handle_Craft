@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --cream:#f8f6f3;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#727272;
+    --white:#fff;
+    --border:#e6e2dd;
+    --green:#18794e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+
+.top-strip{
+    min-height:34px;background:var(--kraft);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    padding:5px 18px;font-size:.72rem;
+}
+.navbar{
+    min-height:72px;background:#fff;border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:1000;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#111}
+.brand-mark{
+    width:38px;height:38px;background:var(--kraft);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.78rem;font-weight:800;letter-spacing:.06em;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{font-size:.89rem;font-weight:800;letter-spacing:.12em}
+.brand-subtitle{font-size:.61rem;color:#888;margin-top:4px;text-transform:uppercase}
+.nav-link{font-size:.78rem;color:#555!important}
+.nav-link:hover,.nav-link.active{color:var(--kraft-dark)!important}
+
+.page-header{
+    background:linear-gradient(90deg,#f7f1eb 0%,#faf7f3 65%,#f1e8df 100%);
+    border-bottom:1px solid var(--border);padding:42px 0;
+}
+.page-eyebrow{
+    color:var(--kraft-dark);font-size:.66rem;font-weight:800;
+    letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;
+}
+.page-title{
+    margin:0;color:#111;font-size:2rem;font-weight:800;
+    letter-spacing:-.04em;
+}
+.page-description{
+    color:var(--muted);font-size:.78rem;
+    line-height:1.55;margin-top:7px;
+}
+
+.page-content{padding:38px 0 55px}
+.account-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 320px;
+    gap:45px;align-items:start;
+}
+
+.profile-header{
+    display:flex;align-items:center;gap:16px;
+    padding-bottom:22px;border-bottom:1px solid var(--border);
+}
+.profile-icon{
+    width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--cream);color:var(--kraft-dark);
+    font-size:1.3rem;font-weight:800;flex-shrink:0;
+}
+.profile-name{
+    color:#171717;font-size:1.15rem;font-weight:800;margin:0;
+}
+.profile-brand{color:var(--muted);font-size:.74rem;margin-top:3px}
+
+.info-section{padding:25px 0;border-bottom:1px solid var(--border)}
+.section-title{font-size:.9rem;font-weight:800;color:#222;margin-bottom:17px}
+.info-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px 35px;
+}
+.info-item{min-width:0}
+.info-label{
+    color:#999;font-size:.61rem;font-weight:800;
+    text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;
+}
+.info-value{
+    color:#333;font-size:.79rem;font-weight:650;
+    overflow-wrap:anywhere;
+}
+.empty-value{color:#999;font-weight:400}
+
+.role-badge{
+    display:inline-flex;align-items:center;
+    padding:4px 8px;border-radius:4px;
+    font-size:.65rem;font-weight:750;
+}
+.role-admin{background:#eee;color:#333}
+.role-dev{background:#fff4d6;color:#846000}
+.role-client{background:#edf7f1;color:var(--green)}
+
+.account-side{
+    position:sticky;top:103px;
+}
+.side-section{
+    background:var(--cream);
+    border-left:3px solid var(--kraft);
+    padding:20px;margin-bottom:16px;
+}
+.side-title{font-size:.87rem;font-weight:800;color:#222;margin-bottom:7px}
+.side-description{
+    color:var(--muted);font-size:.72rem;line-height:1.55;margin-bottom:16px;
+}
+.order-count{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 0;border-top:1px solid #ddd4cb;
+    border-bottom:1px solid #ddd4cb;
+    font-size:.75rem;
+}
+.order-count strong{font-size:1rem;color:#222}
+
+.order-steps{display:grid;gap:8px;margin-bottom:17px}
+.order-step{
+    display:flex;align-items:center;gap:9px;
+    color:#555;font-size:.7rem;
+}
+.order-step i{
+    width:23px;height:23px;border-radius:50%;
+    background:#eadfd4;color:var(--kraft-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.67rem;
+}
+
+.btn-kraft{
+    background:var(--kraft);border-color:var(--kraft);
+    color:#fff;border-radius:5px;font-weight:700;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff;
+}
+.btn-outline-secondary,.btn-dark{border-radius:5px}
+
+.logout-section{
+    padding-top:24px;
+}
+.logout-text{
+    color:var(--muted);font-size:.7rem;margin-bottom:10px;
+}
+
+.footer{
+    background:#f8f7f5;border-top:1px solid var(--border);
+    padding:34px 0 22px;color:#666;font-size:.72rem;
+}
+.footer-title{color:#222;font-weight:800;font-size:.75rem;margin-bottom:8px}
+.footer a{color:#666}
+.footer a:hover{color:var(--kraft-dark)}
+
+@media(max-width:991.98px){
+    .account-layout{grid-template-columns:1fr}
+    .account-side{position:static}
+}
+@media(max-width:575.98px){
+    .page-header{padding:32px 0}
+    .page-title{font-size:1.65rem}
+    .info-grid{grid-template-columns:1fr}
+    .profile-header{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+    Packaging para emprendedores y negocios · Envíos a todo Chile
+</div>
+
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+    <a href="{{ url_for('index') }}" class="brand notranslate" translate="no">
+        <div class="brand-mark">HK</div>
+        <div class="brand-text">
+            <span class="brand-name">HANDLE KRAFT</span>
+            <span class="brand-subtitle">Packaging</span>
+        </div>
+    </a>
+
+    <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+    >
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('index') }}">Inicio</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('index') }}#catalogo">Productos</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('cliente.mis_pedidos') }}">Mis pedidos</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" href="{{ url_for('auth.perfil') }}">Mi cuenta</a>
+            </li>
+
+            {% if usuario.rol in ["admin","desarrollador"] %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('admin.panel_admin') }}">Administración</a>
+            </li>
+            {% endif %}
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+            </li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+<header class="page-header">
+<div class="container">
+    <div class="page-eyebrow">Cuenta Handle Kraft</div>
+    <h1 class="page-title">Mi cuenta</h1>
+    <div class="page-description">
+        Revisa tus datos personales y accede al seguimiento de tus pedidos.
+    </div>
+</div>
+</header>
+
+<main class="page-content">
+<div class="container">
+
+<div class="account-layout">
+
+<div>
+
+<section class="profile-header">
+    <div class="profile-icon">
+        {{ usuario.nombre[0]|upper }}
+    </div>
+
+    <div>
+        <h2 class="profile-name">{{ usuario.nombre }}</h2>
+        <div class="profile-brand">
+            {{ usuario.nombre_marca or "Cliente Handle Kraft" }}
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="section-title">Información personal</div>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <div class="info-label">Nombre completo</div>
+            <div class="info-value">{{ usuario.nombre }}</div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">Marca o emprendimiento</div>
+            <div class="info-value">
+                {% if usuario.nombre_marca %}
+                    {{ usuario.nombre_marca }}
+                {% else %}
+                    <span class="empty-value">No informado</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">Correo electrónico</div>
+            <div class="info-value">{{ usuario.email }}</div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">Teléfono o WhatsApp</div>
+            <div class="info-value">
+                {% if usuario.telefono %}
+                    {{ usuario.telefono }}
+                {% else %}
+                    <span class="empty-value">No informado</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">RUT</div>
+            <div class="info-value">
+                {% if usuario.rut %}
+                    {{ usuario.rut }}
+                {% else %}
+                    <span class="empty-value">No informado</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">Tipo de cuenta</div>
+            <div class="info-value">
+
+                {% if usuario.rol == "admin" %}
+                <span class="role-badge role-admin">
+                    Administrador
+                </span>
+
+                {% elif usuario.rol == "desarrollador" %}
+                <span class="role-badge role-dev">
+                    Desarrollador
+                </span>
+
+                {% else %}
+                <span class="role-badge role-client">
+                    Cliente
+                </span>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="section-title">Cuenta</div>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <div class="info-label">Fecha de registro</div>
+            <div class="info-value">
+                {% if usuario.creado_en %}
+                    {{ usuario.creado_en.strftime("%d-%m-%Y") }}
+                {% else %}
+                    <span class="empty-value">No disponible</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-label">Novedades y promociones</div>
+            <div class="info-value">
+                {% if usuario.recibe_ofertas %}
+                    Sí
+                {% else %}
+                    No
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="logout-section">
+    <div class="logout-text">
+        ¿Terminaste de revisar tu cuenta?
+    </div>
+
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-secondary btn-sm">
+        Cerrar sesión
+    </a>
+</section>
+
+</div>
+
+<aside class="account-side">
+
+<section class="side-section">
+    <div class="side-title">
+        Mis pedidos
+    </div>
+
+    <div class="side-description">
+        Revisa tus compras y consulta el avance de cada pedido realizado en Handle Kraft.
+    </div>
+
+    <div class="order-steps">
+        <div class="order-step">
+            <i class="bi bi-check"></i>
+            Pedido recibido
+        </div>
+
+        <div class="order-step">
+            <i class="bi bi-box-seam"></i>
+            En preparación
+        </div>
+
+        <div class="order-step">
+            <i class="bi bi-truck"></i>
+            En camino
+        </div>
+
+        <div class="order-step">
+            <i class="bi bi-check-lg"></i>
+            Entregado
+        </div>
+    </div>
+
+    {% if usuario.pedidos %}
+    <div class="order-count">
+        <span>Pedidos realizados</span>
+        <strong>{{ usuario.pedidos|length }}</strong>
+    </div>
+    {% else %}
+    <div class="order-count">
+        <span>Pedidos realizados</span>
+        <strong>0</strong>
+    </div>
+    {% endif %}
+
+    <a
+        href="{{ url_for('cliente.mis_pedidos') }}"
+        class="btn btn-dark w-100 mt-3"
+    >
+        Ver mis pedidos
+    </a>
+</section>
+
+<section class="side-section">
+    <div class="side-title">
+        ¿Necesitas más packaging?
+    </div>
+
+    <div class="side-description">
+        Revisa bolsas, cajas y otras soluciones disponibles para tu negocio.
+    </div>
+
+    <a
+        href="{{ url_for('index') }}#catalogo"
+        class="btn btn-kraft w-100"
+    >
+        Ver catálogo
+    </a>
+</section>
+
+</aside>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-12 col-md-5">
+    <div class="footer-title notranslate" translate="no">
+        HANDLE KRAFT
+    </div>
+
+    <div>
+        Packaging pensado para emprendedores y negocios.
+    </div>
+</div>
+
+<div class="col-6 col-md-3">
+    <div class="footer-title">Tienda</div>
+    <div><a href="{{ url_for('index') }}">Inicio</a></div>
+    <div class="mt-1"><a href="{{ url_for('index') }}#catalogo">Productos</a></div>
+</div>
+
+<div class="col-6 col-md-4">
+    <div class="footer-title">Mi cuenta</div>
+    <div><a href="{{ url_for('cliente.mis_pedidos') }}">Mis pedidos</a></div>
+    <div class="mt-1"><a href="{{ url_for('auth.perfil') }}">Perfil</a></div>
+</div>
+
+</div>
+
+<div class="border-top mt-4 pt-3">
+    © 2026 Handle Kraft. Todos los derechos reservados.
+</div>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

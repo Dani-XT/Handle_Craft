@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>Recomendador IA | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#727272;
+    --border:#e6e2dd;
+}
+*{box-sizing:border-box}
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:95px;
+}
+body{
+    margin:0;
+    background:#f8f6f3;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+a{text-decoration:none}
+.top-strip{
+    min-height:34px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:.78rem;
+    display:flex;
+    align-items:center;
+}
+.top-strip .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+.top-strip-left,
+.top-strip-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+.top-separator{
+    width:1px;
+    height:13px;
+    background:rgba(255,255,255,.45);
+}
+.main-navbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1050;
+}
+.navbar-inner{
+    min-height:74px;
+    display:flex;
+    align-items:center;
+    gap:34px;
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--dark);
+    flex-shrink:0;
+}
+.brand:hover{color:var(--dark)}
+.brand-mark{
+    color:var(--kraft);
+    font-size:1.65rem;
+    line-height:1;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    letter-spacing:-4px;
+    width:39px;
+}
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+}
+.brand-name{
+    font-size:1.08rem;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+.brand-subtitle{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:.52rem;
+    text-transform:uppercase;
+    letter-spacing:.26em;
+}
+.desktop-nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    flex:1;
+}
+.desktop-nav a{
+    color:#333;
+    font-size:.9rem;
+    position:relative;
+    padding:27px 0 25px;
+}
+.desktop-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:18px;
+    height:2px;
+    background:var(--kraft);
+    transform:scaleX(0);
+    transition:.2s;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a.active::after{
+    transform:scaleX(1);
+}
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+.nav-icon,
+.nav-icon-button{
+    width:41px;
+    height:41px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:transparent;
+    color:#111;
+    border-radius:8px;
+    font-size:1.22rem;
+}
+.nav-icon:hover,
+.nav-icon-button:hover{
+    background:var(--cream);
+    color:var(--kraft-dark);
+}
+.account-dropdown .dropdown-menu{
+    min-width:230px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px;
+    box-shadow:0 12px 32px rgba(0,0,0,.09);
+}
+.account-dropdown .dropdown-item{
+    border-radius:6px;
+    padding:10px 12px;
+    font-size:.9rem;
+}
+.account-dropdown .dropdown-item:active{
+    background:var(--kraft);
+}
+.account-name{
+    padding:10px 12px;
+}
+.account-name strong{
+    display:block;
+}
+.account-name small{
+    display:block;
+    color:var(--muted);
+    margin-top:3px;
+    max-width:190px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.mobile-menu-button{
+    display:none;
+}
+.ai-header{
+    background:linear-gradient(135deg,#f5ede5 0%,#fbf9f6 60%,#f0e8df 100%);
+    border-bottom:1px solid var(--border);
+}
+.ai-header-inner{
+    min-height:225px;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:45px;
+    padding:32px 0;
+}
+.ai-eyebrow{
+    color:var(--kraft-dark);
+    font-size:.73rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.19em;
+    margin-bottom:10px;
+}
+.ai-header h1{
+    color:#111;
+    font-weight:800;
+    font-size:clamp(2rem,3.3vw,3.15rem);
+    line-height:1.04;
+    letter-spacing:-.04em;
+    margin-bottom:13px;
+    max-width:700px;
+}
+.ai-header p{
+    max-width:660px;
+    color:#555;
+    font-size:.95rem;
+    line-height:1.55;
+    margin:0;
+}
+.ai-flow{
+    background:rgba(255,255,255,.84);
+    border:1px solid #ded2c5;
+    border-radius:14px;
+    padding:18px 20px;
+}
+.ai-flow-title{
+    font-size:.76rem;
+    font-weight:700;
+    color:#5c4530;
+    margin-bottom:12px;
+    text-transform:uppercase;
+    letter-spacing:.09em;
+}
+.ai-flow-step{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:#514a43;
+    font-size:.82rem;
+}
+.ai-flow-step+.ai-flow-step{
+    margin-top:9px;
+}
+.ai-flow-icon{
+    width:31px;
+    height:31px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    background:var(--kraft-soft);
+    color:var(--kraft-dark);
+}
+.page{
+    width:min(1120px,92%);
+    margin:auto;
+    padding:30px 0 60px;
+}
+.card-panel{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:26px;
+    margin-bottom:22px;
+    box-shadow:0 7px 28px rgba(45,35,25,.04);
+}
+.step-header{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:18px;
+}
+.step-number{
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:var(--kraft);
+    color:#fff;
+    font-weight:800;
+}
+.step-header h2{
+    font-size:1.3rem;
+    font-weight:750;
+    color:#181818;
+    margin:0 0 4px;
+}
+.step-header p{
+    margin:0;
+    color:var(--muted);
+    font-size:.88rem;
+    line-height:1.5;
+}
+.upload-box{
+    border:2px dashed #cdbba9;
+    border-radius:14px;
+    min-height:240px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:#fbf8f4;
+    transition:.2s;
+    cursor:pointer;
+}
+.upload-box:hover{
+    border-color:var(--kraft);
+    background:#f9f3ed;
+}
+.upload-content{
+    padding:28px;
+}
+.upload-icon{
+    width:56px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 14px;
+    border-radius:15px;
+    background:var(--kraft-soft);
+    color:var(--kraft-dark);
+    font-size:1.55rem;
+}
+.upload-content strong{
+    display:block;
+    font-size:1rem;
+    margin-bottom:6px;
+}
+.upload-content small{
+    color:#817970;
+}
+#imagen{
+    display:none;
+}
+#preview{
+    display:none;
+    max-width:100%;
+    max-height:340px;
+    object-fit:contain;
+    padding:12px;
+}
+.acciones{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:17px;
+}
+.btn-kraft{
+    border:1px solid var(--kraft);
+    border-radius:7px;
+    padding:.75rem 1.2rem;
+    background:var(--kraft);
+    color:#fff;
+    font-weight:700;
+    transition:.2s;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+.btn-soft{
+    border:1px solid #d7c9ba;
+    border-radius:7px;
+    padding:.75rem 1.2rem;
+    background:#fff;
+    color:#4f3b29;
+    font-weight:700;
+}
+.btn-soft:hover{
+    background:var(--cream);
+}
+button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+.estado{
+    display:none;
+    padding:15px 17px;
+    border-radius:10px;
+    margin-top:18px;
+    line-height:1.5;
+    font-size:.9rem;
+}
+.estado.error{
+    display:block;
+    background:#fff1f1;
+    color:#9f2929;
+    border:1px solid #efc5c5;
+}
+.estado.info{
+    display:block;
+    background:#f5efe8;
+    color:#63492f;
+    border:1px solid #dfd0c0;
+}
+.loading{
+    display:none;
+    align-items:center;
+    gap:10px;
+    color:#67523e;
+    font-weight:700;
+    margin-top:18px;
+    font-size:.9rem;
+}
+.spinner{
+    width:20px;
+    height:20px;
+    border:3px solid #ddd0c2;
+    border-top-color:var(--kraft-dark);
+    border-radius:50%;
+    animation:girar .8s linear infinite;
+}
+@keyframes girar{
+    to{transform:rotate(360deg)}
+}
+.resultado,
+.medidas,
+.exactas{
+    display:none;
+}
+.resultado-top{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:22px;
+}
+.resultado-top h2{
+    font-size:1.5rem;
+    margin:0 0 5px;
+    font-weight:800;
+}
+.resultado-top p{
+    color:var(--muted);
+    margin:0;
+}
+.confianza{
+    background:#eaf4ec;
+    color:#287340;
+    border-radius:999px;
+    padding:7px 12px;
+    font-size:.77rem;
+    font-weight:700;
+    white-space:nowrap;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+.dato{
+    padding:16px;
+    background:#f8f5f1;
+    border:1px solid #eee7df;
+    border-radius:11px;
+}
+.dato span{
+    display:block;
+    color:#83796f;
+    font-size:.76rem;
+    margin-bottom:4px;
+}
+.dato strong{
+    font-size:.96rem;
+}
+.consideraciones{
+    margin-top:23px;
+}
+.consideraciones h3{
+    font-size:1rem;
+    margin-bottom:11px;
+}
+.consideraciones ul{
+    padding-left:20px;
+    margin:0;
+    line-height:1.8;
+    color:#5e5750;
+    font-size:.9rem;
+}
+.preliminar{
+    margin-top:21px;
+    padding:16px;
+    border-radius:11px;
+    background:#f7f0e6;
+    border-left:4px solid var(--kraft);
+    color:#55483c;
+    line-height:1.55;
+    font-size:.9rem;
+}
+.subsection-title{
+    font-size:1.15rem;
+    font-weight:750;
+    margin:27px 0 5px;
+}
+.subsection-description{
+    color:var(--muted);
+    font-size:.87rem;
+    margin-bottom:15px;
+}
+.recomendaciones{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+.producto-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    background:#fff;
+}
+.producto-img{
+    width:100%;
+    height:185px;
+    background:#f3eee8;
+    object-fit:contain;
+}
+.sin-imagen{
+    height:185px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f3eee8;
+    color:#8a7e70;
+    font-weight:700;
+}
+.producto-body{
+    padding:16px;
+}
+.producto-body h3{
+    font-size:1rem;
+    margin-bottom:7px;
+    font-weight:750;
+}
+.producto-body p{
+    color:#766d64;
+    font-size:.84rem;
+    line-height:1.45;
+    margin:0;
+}
+.campos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+.campo label{
+    display:block;
+    font-weight:700;
+    font-size:.86rem;
+    margin-bottom:7px;
+}
+.campo input,
+.campo select{
+    width:100%;
+    border:1px solid #d8cec3;
+    border-radius:8px;
+    padding:12px 13px;
+    font-size:.95rem;
+    outline:none;
+    background:#fff;
+}
+.campo input:focus,
+.campo select:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 3px rgba(169,119,71,.09);
+}
+.ayuda{
+    margin-top:13px;
+    color:#796f65;
+    font-size:.84rem;
+    line-height:1.5;
+}
+.exacta-card{
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:18px;
+    background:#fff;
+}
+.exacta-card.principal{
+    border:2px solid var(--kraft);
+    background:#fffdf9;
+}
+.etiqueta{
+    display:inline-block;
+    background:var(--kraft);
+    color:#fff;
+    border-radius:999px;
+    padding:5px 10px;
+    font-size:.7rem;
+    font-weight:700;
+    margin-bottom:11px;
+}
+.exacta-card h3{
+    margin-bottom:5px;
+    font-size:1.05rem;
+    font-weight:750;
+}
+.sku{
+    color:#857b70;
+    font-size:.78rem;
+    margin-bottom:13px;
+}
+.especificaciones{
+    display:grid;
+    gap:7px;
+    color:#5d554d;
+    font-size:.85rem;
+}
+.btn-elegir-producto{
+    width:100%;
+    margin-top:16px;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid var(--kraft);
+    border-radius:7px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:.88rem;
+    font-weight:700;
+    transition:.2s;
+}
+.btn-elegir-producto:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+.back-store{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:5px;
+    color:var(--kraft-dark);
+    font-size:.86rem;
+    font-weight:700;
+}
+.back-store:hover{
+    color:#4f3521;
+}
+@media(max-width:991.98px){
+    .desktop-nav{
+        display:none;
+    }
+    .mobile-menu-button{
+        display:inline-flex;
+    }
+    .nav-actions{
+        margin-left:auto;
+    }
+    .ai-header-inner{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+    .recomendaciones{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+@media(max-width:767.98px){
+    .top-strip-right{
+        display:none;
+    }
+    .ai-header-inner{
+        min-height:auto;
+        padding:28px 0;
+    }
+    .card-panel{
+        padding:21px;
+    }
+    .grid,
+    .campos,
+    .recomendaciones{
+        grid-template-columns:1fr;
+    }
+    .resultado-top{
+        flex-direction:column;
+    }
+}
+@media(max-width:575.98px){
+    .top-strip{
+        display:none;
+    }
+    .brand-subtitle{
+        display:none;
+    }
+    .brand-name{
+        font-size:.92rem;
+    }
+    .brand-mark{
+        font-size:1.4rem;
+        width:34px;
+    }
+    .nav-icon,
+    .nav-icon-button{
+        width:36px;
+        height:36px;
+    }
+    .page{
+        width:94%;
+        padding-top:22px;
+    }
+    .ai-header h1{
+        font-size:2rem;
+    }
+    .ai-flow{
+        padding:16px;
+    }
+    .upload-box{
+        min-height:220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+<div class="container">
+
+<div class="top-strip-left">
+<span>
+<i class="bi bi-truck me-1"></i>
+Despachos a todo Chile
+</span>
+
+<span class="top-separator"></span>
+
+<span>
+<i class="bi bi-stars me-1"></i>
+Recomendación inteligente
+</span>
+</div>
+
+<div class="top-strip-right">
+<span>¿Prefieres revisar directamente?</span>
+
+<a href="{{ url_for('index') }}#catalogo" class="text-white fw-semibold">
+Ver catálogo
+<i class="bi bi-arrow-right ms-1"></i>
+</a>
+</div>
+
+</div>
+</div>
+
+<nav class="main-navbar">
+<div class="container">
+<div class="navbar-inner">
+
+<a href="{{ url_for('index') }}" class="brand notranslate" translate="no">
+<div class="brand-mark">HK</div>
+
+<div class="brand-text">
+<span class="brand-name">HANDLE KRAFT</span>
+<span class="brand-subtitle">Packaging</span>
+</div>
+</a>
+
+<div class="desktop-nav">
+<a href="{{ url_for('index') }}">Inicio</a>
+<a href="{{ url_for('index') }}#catalogo">Productos</a>
+<a href="{{ url_for('index') }}#personalizacion">Personalizados</a>
+<a href="{{ url_for('ai.recomendador') }}" class="active">
+Recomendador IA
+</a>
+</div>
+
+<div class="nav-actions">
+
+<div class="dropdown account-dropdown">
+
+<button
+class="nav-icon-button"
+type="button"
+data-bs-toggle="dropdown"
+aria-expanded="false"
+title="Mi cuenta"
+aria-label="Mi cuenta"
+>
+<i class="bi bi-person"></i>
+</button>
+
+<div class="dropdown-menu dropdown-menu-end">
+
+{% if current_user.is_authenticated %}
+
+<div class="account-name">
+<strong>{{ current_user.nombre }}</strong>
+<small>{{ current_user.email }}</small>
+</div>
+
+<div class="dropdown-divider"></div>
+
+<a href="{{ url_for('auth.perfil') }}" class="dropdown-item">
+<i class="bi bi-person-circle me-2"></i>
+Mi cuenta
+</a>
+
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="dropdown-item">
+<i class="bi bi-box-seam me-2"></i>
+Mis pedidos
+</a>
+
+{% if current_user.rol == "admin" or current_user.rol == "desarrollador" %}
+
+<a href="{{ url_for('admin.panel_admin') }}" class="dropdown-item">
+<i class="bi bi-speedometer2 me-2"></i>
+Administración
+</a>
+
+{% endif %}
+
+<div class="dropdown-divider"></div>
+
+<a href="{{ url_for('auth.logout') }}" class="dropdown-item text-danger">
+<i class="bi bi-box-arrow-right me-2"></i>
+Cerrar sesión
+</a>
+
+{% endif %}
+
+</div>
+</div>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="nav-icon"
+title="Carrito"
+aria-label="Carrito"
+>
+<i class="bi bi-bag"></i>
+</a>
+
+<button
+class="nav-icon-button mobile-menu-button"
+type="button"
+data-bs-toggle="offcanvas"
+data-bs-target="#mobileMenu"
+aria-label="Abrir menú"
+>
+<i class="bi bi-list"></i>
+</button>
+
+</div>
+</div>
+</div>
+</nav>
+
+<div
+class="offcanvas offcanvas-end"
+tabindex="-1"
+id="mobileMenu"
+>
+
+<div class="offcanvas-header">
+
+<h5 class="offcanvas-title fw-bold notranslate" translate="no">
+HANDLE KRAFT
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="offcanvas"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+<div class="offcanvas-body">
+
+<div class="d-grid gap-2">
+
+<a
+href="{{ url_for('index') }}"
+class="btn btn-light text-start"
+>
+Inicio
+</a>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="btn btn-light text-start"
+>
+Productos
+</a>
+
+<a
+href="{{ url_for('index') }}#personalizacion"
+class="btn btn-light text-start"
+>
+Personalizados
+</a>
+
+<a
+href="{{ url_for('ai.recomendador') }}"
+class="btn btn-light text-start"
+>
+<i class="bi bi-stars me-2"></i>
+Recomendador IA
+</a>
+
+</div>
+</div>
+</div>
+
+<header class="ai-header">
+
+<div class="container">
+
+<div class="ai-header-inner">
+
+<div>
+
+<div class="ai-eyebrow">
+Recomendador inteligente Handle Kraft
+</div>
+
+<h1>
+Encuentra la bolsa ideal para tu producto
+</h1>
+
+<p>
+Sube una foto de tu producto. Nuestra IA lo identificará,
+revisará opciones reales del catálogo y te pedirá solo los datos
+necesarios para recomendar la bolsa más adecuada.
+</p>
+
+</div>
+
+<div class="ai-flow">
+
+<div class="ai-flow-title">
+¿Cómo funciona?
+</div>
+
+<div class="ai-flow-step">
+
+<div class="ai-flow-icon">
+<i class="bi bi-camera"></i>
+</div>
+
+<span>
+Sube una fotografía clara de tu producto.
+</span>
+
+</div>
+
+<div class="ai-flow-step">
+
+<div class="ai-flow-icon">
+<i class="bi bi-stars"></i>
+</div>
+
+<span>
+La IA identifica el producto y busca opciones.
+</span>
+
+</div>
+
+<div class="ai-flow-step">
+
+<div class="ai-flow-icon">
+<i class="bi bi-rulers"></i>
+</div>
+
+<span>
+Responde solo los datos necesarios para confirmar la mejor opción.
+</span>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+</header>
+
+<main class="page">
+
+<section class="card-panel">
+
+<div class="step-header">
+
+<div class="step-number">
+1
+</div>
+
+<div>
+
+<h2>
+Sube una fotografía
+</h2>
+
+<p>
+Usa una imagen clara donde se vea principalmente
+el producto que quieres transportar.
+</p>
+
+</div>
+
+</div>
+
+<label class="upload-box" for="imagen">
+
+<div class="upload-content" id="uploadContent">
+
+<div class="upload-icon">
+<i class="bi bi-camera"></i>
+</div>
+
+<strong>
+Selecciona una fotografía
+</strong>
+
+<small>
+JPG, PNG o WEBP · Máximo 5 MB
+</small>
+
+</div>
+
+<img
+id="preview"
+alt="Vista previa del producto"
+>
+
+</label>
+
+<input
+type="file"
+id="imagen"
+accept="image/jpeg,image/png,image/webp"
+>
+
+<div class="acciones">
+
+<button
+class="btn-kraft"
+id="btnAnalizar"
+type="button"
+disabled
+>
+<i class="bi bi-stars me-2"></i>
+Analizar producto con IA
+</button>
+
+<button
+class="btn-soft"
+id="btnCambiar"
+type="button"
+style="display:none"
+>
+Cambiar fotografía
+</button>
+
+</div>
+
+<div
+class="loading"
+id="loadingAnalisis"
+>
+<div class="spinner"></div>
+Analizando tu producto...
+</div>
+
+<div
+class="estado"
+id="estadoAnalisis"
+></div>
+
+</section>
+
+<section
+class="card-panel resultado"
+id="resultado"
+>
+
+<div class="resultado-top">
+
+<div>
+
+<div class="ai-eyebrow">
+Resultado del análisis
+</div>
+
+<h2 id="productoDetectado"></h2>
+
+<p id="tipoDetectado"></p>
+
+</div>
+
+<span
+class="confianza"
+id="confianza"
+></span>
+
+</div>
+
+<div class="grid">
+
+<div class="dato">
+
+<span>
+Forma aproximada
+</span>
+
+<strong id="forma"></strong>
+
+</div>
+
+<div class="dato">
+
+<span>
+Fragilidad
+</span>
+
+<strong id="fragil"></strong>
+
+</div>
+
+</div>
+
+<div class="consideraciones">
+
+<h3>
+Consideraciones para transportarlo
+</h3>
+
+<ul id="listaConsideraciones"></ul>
+
+</div>
+
+<div
+class="preliminar"
+id="motivo"
+></div>
+
+<div id="bloquePreliminares">
+
+<h2 class="subsection-title">
+Recomendación preliminar
+</h2>
+
+<p class="subsection-description">
+Estas opciones corresponden a productos reales
+disponibles en el catálogo de Handle Kraft.
+</p>
+
+<div
+class="recomendaciones"
+id="preliminares"
+></div>
+
+</div>
+
+</section>
+
+<section
+class="card-panel medidas"
+id="medidas"
+>
+
+<div class="step-header">
+
+<div class="step-number">
+2
+</div>
+
+<div>
+
+<h2 id="tituloDatosAdicionales">
+Confirma los datos
+</h2>
+
+<p id="descripcionDatosAdicionales">
+Completa solo la información necesaria para comprobar
+qué presentación se ajusta mejor.
+</p>
+
+</div>
+
+</div>
+
+<div class="campos" id="camposDinamicos">
+
+<div class="campo" id="campoTalla" style="display:none">
+
+<label for="talla">
+Talla
+</label>
+
+<select id="talla">
+<option value="">Selecciona una talla</option>
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+<option value="3XL">3XL</option>
+<option value="4XL">4XL</option>
+</select>
+
+</div>
+
+<div class="campo" id="campoAncho" style="display:none">
+
+<label for="ancho">
+Ancho (cm)
+</label>
+
+<input
+id="ancho"
+type="number"
+min="0.1"
+step="0.1"
+placeholder="Ej: 20"
+>
+
+</div>
+
+<div class="campo" id="campoAlto" style="display:none">
+
+<label for="alto">
+Alto (cm)
+</label>
+
+<input
+id="alto"
+type="number"
+min="0.1"
+step="0.1"
+placeholder="Ej: 30"
+>
+
+</div>
+
+<div class="campo" id="campoProfundidad" style="display:none">
+
+<label for="profundidad">
+Profundidad (cm)
+</label>
+
+<input
+id="profundidad"
+type="number"
+min="0.1"
+step="0.1"
+placeholder="Ej: 10"
+>
+
+</div>
+
+<div class="campo" id="campoDiametro" style="display:none">
+
+<label for="diametro">
+Diámetro aproximado (cm)
+</label>
+
+<input
+id="diametro"
+type="number"
+min="0.1"
+step="0.1"
+placeholder="Ej: 8"
+>
+
+</div>
+
+</div>
+
+<p class="ayuda" id="ayudaDatos">
+
+<i class="bi bi-info-circle me-1"></i>
+
+La IA te pedirá únicamente la información necesaria según el producto detectado.
+
+</p>
+
+<div class="acciones">
+
+<button
+class="btn-kraft"
+id="btnRecomendar"
+type="button"
+>
+<span id="textoBtnRecomendar">Encontrar recomendación</span>
+
+<i class="bi bi-arrow-right ms-2"></i>
+
+</button>
+
+</div>
+
+<div
+class="loading"
+id="loadingMedidas"
+>
+
+<div class="spinner"></div>
+
+Buscando las mejores opciones...
+
+</div>
+
+<div
+class="estado"
+id="estadoMedidas"
+></div>
+
+</section>
+
+<section
+class="card-panel exactas"
+id="exactas"
+>
+
+<div class="step-header">
+
+<div class="step-number">
+3
+</div>
+
+<div>
+
+<h2>
+Recomendación final
+</h2>
+
+<p id="mensajeExacto"></p>
+
+</div>
+
+</div>
+
+<div
+class="recomendaciones"
+id="recomendacionesExactas"
+></div>
+
+</section>
+
+<a
+href="{{ url_for('index') }}"
+class="back-store"
+>
+<i class="bi bi-arrow-left"></i>
+Volver a Handle Kraft
+</a>
+
+</main>
+
+<script>
+const imagen=document.getElementById("imagen");
+const preview=document.getElementById("preview");
+const uploadContent=document.getElementById("uploadContent");
+const btnAnalizar=document.getElementById("btnAnalizar");
+const btnCambiar=document.getElementById("btnCambiar");
+const estadoAnalisis=document.getElementById("estadoAnalisis");
+const loadingAnalisis=document.getElementById("loadingAnalisis");
+const resultado=document.getElementById("resultado");
+const medidas=document.getElementById("medidas");
+const exactas=document.getElementById("exactas");
+const csrf=document.querySelector('meta[name="csrf-token"]').content;
+const btnRecomendar=document.getElementById("btnRecomendar");
+const estadoMedidas=document.getElementById("estadoMedidas");
+const loadingMedidas=document.getElementById("loadingMedidas");
+const tituloDatosAdicionales=document.getElementById("tituloDatosAdicionales");
+const descripcionDatosAdicionales=document.getElementById("descripcionDatosAdicionales");
+const camposDinamicos=document.getElementById("camposDinamicos");
+const ayudaDatos=document.getElementById("ayudaDatos");
+const textoBtnRecomendar=document.getElementById("textoBtnRecomendar");
+const campoTalla=document.getElementById("campoTalla");
+const campoAncho=document.getElementById("campoAncho");
+const campoAlto=document.getElementById("campoAlto");
+const campoProfundidad=document.getElementById("campoProfundidad");
+const campoDiametro=document.getElementById("campoDiametro");
+const talla=document.getElementById("talla");
+const ancho=document.getElementById("ancho");
+const alto=document.getElementById("alto");
+const profundidad=document.getElementById("profundidad");
+const diametro=document.getElementById("diametro");
+const detalleProductoBase="{{ url_for('product.detalle_producto', producto_id=0) }}";
+
+let productosSugeridos=[];
+let estrategiaDatos="general";
+let tipoPrendaDetectada="";
+
+function mostrarEstado(elemento,mensaje,tipo){
+    elemento.textContent=mensaje;
+    elemento.className=`estado ${tipo}`;
+}
+
+function limpiarEstado(elemento){
+    elemento.textContent="";
+    elemento.className="estado";
+}
+
+function urlImagen(ruta){
+    if(!ruta)return null;
+    if(ruta.startsWith("http://")||ruta.startsWith("https://")||ruta.startsWith("/")){
+        return ruta;
+    }
+    return `/static/${ruta}`;
+}
+
+function escaparHTML(valor){
+    const div=document.createElement("div");
+    div.textContent=valor??"";
+    return div.innerHTML;
+}
+
+function urlDetalleProducto(productoId){
+    return detalleProductoBase.replace(/0(?=\/?$)/,String(productoId));
+}
+
+function ocultarCamposDinamicos(){
+    [campoTalla,campoAncho,campoAlto,campoProfundidad,campoDiametro].forEach(campo=>{
+        campo.style.display="none";
+    });
+}
+
+function limpiarCamposDinamicos(){
+    talla.value="";
+    ancho.value="";
+    alto.value="";
+    profundidad.value="";
+    diametro.value="";
+}
+
+function configurarDatosAdicionales(analisis){
+    estrategiaDatos=analisis.estrategia_datos||"general";
+    tipoPrendaDetectada=analisis.tipo_prenda||"";
+    ocultarCamposDinamicos();
+    limpiarCamposDinamicos();
+    camposDinamicos.style.display="grid";
+    textoBtnRecomendar.textContent="Encontrar recomendación";
+
+    if(estrategiaDatos==="ropa_talla"){
+        campoTalla.style.display="block";
+        tituloDatosAdicionales.textContent="Indica la talla";
+        descripcionDatosAdicionales.textContent=
+            `No necesitas medir ${tipoPrendaDetectada ? "el/la "+tipoPrendaDetectada : "la prenda"}. Con la talla haremos una estimación aproximada del volumen doblado.`;
+        ayudaDatos.innerHTML=
+            '<i class="bi bi-info-circle me-1"></i> La recomendación para ropa es aproximada porque el volumen puede variar según el material y cómo se doble.';
+        return;
+    }
+
+    if(estrategiaDatos==="botella"){
+        campoAlto.style.display="block";
+        campoDiametro.style.display="block";
+        tituloDatosAdicionales.textContent="Confirma alto y diámetro";
+        descripcionDatosAdicionales.textContent=
+            "Para una botella solo necesitamos estas dos medidas aproximadas.";
+        ayudaDatos.innerHTML=
+            '<i class="bi bi-info-circle me-1"></i> Mide la altura total y el diámetro aproximado en la parte más ancha.';
+        return;
+    }
+
+    if(estrategiaDatos==="cilindrico"){
+        campoAlto.style.display="block";
+        campoDiametro.style.display="block";
+        tituloDatosAdicionales.textContent="Confirma alto y diámetro";
+        descripcionDatosAdicionales.textContent=
+            "Para este objeto cilíndrico solo necesitamos estas dos medidas aproximadas.";
+        ayudaDatos.innerHTML=
+            '<i class="bi bi-info-circle me-1"></i> Usa el diámetro de la parte más ancha del producto.';
+        return;
+    }
+
+    if(estrategiaDatos==="plano"){
+        campoAncho.style.display="block";
+        campoAlto.style.display="block";
+        tituloDatosAdicionales.textContent="Confirma ancho y alto";
+        descripcionDatosAdicionales.textContent=
+            "Para este producto plano no es necesario ingresar profundidad.";
+        ayudaDatos.innerHTML=
+            '<i class="bi bi-info-circle me-1"></i> Ingresa las medidas exteriores aproximadas del producto.';
+        return;
+    }
+
+    if(estrategiaDatos==="ninguno"){
+        camposDinamicos.style.display="none";
+        tituloDatosAdicionales.textContent="Confirma la recomendación";
+        descripcionDatosAdicionales.textContent=
+            "La IA tiene suficiente información para buscar una opción del catálogo sin pedirte más medidas.";
+        ayudaDatos.innerHTML=
+            '<i class="bi bi-check-circle me-1"></i> No necesitas ingresar datos adicionales.';
+        textoBtnRecomendar.textContent="Ver recomendación final";
+        return;
+    }
+
+    campoAncho.style.display="block";
+    campoAlto.style.display="block";
+    campoProfundidad.style.display="block";
+    tituloDatosAdicionales.textContent="Confirma las medidas";
+    descripcionDatosAdicionales.textContent=
+        "Ingresa ancho, alto y profundidad para comprobar qué presentación se ajusta mejor.";
+    ayudaDatos.innerHTML=
+        '<i class="bi bi-info-circle me-1"></i> Usa las medidas exteriores aproximadas del producto.';
+}
+
+function renderPreliminares(productos){
+    const preliminares=document.getElementById("preliminares");
+    preliminares.innerHTML="";
+    productosSugeridos=productos.map(producto=>producto.id);
+
+    if(!productos.length){
+        preliminares.innerHTML=`
+            <div class="preliminar">
+                No encontramos una categoría específica todavía.
+                Usaremos los datos necesarios para buscar opciones compatibles.
+            </div>
+        `;
+        return;
+    }
+
+    productos.forEach(producto=>{
+        const card=document.createElement("article");
+        card.className="producto-card";
+        const imagenProducto=urlImagen(producto.imagen_url);
+        const nombre=escaparHTML(producto.nombre);
+        const categoria=escaparHTML(producto.categoria||"Packaging Handle Kraft");
+
+        card.innerHTML=`
+            ${
+                imagenProducto
+                ? `<img class="producto-img" src="${imagenProducto}" alt="${nombre}">`
+                : `<div class="sin-imagen">Handle Kraft</div>`
+            }
+            <div class="producto-body">
+                <h3>${nombre}</h3>
+                <p>${categoria}</p>
+                ${
+                    producto.personalizable
+                    ? `<p style="margin-top:7px"><strong>Personalizable con logo</strong></p>`
+                    : ""
+                }
+            </div>
+        `;
+        preliminares.appendChild(card);
+    });
+
+    document.getElementById("bloquePreliminares").style.display="block";
+}
+
+function crearCardRecomendacion(item,indice,esCercana=false){
+    const card=document.createElement("article");
+    card.className=`exacta-card ${indice===0&&!esCercana?"principal":""}`;
+    const producto=escaparHTML(item.producto);
+    const sku=escaparHTML(item.sku);
+    const color=escaparHTML(item.color||"Estándar");
+    const asa=escaparHTML(item.tipo_asa||"");
+    const ajuste=escaparHTML(
+        item.ajuste||
+        (esCercana
+            ?"Opción más cercana"
+            :indice===0
+                ?"Mejor recomendación"
+                :"Alternativa")
+    );
+
+    card.innerHTML=`
+        <span class="etiqueta">${ajuste}</span>
+        <h3>${producto}</h3>
+        <div class="sku">${sku}</div>
+        <div class="especificaciones">
+            <div>
+                <strong>Medidas:</strong>
+                ${item.ancho_cm} × ${item.alto_cm} × ${item.fuelle_cm} cm
+            </div>
+            <div>
+                <strong>Color:</strong>
+                ${color}
+            </div>
+            ${
+                item.tipo_asa
+                ? `<div><strong>Asa:</strong> ${asa}</div>`
+                : ""
+            }
+            ${
+                item.gramaje
+                ? `<div><strong>Gramaje:</strong> ${item.gramaje} g</div>`
+                : ""
+            }
+            <div>
+                <strong>Stock:</strong>
+                ${item.stock} unidades
+            </div>
+            ${
+                item.personalizable
+                ? `<div><strong>✓ Disponible con personalización</strong></div>`
+                : ""
+            }
+            ${
+                esCercana
+                ? `<div><strong>Esta opción es aproximada y no cumple completamente todos los datos ingresados.</strong></div>`
+                : ""
+            }
+        </div>
+        <a
+            class="btn-elegir-producto"
+            href="${urlDetalleProducto(item.producto_id)}"
+        >
+            <span>Elegir esta bolsa</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    `;
+    return card;
+}
+
+function renderRecomendacionFinal(datos){
+    document.getElementById("mensajeExacto").textContent=datos.mensaje;
+    const contenedor=document.getElementById("recomendacionesExactas");
+    contenedor.innerHTML="";
+
+    if(datos.encontrado){
+        datos.recomendaciones.forEach((item,indice)=>{
+            contenedor.appendChild(crearCardRecomendacion(item,indice,false));
+        });
+    }else if(datos.alternativas_cercanas&&datos.alternativas_cercanas.length){
+        const aviso=document.createElement("div");
+        aviso.className="preliminar";
+        aviso.style.gridColumn="1/-1";
+        aviso.textContent=
+            "No encontramos una coincidencia completa, pero estas son las opciones más cercanas disponibles en el catálogo.";
+        contenedor.appendChild(aviso);
+
+        datos.alternativas_cercanas.forEach((item,indice)=>{
+            contenedor.appendChild(crearCardRecomendacion(item,indice,true));
+        });
+    }else{
+        contenedor.innerHTML=`
+            <div class="preliminar">
+                No encontramos una presentación disponible suficientemente compatible.
+                Puedes contactar a Handle Kraft para evaluar una alternativa.
+            </div>
+        `;
+    }
+
+    exactas.style.display="block";
+    exactas.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+imagen.addEventListener("change",()=>{
+    const archivo=imagen.files[0];
+
+    if(!archivo){
+        btnAnalizar.disabled=true;
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+        preview.src=e.target.result;
+        preview.style.display="block";
+        uploadContent.style.display="none";
+        btnCambiar.style.display="inline-block";
+        btnAnalizar.disabled=false;
+    };
+
+    reader.readAsDataURL(archivo);
+    resultado.style.display="none";
+    medidas.style.display="none";
+    exactas.style.display="none";
+    productosSugeridos=[];
+    estrategiaDatos="general";
+    tipoPrendaDetectada="";
+    limpiarCamposDinamicos();
+    limpiarEstado(estadoAnalisis);
+    limpiarEstado(estadoMedidas);
+});
+
+btnCambiar.addEventListener("click",()=>{
+    imagen.click();
+});
+
+btnAnalizar.addEventListener("click",async()=>{
+    const archivo=imagen.files[0];
+    if(!archivo)return;
+
+    limpiarEstado(estadoAnalisis);
+    btnAnalizar.disabled=true;
+    loadingAnalisis.style.display="flex";
+
+    const formData=new FormData();
+    formData.append("imagen",archivo);
+
+    try{
+        const respuesta=await fetch(
+            "/ia/analizar",
+            {
+                method:"POST",
+                headers:{"X-CSRFToken":csrf},
+                body:formData
+            }
+        );
+
+        const datos=await respuesta.json();
+
+        if(!respuesta.ok||!datos.ok){
+            throw new Error(datos.mensaje||"No fue posible analizar la imagen.");
+        }
+
+        const analisis=datos.analisis;
+
+        document.getElementById("productoDetectado").textContent=
+            `Detectamos: ${analisis.producto}`;
+        document.getElementById("tipoDetectado").textContent=
+            analisis.tipo_producto;
+        document.getElementById("forma").textContent=
+            analisis.forma||"No determinada";
+        document.getElementById("fragil").textContent=
+            analisis.fragil
+                ?"Sí, requiere cuidado"
+                :"No parece especialmente frágil";
+        document.getElementById("confianza").textContent=
+            `${analisis.confianza}% de confianza`;
+        document.getElementById("motivo").textContent=
+            analisis.motivo||
+            "Analizamos el catálogo para encontrar opciones adecuadas.";
+
+        const lista=document.getElementById("listaConsideraciones");
+        lista.innerHTML="";
+        (analisis.consideraciones||[]).forEach(item=>{
+            const li=document.createElement("li");
+            li.textContent=item;
+            lista.appendChild(li);
+        });
+
+        renderPreliminares(datos.recomendaciones_preliminares||[]);
+        configurarDatosAdicionales(analisis);
+
+        resultado.style.display="block";
+        medidas.style.display="block";
+        exactas.style.display="none";
+
+        resultado.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }catch(error){
+        mostrarEstado(estadoAnalisis,error.message,"error");
+    }finally{
+        loadingAnalisis.style.display="none";
+        btnAnalizar.disabled=false;
+    }
+});
+
+btnRecomendar.addEventListener("click",async()=>{
+    limpiarEstado(estadoMedidas);
+
+    const payload={
+        estrategia_datos:estrategiaDatos,
+        tipo_prenda:tipoPrendaDetectada,
+        productos_sugeridos:productosSugeridos
+    };
+
+    if(estrategiaDatos==="ropa_talla"){
+        if(!talla.value){
+            mostrarEstado(estadoMedidas,"Selecciona la talla de la prenda para continuar.","error");
+            return;
+        }
+        payload.talla=talla.value;
+    }else if(estrategiaDatos==="botella"||estrategiaDatos==="cilindrico"){
+        if(!alto.value||!diametro.value){
+            mostrarEstado(estadoMedidas,"Ingresa el alto y el diámetro para continuar.","error");
+            return;
+        }
+        payload.alto=alto.value;
+        payload.diametro=diametro.value;
+    }else if(estrategiaDatos==="plano"){
+        if(!ancho.value||!alto.value){
+            mostrarEstado(estadoMedidas,"Ingresa el ancho y el alto para continuar.","error");
+            return;
+        }
+        payload.ancho=ancho.value;
+        payload.alto=alto.value;
+    }else if(estrategiaDatos!=="ninguno"){
+        if(!ancho.value||!alto.value||!profundidad.value){
+            mostrarEstado(estadoMedidas,"Ingresa ancho, alto y profundidad para continuar.","error");
+            return;
+        }
+        payload.ancho=ancho.value;
+        payload.alto=alto.value;
+        payload.profundidad=profundidad.value;
+    }
+
+    btnRecomendar.disabled=true;
+    loadingMedidas.style.display="flex";
+
+    try{
+        const respuesta=await fetch(
+            "/ia/recomendar",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json",
+                    "X-CSRFToken":csrf
+                },
+                body:JSON.stringify(payload)
+            }
+        );
+
+        const datos=await respuesta.json();
+
+        if(!respuesta.ok||!datos.ok){
+            throw new Error(datos.mensaje||"No fue posible generar la recomendación.");
+        }
+
+        renderRecomendacionFinal(datos);
+
+    }catch(error){
+        mostrarEstado(estadoMedidas,error.message,"error");
+    }finally{
+        loadingMedidas.style.display="none";
+        btnRecomendar.disabled=false;
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

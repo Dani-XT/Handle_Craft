@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handle Kraft | Packaging para tu marca</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --cream-2:#f1ede8;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#727272;
+    --white:#fff;
+    --border:#e6e2dd;
+    --green:#18794e;
+    --red:#b42318;
+}
+*{box-sizing:border-box}
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
+}
+body{
+    margin:0;
+    background:#fff;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+a{text-decoration:none}
+.top-strip{
+    min-height:34px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:.78rem;
+    display:flex;
+    align-items:center;
+}
+.top-strip .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.top-strip-left,
+.top-strip-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+.top-separator{
+    width:1px;
+    height:13px;
+    background:rgba(255,255,255,.45);
+}
+.main-navbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1050;
+}
+.navbar-inner{
+    min-height:74px;
+    display:flex;
+    align-items:center;
+    gap:34px;
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--dark);
+    flex-shrink:0;
+}
+.brand:hover{color:var(--dark)}
+.brand-mark{
+    color:var(--kraft);
+    font-size:1.65rem;
+    line-height:1;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    letter-spacing:-4px;
+    width:39px;
+}
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+}
+.brand-name{
+    font-size:1.08rem;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+.brand-subtitle{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:.52rem;
+    text-transform:uppercase;
+    letter-spacing:.26em;
+}
+.desktop-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+    flex:1;
+}
+.desktop-nav a{
+    color:#333;
+    font-size:.9rem;
+    position:relative;
+    padding:27px 0 25px;
+}
+.desktop-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:18px;
+    height:2px;
+    background:var(--kraft);
+    transform:scaleX(0);
+    transition:.2s ease;
+}
+.desktop-nav a:hover,
+.desktop-nav a.active{
+    color:#000;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a.active::after{
+    transform:scaleX(1);
+}
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+.search-box{
+    position:relative;
+    width:220px;
+    margin-right:5px;
+}
+.search-box i{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#777;
+}
+.search-box input{
+    width:100%;
+    height:39px;
+    border:none;
+    border-bottom:1px solid #cfcac4;
+    outline:none;
+    padding:0 10px 0 37px;
+    background:transparent;
+    font-size:.84rem;
+}
+.search-box input:focus{
+    border-color:var(--kraft);
+}
+.nav-icon,
+.nav-icon-button{
+    width:41px;
+    height:41px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:transparent;
+    color:#111;
+    border-radius:8px;
+    font-size:1.22rem;
+    transition:.15s ease;
+}
+.nav-icon:hover,
+.nav-icon-button:hover{
+    background:var(--cream);
+    color:var(--kraft-dark);
+}
+.account-dropdown .dropdown-menu{
+    min-width:230px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px;
+    box-shadow:0 12px 32px rgba(0,0,0,.09);
+}
+.account-dropdown .dropdown-item{
+    border-radius:6px;
+    padding:10px 12px;
+    font-size:.9rem;
+}
+.account-dropdown .dropdown-item:active{
+    background:var(--kraft);
+}
+.account-name{
+    padding:10px 12px;
+}
+.account-name strong{
+    display:block;
+    color:#111;
+}
+.account-name small{
+    display:block;
+    color:var(--muted);
+    margin-top:3px;
+    max-width:190px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.mobile-menu-button{
+    display:none;
+}
+.flash-area{
+    position:relative;
+    z-index:20;
+}
+.hero{
+    background:linear-gradient(
+        90deg,
+        #f6f0ea 0%,
+        #f8f4ef 52%,
+        #eee7df 100%
+    );
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+}
+.hero .container{
+    max-width:none;
+    padding-right:0;
+    padding-left:max(
+        24px,
+        calc((100vw - 1410px) / 2)
+    );
+}
+.hero-grid{
+    min-height:475px;
+    display:grid;
+    grid-template-columns:49% 51%;
+}
+.hero-content{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:55px 75px 55px 0;
+}
+.hero-eyebrow{
+    color:var(--kraft-dark);
+    font-size:.78rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    margin-bottom:18px;
+}
+.hero h1{
+    color:#111;
+    font-weight:800;
+    font-size:clamp(2.55rem,4.3vw,4.3rem);
+    line-height:1.02;
+    letter-spacing:-.04em;
+    margin-bottom:22px;
+    max-width:650px;
+}
+.hero-description{
+    max-width:590px;
+    color:#4c4c4c;
+    font-size:1.08rem;
+    line-height:1.65;
+    margin-bottom:29px;
+}
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+.btn-kraft{
+    background:var(--kraft);
+    border:1px solid var(--kraft);
+    color:#fff;
+    border-radius:7px;
+    padding:.75rem 1.3rem;
+    font-weight:600;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+.btn-outline-kraft{
+    background:#fff;
+    border:1px solid var(--kraft-dark);
+    color:var(--dark);
+    border-radius:7px;
+    padding:.75rem 1.3rem;
+    font-weight:600;
+}
+.btn-outline-kraft:hover{
+    color:#fff;
+    background:var(--kraft-dark);
+}
+.hero-image{
+    min-height:475px;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(248,244,239,1) 0%,
+            rgba(248,244,239,.55) 9%,
+            rgba(248,244,239,.18) 20%,
+            rgba(248,244,239,0) 32%
+        ),
+        url("{{ url_for('static', filename='img/hero_handlekraft.png') }}");
+    background-size:cover;
+    background-position:58% center;
+    background-repeat:no-repeat;
+}
+.benefits{
+    border-bottom:1px solid var(--border);
+    background:#fff;
+}
+.benefits-grid{
+    min-height:79px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+.benefit{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 28px;
+    border-right:1px solid var(--border);
+}
+.benefit:first-child{
+    padding-left:0;
+}
+.benefit:last-child{
+    border-right:0;
+    padding-right:0;
+}
+.benefit-icon{
+    color:#171717;
+    font-size:1.35rem;
+    flex-shrink:0;
+}
+.benefit-title{
+    font-size:.86rem;
+    font-weight:700;
+    color:#222;
+}
+.benefit-text{
+    color:var(--muted);
+    font-size:.75rem;
+    margin-top:2px;
+}
+.ai-recommender-section{
+    padding:42px 0 20px;
+    background:#fff;
+}
+.ai-recommender-box{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    align-items:stretch;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#f8f3ed 0%,#fff 68%);
+}
+.ai-recommender-content{
+    padding:42px;
+}
+.ai-recommender-content h2{
+    margin:7px 0 14px;
+    color:#151515;
+    font-size:2rem;
+    font-weight:750;
+    letter-spacing:-.025em;
+}
+.ai-recommender-content p{
+    max-width:700px;
+    margin:0;
+    color:#555;
+    line-height:1.65;
+}
+.ai-recommender-steps{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:22px 0 26px;
+}
+.ai-step{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 11px;
+    border:1px solid #ded2c5;
+    border-radius:999px;
+    background:#fff;
+    color:#5f4934;
+    font-size:.78rem;
+    font-weight:700;
+}
+.ai-step i{
+    color:var(--kraft);
+}
+.ai-recommender-visual{
+    min-height:320px;
+    padding:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(145deg,var(--kraft-soft),#efe7de);
+    border-left:1px solid #dfd4c8;
+}
+.ai-visual-card{
+    width:min(330px,100%);
+    padding:28px;
+    border:1px solid rgba(118,80,47,.18);
+    border-radius:16px;
+    background:rgba(255,255,255,.9);
+    box-shadow:0 18px 45px rgba(70,52,35,.08);
+}
+.ai-visual-icon{
+    width:58px;
+    height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:18px;
+    border-radius:14px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:1.55rem;
+}
+.ai-visual-card h3{
+    margin:0 0 14px;
+    color:#171717;
+    font-size:1.08rem;
+    font-weight:750;
+}
+.ai-visual-item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color:#5d554d;
+    font-size:.84rem;
+    line-height:1.45;
+}
+.ai-visual-item + .ai-visual-item{
+    margin-top:11px;
+}
+.ai-visual-item i{
+    color:var(--kraft-dark);
+    margin-top:1px;
+}
+.catalog-section{
+    padding:55px 0 30px;
+}
+.section-header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:25px;
+    margin-bottom:27px;
+}
+.section-eyebrow{
+    color:var(--kraft-dark);
+    font-size:.74rem;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-weight:700;
+    margin-bottom:7px;
+}
+.section-title{
+    margin:0;
+    color:#151515;
+    font-size:2rem;
+    font-weight:750;
+    letter-spacing:-.025em;
+}
+.section-description{
+    color:var(--muted);
+    font-size:.92rem;
+    margin:7px 0 0;
+    max-width:650px;
+}
+.catalog-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.filter-link{
+    border:0;
+    background:transparent;
+    color:var(--kraft-dark);
+    font-size:.88rem;
+    padding:5px 0;
+    border-bottom:1px solid transparent;
+}
+.filter-link:hover{
+    border-color:var(--kraft-dark);
+}
+.filter-notice{
+    display:none;
+    padding:13px 0;
+    margin-bottom:24px;
+    border-top:1px solid var(--kraft-soft);
+    border-bottom:1px solid var(--kraft-soft);
+    color:#5e432d;
+}
+.filter-notice.active{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    border-top:1px solid var(--border);
+    border-left:1px solid var(--border);
+}
+.product-wrapper{
+    min-width:0;
+}
+.product-wrapper.d-none{
+    display:none!important;
+}
+.product-card{
+    height:100%;
+    background:#fff;
+    border:0;
+    border-radius:0;
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+    transition:.2s ease;
+}
+.product-card:hover{
+    background:#fcfbfa;
+}
+.product-image-link{
+    display:block;
+    background:#f5f2ee;
+    overflow:hidden;
+    position:relative;
+}
+.product-img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    display:block;
+    transition:transform .35s ease;
+}
+.product-card:hover .product-img{
+    transform:scale(1.025);
+}
+.product-no-image{
+    height:240px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#999;
+    font-size:.85rem;
+}
+.product-body{
+    padding:20px;
+}
+.product-meta{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    min-height:23px;
+    margin-bottom:11px;
+}
+.type-badge{
+    color:#76502f;
+    font-size:.68rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+.personalizable-badge{
+    color:#111;
+    font-size:.68rem;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+}
+.personalizable-badge::before{
+    content:"";
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--kraft);
+}
+.product-name{
+    color:#171717;
+    font-size:1rem;
+    font-weight:700;
+    margin-bottom:8px;
+    line-height:1.35;
+}
+.product-description{
+    color:var(--muted);
+    font-size:.82rem;
+    line-height:1.45;
+    min-height:36px;
+    margin-bottom:15px;
+}
+.product-footer{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:12px;
+}
+.product-price-label{
+    color:#888;
+    font-size:.69rem;
+    margin-bottom:1px;
+}
+.product-price{
+    color:#171717;
+    font-size:.96rem;
+    font-weight:750;
+}
+.product-price-note{
+    color:var(--muted);
+    font-size:.67rem;
+    margin-top:3px;
+}
+.product-stock{
+    font-size:.72rem;
+    margin-top:4px;
+}
+.stock-ok{
+    color:var(--green);
+}
+.stock-out{
+    color:var(--red);
+}
+.product-action{
+    width:39px;
+    height:39px;
+    border:1px solid #cfc6bd;
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#171717;
+    background:#fff;
+    flex-shrink:0;
+}
+.product-action:hover{
+    background:var(--kraft);
+    border-color:var(--kraft);
+    color:#fff;
+}
+.empty-catalog{
+    padding:60px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+.empty-catalog h3{
+    font-size:1.25rem;
+    font-weight:700;
+}
+.personalization-section{
+    padding:65px 0;
+}
+.personalization-box{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:45px;
+    padding:40px 0;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+.personalization-box h2{
+    color:#151515;
+    font-size:2rem;
+    font-weight:750;
+    margin:7px 0 14px;
+}
+.personalization-box p{
+    max-width:800px;
+    color:#555;
+    line-height:1.65;
+    margin:0;
+}
+.footer{
+    background:#f8f7f5;
+    border-top:1px solid var(--border);
+    padding:42px 0 22px;
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr repeat(3,1fr);
+    gap:50px;
+}
+.footer-brand{
+    margin-bottom:16px;
+}
+.footer-description{
+    color:var(--muted);
+    max-width:340px;
+    line-height:1.6;
+    font-size:.86rem;
+}
+.footer-title{
+    color:#222;
+    font-size:.84rem;
+    font-weight:750;
+    margin-bottom:13px;
+}
+.footer-link,
+.footer-text{
+    display:block;
+    color:#777;
+    font-size:.8rem;
+    margin-bottom:8px;
+}
+.footer-link:hover{
+    color:var(--kraft-dark);
+}
+.footer-bottom{
+    margin-top:35px;
+    padding-top:19px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    color:#888;
+    font-size:.72rem;
+}
+@media(max-width:1199.98px){
+    .search-box{
+        display:none;
+    }
+    .products-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+@media(max-width:991.98px){
+    .top-strip-right{
+        display:none;
+    }
+    .desktop-nav{
+        display:none;
+    }
+    .mobile-menu-button{
+        display:inline-flex;
+    }
+    .navbar-inner{
+        min-height:68px;
+        gap:10px;
+    }
+    .nav-actions{
+        margin-left:auto;
+    }
+    .hero .container{
+        max-width:960px;
+        padding-left:12px;
+        padding-right:12px;
+    }
+    .hero-grid{
+        grid-template-columns:1fr;
+    }
+    .hero-content{
+        min-height:425px;
+        padding:55px 0;
+    }
+    .hero-image{
+        min-height:390px;
+        background-image:url("{{ url_for('static', filename='img/hero_handlekraft.png') }}");
+        background-position:center;
+    }
+    .benefits-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .ai-recommender-box{
+        grid-template-columns:1fr;
+    }
+    .ai-recommender-visual{
+        min-height:auto;
+        border-left:0;
+        border-top:1px solid #dfd4c8;
+    }
+    .benefit{
+        border-bottom:1px solid var(--border);
+    }
+    .benefit:nth-child(2){
+        border-right:0;
+    }
+    .products-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+@media(max-width:575.98px){
+    .top-strip{
+        display:none;
+    }
+    .brand-subtitle{
+        display:none;
+    }
+    .brand-name{
+        font-size:.92rem;
+    }
+    .brand-mark{
+        font-size:1.4rem;
+        width:34px;
+    }
+    .nav-icon,
+    .nav-icon-button{
+        width:36px;
+        height:36px;
+    }
+    .hero .container{
+        padding-left:16px;
+        padding-right:16px;
+    }
+    .hero-content{
+        min-height:auto;
+        padding:45px 0;
+    }
+    .hero h1{
+        font-size:2.5rem;
+    }
+    .hero-description{
+        font-size:.98rem;
+    }
+    .hero-image{
+        min-height:280px;
+    }
+    .ai-recommender-section{
+        padding-top:28px;
+    }
+    .ai-recommender-content,
+    .ai-recommender-visual{
+        padding:26px;
+    }
+    .ai-recommender-content h2{
+        font-size:1.65rem;
+    }
+    .ai-recommender-steps{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .benefits-grid{
+        grid-template-columns:1fr;
+    }
+    .benefit,
+    .benefit:first-child,
+    .benefit:last-child{
+        padding:16px 0;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+    .section-header{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+    .product-img,
+    .product-no-image{
+        height:300px;
+    }
+    .personalization-box{
+        grid-template-columns:1fr;
+    }
+    .footer-grid{
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+    .footer-bottom{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .filter-notice.active{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+<div class="container">
+<div class="top-strip-left">
+<span><i class="bi bi-truck me-1"></i>Despachos a todo Chile</span>
+<span class="top-separator"></span>
+<span><i class="bi bi-credit-card me-1"></i>Compra online de forma segura</span>
+</div>
+<div class="top-strip-right">
+<span>¿Necesitas una cotización?</span>
+<a href="#catalogo" class="text-white fw-semibold">
+Ver productos
+<i class="bi bi-arrow-right ms-1"></i>
+</a>
+</div>
+</div>
+</div>
+
+<nav class="main-navbar">
+<div class="container">
+<div class="navbar-inner">
+
+<a href="{{ url_for('index') }}" class="brand notranslate" translate="no">
+<div class="brand-mark">HK</div>
+<div class="brand-text">
+<span class="brand-name">HANDLE KRAFT</span>
+<span class="brand-subtitle">Packaging</span>
+</div>
+</a>
+
+<div class="desktop-nav">
+<a href="{{ url_for('index') }}" class="active">Inicio</a>
+<a href="#catalogo" onclick="mostrarTodos()">Productos</a>
+<a href="#catalogo" onclick="mostrarPersonalizables()">Personalizados</a>
+<a href="{{ url_for('ai.recomendador') }}">Recomendador IA</a>
+<a href="#personalizacion">Personalización</a>
+</div>
+
+<div class="nav-actions">
+
+<div class="search-box">
+<i class="bi bi-search"></i>
+<input type="search" id="buscadorProductos" placeholder="Buscar productos..." autocomplete="off">
+</div>
+
+<div class="dropdown account-dropdown">
+<button
+class="nav-icon-button"
+type="button"
+data-bs-toggle="dropdown"
+aria-expanded="false"
+title="Mi cuenta"
+aria-label="Mi cuenta"
+>
+<i class="bi bi-person"></i>
+</button>
+
+<div class="dropdown-menu dropdown-menu-end">
+
+{% if current_user.is_authenticated %}
+
+<div class="account-name">
+<strong>{{ current_user.nombre }}</strong>
+<small>{{ current_user.email }}</small>
+</div>
+
+<div class="dropdown-divider"></div>
+
+<a href="{{ url_for('auth.perfil') }}" class="dropdown-item">
+<i class="bi bi-person-circle me-2"></i>
+Mi cuenta
+</a>
+
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="dropdown-item">
+<i class="bi bi-box-seam me-2"></i>
+Mis pedidos
+</a>
+
+{% if current_user.rol == "admin" or current_user.rol == "desarrollador" %}
+
+<a href="{{ url_for('admin.panel_admin') }}" class="dropdown-item">
+<i class="bi bi-speedometer2 me-2"></i>
+Administración
+</a>
+
+{% endif %}
+
+<div class="dropdown-divider"></div>
+
+<a href="{{ url_for('auth.logout') }}" class="dropdown-item text-danger">
+<i class="bi bi-box-arrow-right me-2"></i>
+Cerrar sesión
+</a>
+
+{% else %}
+
+<a href="{{ url_for('auth.login') }}" class="dropdown-item">
+<i class="bi bi-box-arrow-in-right me-2"></i>
+Iniciar sesión
+</a>
+
+<a href="{{ url_for('auth.register') }}" class="dropdown-item">
+<i class="bi bi-person-plus me-2"></i>
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+</div>
+
+<a href="{{ url_for('cart.ver_carrito') }}" class="nav-icon" title="Carrito" aria-label="Carrito">
+<i class="bi bi-bag"></i>
+</a>
+
+<button
+class="nav-icon-button mobile-menu-button"
+type="button"
+data-bs-toggle="offcanvas"
+data-bs-target="#mobileMenu"
+aria-label="Abrir menú"
+>
+<i class="bi bi-list"></i>
+</button>
+
+</div>
+</div>
+</div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+<div class="offcanvas-header">
+
+<h5 class="offcanvas-title fw-bold notranslate" translate="no">
+HANDLE KRAFT
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="offcanvas"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+<div class="offcanvas-body">
+<div class="d-grid gap-2">
+
+<a href="{{ url_for('index') }}" class="btn btn-light text-start" data-bs-dismiss="offcanvas">
+Inicio
+</a>
+
+<a
+href="#catalogo"
+class="btn btn-light text-start"
+onclick="mostrarTodos()"
+data-bs-dismiss="offcanvas"
+>
+Productos
+</a>
+
+<a
+href="#catalogo"
+class="btn btn-light text-start"
+onclick="mostrarPersonalizables()"
+data-bs-dismiss="offcanvas"
+>
+Personalizados
+</a>
+
+<a
+href="{{ url_for('ai.recomendador') }}"
+class="btn btn-light text-start"
+data-bs-dismiss="offcanvas"
+>
+<i class="bi bi-stars me-2"></i>
+Recomendador IA
+</a>
+
+<a
+href="#personalizacion"
+class="btn btn-light text-start"
+data-bs-dismiss="offcanvas"
+>
+Personalización
+</a>
+
+</div>
+</div>
+</div>
+
+<div class="flash-area">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+<div class="container pt-3">
+
+{% for category, message in messages %}
+
+<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+
+{{ message }}
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="alert"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+</div>
+
+<header class="hero">
+
+<div class="container">
+
+<div class="hero-grid">
+
+<div class="hero-content">
+
+<div class="hero-eyebrow">
+Packaging que impulsa tu negocio
+</div>
+
+<h1>
+Bolsas, cajas y soluciones para tu marca
+</h1>
+
+<p class="hero-description">
+Encuentra packaging para emprendedores, comercios y empresas.
+Elige entre distintas medidas, colores, cantidades y opciones
+de personalización con el logo de tu negocio.
+</p>
+
+<div class="hero-actions">
+
+<a href="#catalogo" class="btn btn-kraft" onclick="mostrarTodos()">
+Ver catálogo
+<i class="bi bi-arrow-right ms-2"></i>
+</a>
+
+<a href="#catalogo" class="btn btn-outline-kraft" onclick="mostrarPersonalizables()">
+Ver personalizados
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image"></div>
+
+</div>
+</div>
+</header>
+
+<section class="benefits">
+
+<div class="container">
+
+<div class="benefits-grid">
+
+<div class="benefit">
+
+<div class="benefit-icon">
+<i class="bi bi-truck"></i>
+</div>
+
+<div>
+<div class="benefit-title">
+Despachos a todo Chile
+</div>
+<div class="benefit-text">
+Envíos según comuna
+</div>
+</div>
+
+</div>
+
+<div class="benefit">
+
+<div class="benefit-icon">
+<i class="bi bi-credit-card"></i>
+</div>
+
+<div>
+<div class="benefit-title">
+Compra online
+</div>
+<div class="benefit-text">
+Proceso simple y seguro
+</div>
+</div>
+
+</div>
+
+<div class="benefit">
+
+<div class="benefit-icon">
+<i class="bi bi-pencil"></i>
+</div>
+
+<div>
+<div class="benefit-title">
+Personalización
+</div>
+<div class="benefit-text">
+Packaging con tu logo
+</div>
+</div>
+
+</div>
+
+<div class="benefit">
+
+<div class="benefit-icon">
+<i class="bi bi-box-seam"></i>
+</div>
+
+<div>
+<div class="benefit-title">
+Distintas cantidades
+</div>
+<div class="benefit-text">
+Opciones para cada negocio
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="ai-recommender-section">
+
+<div class="container">
+
+<div class="ai-recommender-box">
+
+<div class="ai-recommender-content">
+
+<div class="section-eyebrow">
+Recomendador inteligente
+</div>
+
+<h2>
+¿No sabes qué bolsa elegir?
+</h2>
+
+<p>
+Sube una fotografía de tu producto y nuestra inteligencia artificial
+identificará qué necesitas, revisará el catálogo real de Handle Kraft
+y te pedirá las medidas necesarias para confirmar la opción más adecuada.
+</p>
+
+<div class="ai-recommender-steps">
+
+<span class="ai-step">
+<i class="bi bi-camera"></i>
+1. Sube una foto
+</span>
+
+<span class="ai-step">
+<i class="bi bi-stars"></i>
+2. La IA identifica el producto
+</span>
+
+<span class="ai-step">
+<i class="bi bi-rulers"></i>
+3. Confirma las medidas
+</span>
+
+</div>
+
+<a href="{{ url_for('ai.recomendador') }}" class="btn btn-kraft">
+Probar recomendador IA
+<i class="bi bi-arrow-right ms-2"></i>
+</a>
+
+</div>
+
+<div class="ai-recommender-visual">
+
+<div class="ai-visual-card">
+
+<div class="ai-visual-icon">
+<i class="bi bi-stars"></i>
+</div>
+
+<h3>
+Encuentra una opción según tu producto
+</h3>
+
+<div class="ai-visual-item">
+<i class="bi bi-check2-circle"></i>
+<span>Reconoce el tipo de producto desde una fotografía.</span>
+</div>
+
+<div class="ai-visual-item">
+<i class="bi bi-check2-circle"></i>
+<span>Busca únicamente opciones reales disponibles en Handle Kraft.</span>
+</div>
+
+<div class="ai-visual-item">
+<i class="bi bi-check2-circle"></i>
+<span>Usa tus medidas para confirmar la bolsa más adecuada.</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<main>
+
+<section class="catalog-section" id="catalogo">
+
+<div class="container">
+
+<div class="section-header">
+
+<div>
+
+<div class="section-eyebrow">
+Catálogo
+</div>
+
+<h2 class="section-title" id="catalogoTitulo">
+Productos disponibles
+</h2>
+
+<p class="section-description" id="catalogoDescripcion">
+Revisa medidas, colores, presentaciones, cantidades y precios.
+</p>
+
+</div>
+
+<div class="catalog-controls">
+
+<button
+type="button"
+class="filter-link d-none"
+id="btnVerTodos"
+onclick="mostrarTodos()"
+>
+Ver todos
+<i class="bi bi-arrow-right ms-1"></i>
+</button>
+
+</div>
+
+</div>
+
+<div class="filter-notice" id="avisoPersonalizables">
+
+<div>
+
+<strong>
+Productos personalizables
+</strong>
+
+<div class="small mt-1">
+Estos productos permiten incorporar el logo de tu marca.
+</div>
+
+</div>
+
+<button
+type="button"
+class="btn btn-sm btn-outline-dark"
+onclick="mostrarTodos()"
+>
+Quitar filtro
+</button>
+
+</div>
+
+{% if productos %}
+
+<div class="products-grid" id="listaProductos">
+
+{% for p in productos %}
+
+<div
+class="product-wrapper"
+data-personalizable="{{ '1' if p.personalizable else '0' }}"
+>
+
+<article class="product-card">
+
+{% if p.stock > 0 %}
+
+<a
+href="{{ url_for('product.detalle_producto', producto_id=p.id) }}"
+class="product-image-link"
+>
+
+{% if p.imagen_url %}
+
+<img
+src="{{ url_for('static', filename=p.imagen_url) }}"
+class="product-img"
+alt="{{ p.nombre }}"
+>
+
+{% else %}
+
+<div class="product-no-image">
+Imagen no disponible
+</div>
+
+{% endif %}
+
+</a>
+
+{% else %}
+
+<div class="product-image-link">
+
+{% if p.imagen_url %}
+
+<img
+src="{{ url_for('static', filename=p.imagen_url) }}"
+class="product-img"
+alt="{{ p.nombre }}"
+>
+
+{% else %}
+
+<div class="product-no-image">
+Imagen no disponible
+</div>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+<div class="product-body">
+
+<div class="product-meta">
+
+{% if p.categoria %}
+
+<span class="type-badge">
+{{ p.categoria.nombre }}
+</span>
+
+{% endif %}
+
+{% if p.personalizable %}
+
+<span class="personalizable-badge">
+Personalizable
+</span>
+
+{% endif %}
+
+</div>
+
+<div class="product-name">
+{{ p.nombre }}
+</div>
+
+{% if p.descripcion %}
+
+<div class="product-description">
+{{ p.descripcion|truncate(90) }}
+</div>
+
+{% else %}
+
+<div class="product-description">
+Packaging disponible en distintas presentaciones.
+</div>
+
+{% endif %}
+
+<div class="product-footer">
+
+<div>
+
+{% set precio_catalogo = namespace(valor=None, minimo=None) %}
+
+{% for variante in p.variantes %}
+
+{% if variante.activa and variante.stock > 0 %}
+
+{% set minimo_variante = variante.cantidad_minima_sin_logo or 10 %}
+
+{% for tramo in variante.tramos_precios %}
+
+{% if tramo.activo and not tramo.personalizado and tramo.cantidad_desde <= minimo_variante and tramo.cantidad_hasta >= minimo_variante %}
+
+{% if precio_catalogo.valor is none or tramo.precio_unitario < precio_catalogo.valor %}
+
+{% set precio_catalogo.valor = tramo.precio_unitario %}
+{% set precio_catalogo.minimo = minimo_variante %}
+
+{% endif %}
+
+{% endif %}
+
+{% endfor %}
+
+{% endif %}
+
+{% endfor %}
+
+<div class="product-price-label">
+Desde
+</div>
+
+<div class="product-price">
+
+{% if precio_catalogo.valor is not none %}
+
+${{ precio_catalogo.valor|clp }} c/u
+
+{% else %}
+
+Consultar
+
+{% endif %}
+
+</div>
+
+{% if precio_catalogo.valor is not none %}
+
+<div class="product-price-note">
+Precio baja según cantidad
+</div>
+
+{% endif %}
+
+{% if p.stock > 0 %}
+
+<div class="product-stock stock-ok">
+Disponible
+</div>
+
+{% else %}
+
+<div class="product-stock stock-out">
+Sin stock
+</div>
+
+{% endif %}
+
+</div>
+
+{% if p.stock > 0 %}
+
+<a
+href="{{ url_for('product.detalle_producto', producto_id=p.id) }}"
+class="product-action"
+title="Ver producto"
+aria-label="Ver {{ p.nombre }}"
+>
+<i class="bi bi-arrow-right"></i>
+</a>
+
+{% else %}
+
+<span
+class="product-action"
+style="opacity:.35;cursor:not-allowed"
+title="Producto sin stock"
+>
+<i class="bi bi-dash"></i>
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="empty-catalog d-none" id="sinPersonalizables">
+
+<h3>
+No hay productos personalizables disponibles
+</h3>
+
+<p class="text-muted mb-3">
+Actualmente no tenemos productos personalizables activos.
+</p>
+
+<button
+type="button"
+class="btn btn-kraft"
+onclick="mostrarTodos()"
+>
+Ver catálogo completo
+</button>
+
+</div>
+
+<div class="empty-catalog d-none" id="sinResultadosBusqueda">
+
+<h3>
+No encontramos productos
+</h3>
+
+<p class="text-muted mb-0">
+Prueba buscando otro nombre o tipo de packaging.
+</p>
+
+</div>
+
+{% else %}
+
+<div class="empty-catalog">
+
+<h3>
+Próximamente encontrarás nuestros productos aquí
+</h3>
+
+<p class="text-muted mb-0">
+Estamos preparando el catálogo oficial de Handle Kraft.
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+<section class="personalization-section" id="personalizacion">
+
+<div class="container">
+
+<div class="personalization-box">
+
+<div>
+
+<div class="section-eyebrow">
+Personalización
+</div>
+
+<h2>
+Packaging con el logo de tu marca
+</h2>
+
+<p>
+Los productos identificados como personalizables permiten incorporar
+el logo de tu negocio. La personalización se realiza a un color y
+requiere una cantidad mínima según el producto. Antes de iniciar la
+producción recibirás una propuesta para revisar y aprobar el diseño.
+</p>
+
+</div>
+
+<div>
+
+<button
+type="button"
+class="btn btn-kraft"
+onclick="mostrarPersonalizables()"
+>
+Ver personalizables
+<i class="bi bi-arrow-right ms-2"></i>
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<a
+href="{{ url_for('index') }}"
+class="brand footer-brand notranslate"
+translate="no"
+>
+
+<div class="brand-mark">
+HK
+</div>
+
+<div class="brand-text">
+
+<span class="brand-name">
+HANDLE KRAFT
+</span>
+
+<span class="brand-subtitle">
+Packaging
+</span>
+
+</div>
+
+</a>
+
+<p class="footer-description">
+Packaging para emprendedores, marcas y comercios
+que buscan presentar sus productos de forma profesional.
+</p>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Tienda
+</div>
+
+<a href="#catalogo" class="footer-link" onclick="mostrarTodos()">
+Productos
+</a>
+
+<a href="#catalogo" class="footer-link" onclick="mostrarPersonalizables()">
+Personalizados
+</a>
+
+<a href="{{ url_for('cart.ver_carrito') }}" class="footer-link">
+Carrito
+</a>
+
+<a href="{{ url_for('ai.recomendador') }}" class="footer-link">
+Recomendador IA
+</a>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Mi cuenta
+</div>
+
+{% if current_user.is_authenticated %}
+
+<a href="{{ url_for('auth.perfil') }}" class="footer-link">
+Mi perfil
+</a>
+
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="footer-link">
+Mis pedidos
+</a>
+
+{% else %}
+
+<a href="{{ url_for('auth.login') }}" class="footer-link">
+Iniciar sesión
+</a>
+
+<a href="{{ url_for('auth.register') }}" class="footer-link">
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Handle Kraft
+</div>
+
+<span class="footer-text">
+Despachos a todo Chile
+</span>
+
+<span class="footer-text">
+Venta online
+</span>
+
+<span class="footer-text">
+Packaging personalizado
+</span>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© 2026 Handle Kraft. Todos los derechos reservados.
+</span>
+
+<span>
+Packaging para tu marca
+</span>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+let filtroPersonalizableActivo=false;
+
+function obtenerProductos(){
+
+    return Array.from(
+        document.querySelectorAll(
+            ".product-wrapper"
+        )
+    );
+
+}
+
+function aplicarFiltros(){
+
+    const productos=
+        obtenerProductos();
+
+    const buscador=
+        document.getElementById(
+            "buscadorProductos"
+        );
+
+    const termino=
+        buscador
+            ? buscador.value.trim().toLowerCase()
+            : "";
+
+    let visibles=0;
+    let personalizablesEncontrados=0;
+
+    productos.forEach(producto=>{
+
+        const esPersonalizable=
+            producto.dataset.personalizable==="1";
+
+        const coincidePersonalizable=
+            !filtroPersonalizableActivo ||
+            esPersonalizable;
+
+        const texto=
+            producto.innerText.toLowerCase();
+
+        const coincideBusqueda=
+            !termino ||
+            texto.includes(termino);
+
+        const mostrar=
+            coincidePersonalizable &&
+            coincideBusqueda;
+
+        producto.classList.toggle(
+            "d-none",
+            !mostrar
+        );
+
+        if(mostrar){
+            visibles++;
+        }
+
+        if(esPersonalizable){
+            personalizablesEncontrados++;
+        }
+
+    });
+
+    const sinResultados=
+        document.getElementById(
+            "sinResultadosBusqueda"
+        );
+
+    const sinPersonalizables=
+        document.getElementById(
+            "sinPersonalizables"
+        );
+
+    if(sinResultados){
+
+        sinResultados.classList.toggle(
+            "d-none",
+            visibles!==0 ||
+            filtroPersonalizableActivo
+        );
+
+    }
+
+    if(sinPersonalizables){
+
+        sinPersonalizables.classList.toggle(
+            "d-none",
+            !filtroPersonalizableActivo ||
+            personalizablesEncontrados!==0 ||
+            termino!==""
+        );
+
+    }
+
+}
+
+function mostrarPersonalizables(){
+
+    filtroPersonalizableActivo=true;
+
+    const titulo=
+        document.getElementById(
+            "catalogoTitulo"
+        );
+
+    const descripcion=
+        document.getElementById(
+            "catalogoDescripcion"
+        );
+
+    const aviso=
+        document.getElementById(
+            "avisoPersonalizables"
+        );
+
+    const botonTodos=
+        document.getElementById(
+            "btnVerTodos"
+        );
+
+    if(titulo){
+
+        titulo.textContent=
+            "Packaging personalizable";
+
+    }
+
+    if(descripcion){
+
+        descripcion.textContent=
+            "Productos disponibles para incorporar el logo de tu marca.";
+
+    }
+
+    if(aviso){
+
+        aviso.classList.add(
+            "active"
+        );
+
+    }
+
+    if(botonTodos){
+
+        botonTodos.classList.remove(
+            "d-none"
+        );
+
+    }
+
+    aplicarFiltros();
+
+    setTimeout(()=>{
+
+        const catalogo=
+            document.getElementById(
+                "catalogo"
+            );
+
+        if(catalogo){
+
+            catalogo.scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
+
+        }
+
+    },20);
+
+}
+
+function mostrarTodos(){
+
+    filtroPersonalizableActivo=false;
+
+    const titulo=
+        document.getElementById(
+            "catalogoTitulo"
+        );
+
+    const descripcion=
+        document.getElementById(
+            "catalogoDescripcion"
+        );
+
+    const aviso=
+        document.getElementById(
+            "avisoPersonalizables"
+        );
+
+    const botonTodos=
+        document.getElementById(
+            "btnVerTodos"
+        );
+
+    if(titulo){
+
+        titulo.textContent=
+            "Productos disponibles";
+
+    }
+
+    if(descripcion){
+
+        descripcion.textContent=
+            "Revisa medidas, colores, presentaciones, cantidades y precios.";
+
+    }
+
+    if(aviso){
+
+        aviso.classList.remove(
+            "active"
+        );
+
+    }
+
+    if(botonTodos){
+
+        botonTodos.classList.add(
+            "d-none"
+        );
+
+    }
+
+    aplicarFiltros();
+
+}
+
+const buscadorProductos=
+    document.getElementById(
+        "buscadorProductos"
+    );
+
+if(buscadorProductos){
+
+    buscadorProductos.addEventListener(
+        "input",
+        ()=>{
+
+            aplicarFiltros();
+
+            if(
+                buscadorProductos
+                    .value
+                    .trim()
+            ){
+
+                document
+                    .getElementById(
+                        "catalogo"
+                    )
+                    ?.scrollIntoView({
+                        behavior:"smooth",
+                        block:"start"
+                    });
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

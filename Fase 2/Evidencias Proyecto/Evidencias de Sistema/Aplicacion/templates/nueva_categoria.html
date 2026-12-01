@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuevo tipo de producto | Handle Kraft</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --surface:#f6f6f4;
+    --text:#252525;
+    --muted:#747474;
+    --border:#e5e2de;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+
+.admin-layout{min-height:100vh;display:flex}
+.sidebar{
+    position:fixed;inset:0 auto 0 0;width:238px;background:#fff;
+    border-right:1px solid var(--border);padding:24px 16px;
+    overflow-y:auto;z-index:1000;
+}
+.main-content{width:calc(100% - 238px);margin-left:238px;min-height:100vh}
+
+.brand{padding:0 10px 22px;border-bottom:1px solid var(--border)}
+.brand-name{color:#111;font-size:1.05rem;font-weight:800;letter-spacing:.16em}
+.brand-subtitle{color:var(--muted);font-size:.7rem;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+
+.sidebar-menu{margin-top:19px}
+.menu-label{
+    padding:0 10px;margin:22px 0 8px;color:#aaa39d;
+    font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+}
+.menu-link{
+    display:flex;align-items:center;gap:11px;padding:10px 11px;
+    margin-bottom:2px;border-radius:5px;color:#555;font-size:.83rem;transition:.15s;
+}
+.menu-link:hover{background:#f5f2ee;color:#111}
+.menu-link.active{background:#f3ece5;color:var(--kraft-dark);font-weight:700}
+.menu-icon{width:20px;text-align:center;color:#8b827a;font-size:1rem}
+.menu-link.active .menu-icon{color:var(--kraft)}
+.disabled-link{opacity:.42;cursor:not-allowed}
+
+.sidebar-user{margin-top:30px;padding:16px 10px 0;border-top:1px solid var(--border)}
+.sidebar-user-name{color:#222;font-weight:700;font-size:.82rem}
+.sidebar-user-role{color:var(--muted);font-size:.7rem;margin-top:2px}
+
+.topbar{
+    min-height:72px;padding:13px 30px;background:#fff;
+    border-bottom:1px solid var(--border);display:flex;
+    justify-content:space-between;align-items:center;gap:20px;
+    position:sticky;top:0;z-index:900;
+}
+.topbar-title{margin:0;color:#151515;font-size:1.15rem;font-weight:800}
+.topbar-description{color:var(--muted);font-size:.76rem;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.mobile-menu-button{display:none;border-radius:5px}
+
+.page-content{padding:30px 32px 45px}
+.page-header{
+    padding-bottom:24px;margin-bottom:26px;
+    border-bottom:1px solid var(--border);
+}
+.page-eyebrow{
+    color:var(--kraft-dark);font-size:.67rem;font-weight:800;
+    text-transform:uppercase;letter-spacing:.14em;margin-bottom:7px;
+}
+.page-title{margin:0;color:#111;font-size:1.9rem;font-weight:800;letter-spacing:-.035em}
+.page-description{
+    color:var(--muted);font-size:.8rem;line-height:1.55;
+    max-width:650px;margin-top:7px;
+}
+
+.form-layout{
+    display:grid;grid-template-columns:minmax(0,760px) 270px;
+    gap:45px;align-items:start;
+}
+.form-section{
+    background:#fff;border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);padding:24px;
+}
+.form-label{font-size:.75rem;font-weight:750;color:#333}
+.form-control{
+    border:1px solid #d8d3ce;border-radius:5px;
+    font-size:.82rem;min-height:46px;
+}
+textarea.form-control{min-height:120px;resize:vertical}
+.form-control:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .16rem rgba(169,119,71,.12);
+}
+.form-text{font-size:.68rem;color:#888;line-height:1.5}
+.form-check-input:checked{background-color:var(--kraft);border-color:var(--kraft)}
+
+.active-option{
+    border:1px solid var(--border);padding:16px 17px;
+    background:#fff;cursor:pointer;
+}
+.active-option:has(input:checked){
+    background:#f7f0e9;border-color:#d8bda4;
+}
+.option-title{font-size:.79rem;font-weight:750;color:#222}
+.option-description{
+    color:var(--muted);font-size:.69rem;line-height:1.5;
+    margin:5px 0 0 25px;
+}
+
+.side-help{
+    position:sticky;top:103px;background:#fff;
+    border:1px solid var(--border);padding:20px;
+}
+.side-help-title{font-size:.8rem;font-weight:800;color:#222;margin-bottom:12px}
+.side-help-item{padding:11px 0;border-top:1px solid var(--border)}
+.side-help-item:first-of-type{border-top:0;padding-top:0}
+.side-help-label{font-size:.72rem;font-weight:750;color:#555}
+.side-help-text{font-size:.67rem;color:#888;line-height:1.5;margin-top:3px}
+
+.form-actions{display:flex;gap:9px;margin-top:24px}
+.btn-kraft{
+    background:var(--kraft);border-color:var(--kraft);
+    color:#fff;border-radius:5px;font-weight:700;
+}
+.btn-kraft:hover{
+    background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff;
+}
+.btn-outline-secondary{border-radius:5px}
+
+@media(max-width:1100px){
+    .form-layout{grid-template-columns:1fr}
+    .side-help{position:static;max-width:760px}
+}
+@media(max-width:991.98px){
+    .sidebar{transform:translateX(-100%);transition:.25s;box-shadow:10px 0 35px rgba(0,0,0,.08)}
+    .sidebar.open{transform:translateX(0)}
+    .main-content{width:100%;margin-left:0}
+    .mobile-menu-button{display:inline-block}
+    .topbar{padding:12px 16px}
+    .page-content{padding:22px 16px 35px}
+}
+@media(max-width:575.98px){
+    .topbar-description{display:none}
+    .topbar-actions .btn-kraft{display:none}
+    .page-title{font-size:1.6rem}
+    .form-section{padding:20px 17px}
+    .form-actions{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+    <div class="brand-name notranslate" translate="no">HANDLE KRAFT</div>
+    <div class="brand-subtitle">Panel de administración</div>
+</div>
+
+<nav class="sidebar-menu">
+
+<div class="menu-label">Principal</div>
+
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}">
+    <span class="menu-icon"><i class="bi bi-grid"></i></span>
+    Dashboard
+</a>
+
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#productos">
+    <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
+    Productos
+</a>
+
+<a class="menu-link" href="{{ url_for('admin.nuevo_producto') }}">
+    <span class="menu-icon"><i class="bi bi-plus-lg"></i></span>
+    Crear producto
+</a>
+
+<a class="menu-link active" href="{{ url_for('admin.listar_categorias') }}">
+    <span class="menu-icon"><i class="bi bi-tags"></i></span>
+    Tipos de producto
+</a>
+
+<div class="menu-label">Operaciones</div>
+
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#pedidos">
+    <span class="menu-icon"><i class="bi bi-receipt"></i></span>
+    Pedidos
+</a>
+
+<a class="menu-link" href="{{ url_for('admin.pedidos_anteriores') }}">
+    <span class="menu-icon"><i class="bi bi-archive"></i></span>
+    Pedidos anteriores
+</a>
+
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-people"></i></span>
+    Clientes
+</span>
+
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-pencil"></i></span>
+    Personalizaciones
+</span>
+
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-truck"></i></span>
+    Despachos
+</span>
+
+<div class="menu-label">Sistema</div>
+
+<a class="menu-link" href="{{ url_for('index') }}">
+    <span class="menu-icon"><i class="bi bi-box-arrow-up-right"></i></span>
+    Ver tienda
+</a>
+
+</nav>
+
+<div class="sidebar-user">
+
+<div class="sidebar-user-name">
+{{ current_user.nombre }}
+</div>
+
+<div class="sidebar-user-role">
+{{ current_user.rol|title }}
+</div>
+
+<a
+    href="{{ url_for('auth.logout') }}"
+    class="btn btn-outline-secondary btn-sm w-100 mt-3"
+>
+Cerrar sesión
+</a>
+
+</div>
+
+</aside>
+
+<div class="main-content">
+
+<header class="topbar">
+
+<div class="d-flex align-items-center gap-3">
+
+<button
+    type="button"
+    class="btn btn-outline-dark mobile-menu-button"
+    id="menuButton"
+>
+    <i class="bi bi-list"></i>
+</button>
+
+<div>
+    <h1 class="topbar-title">Nuevo tipo de producto</h1>
+    <div class="topbar-description">Organización del catálogo</div>
+</div>
+
+</div>
+
+<div class="topbar-actions">
+
+<a
+    href="{{ url_for('admin.listar_categorias') }}"
+    class="btn btn-outline-secondary btn-sm"
+>
+Volver a tipos
+</a>
+
+<a
+    href="{{ url_for('index') }}"
+    class="btn btn-kraft btn-sm"
+>
+Ver tienda
+</a>
+
+</div>
+
+</header>
+
+<main class="page-content">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+
+<div
+    class="alert alert-{{ category }} alert-dismissible fade show"
+    role="alert"
+>
+{{ msg }}
+
+<button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Cerrar"
+></button>
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<section class="page-header">
+
+<div class="page-eyebrow">
+Tipos de producto
+</div>
+
+<h2 class="page-title">
+Crear nuevo tipo
+</h2>
+
+<div class="page-description">
+Crea una familia general para organizar el catálogo de Handle Kraft.
+</div>
+
+</section>
+
+<div class="form-layout">
+
+<form
+    method="POST"
+    class="form-section"
+>
+
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+
+<div class="mb-4">
+
+<label
+    for="nombre"
+    class="form-label"
+>
+Nombre del tipo
+</label>
+
+<input
+    type="text"
+    class="form-control"
+    id="nombre"
+    name="nombre"
+    maxlength="100"
+    placeholder="Ej: Cajas"
+    required
+>
+
+<div class="form-text">
+Usa una familia general, no un color, tamaño o presentación específica.
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label
+    for="descripcion"
+    class="form-label"
+>
+Descripción
+</label>
+
+<textarea
+    class="form-control"
+    id="descripcion"
+    name="descripcion"
+    rows="5"
+    maxlength="255"
+    placeholder="Ej: Cajas de distintos tamaños y formatos para productos, regalos y despachos."
+></textarea>
+
+<div class="form-text">
+Opcional. Describe qué clase de packaging pertenece a este tipo.
+</div>
+
+</div>
+
+<label
+    class="active-option"
+    for="activa"
+>
+
+<div class="form-check">
+
+<input
+    class="form-check-input"
+    type="checkbox"
+    id="activa"
+    name="activa"
+    checked
+>
+
+<span class="option-title">
+Tipo activo
+</span>
+
+</div>
+
+<div class="option-description">
+Estará disponible al crear o editar productos.
+</div>
+
+</label>
+
+<div class="form-actions">
+
+<button
+    type="submit"
+    class="btn btn-kraft px-4"
+>
+Guardar tipo
+</button>
+
+<a
+    href="{{ url_for('admin.listar_categorias') }}"
+    class="btn btn-outline-secondary px-4"
+>
+Cancelar
+</a>
+
+</div>
+
+</form>
+
+<aside class="side-help">
+
+<div class="side-help-title">
+Antes de crear un tipo
+</div>
+
+<div class="side-help-item">
+
+<div class="side-help-label">
+Debe representar una familia
+</div>
+
+<div class="side-help-text">
+Ejemplos: Cajas, Bolsas de papel, Bolsas para vino, Sobres o Zipper.
+</div>
+
+</div>
+
+<div class="side-help-item">
+
+<div class="side-help-label">
+No uses colores
+</div>
+
+<div class="side-help-text">
+Kraft, blanco, negro u otros acabados pertenecen a las presentaciones.
+</div>
+
+</div>
+
+<div class="side-help-item">
+
+<div class="side-help-label">
+No uses tamaños
+</div>
+
+<div class="side-help-text">
+Las medidas se configuran posteriormente dentro de cada presentación.
+</div>
+
+</div>
+
+</aside>
+
+</div>
+
+</main>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const menuButton=document.getElementById("menuButton");
+const sidebar=document.getElementById("sidebar");
+
+if(menuButton&&sidebar){
+    menuButton.addEventListener("click",()=>{
+        sidebar.classList.toggle("open");
+    });
+}
+</script>
+
+</body>
+</html>

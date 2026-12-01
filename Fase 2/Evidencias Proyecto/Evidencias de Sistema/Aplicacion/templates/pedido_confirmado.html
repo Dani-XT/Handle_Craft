@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pedido | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;--kraft-dark:#76502f;--cream:#f8f6f3;--dark:#171717;
+    --text:#252525;--muted:#727272;--border:#e6e2dd;
+    --success:#18794e;--success-soft:#edf7f1;
+    --warning:#946200;--warning-soft:#fff6df;
+    --blue:#28658f;--blue-soft:#edf6fb;
+    --danger:#a43d35;--danger-soft:#fceeed;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+.top-strip{min-height:34px;background:var(--kraft);color:#fff;font-size:.78rem;display:flex;align-items:center}
+.top-strip .container{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top-left,.top-right{display:flex;align-items:center;gap:14px}
+.top-separator{width:1px;height:13px;background:rgba(255,255,255,.45)}
+.navbar-main{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1050}
+.navbar-inner{min-height:74px;display:flex;align-items:center;gap:34px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--dark);flex-shrink:0}
+.brand:hover{color:var(--dark)}
+.brand-mark{color:var(--kraft);font-size:1.65rem;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-4px;width:39px}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-size:1.08rem;font-weight:800;letter-spacing:.16em}
+.brand-subtitle{margin-top:6px;color:var(--muted);font-size:.52rem;text-transform:uppercase;letter-spacing:.26em}
+.desktop-nav{display:flex;justify-content:center;gap:30px;flex:1}
+.desktop-nav a{color:#333;font-size:.9rem;padding:27px 0}
+.nav-actions{display:flex;align-items:center;gap:5px}
+.nav-icon,.nav-icon-button{width:41px;height:41px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#111;border-radius:8px;font-size:1.22rem}
+.nav-icon:hover,.nav-icon-button:hover{background:var(--cream);color:var(--kraft-dark)}
+.account-dropdown .dropdown-menu{min-width:230px;border:1px solid var(--border);border-radius:8px;padding:7px}
+.account-name{padding:10px 12px}
+.account-name strong,.account-name small{display:block}
+.account-name small{color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.mobile-menu-button{display:none}
+.main{padding:58px 0 30px}
+.header{max-width:780px;margin:auto;text-align:center}
+.state-mark{width:54px;height:54px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.55rem}
+.mark-success{background:var(--success-soft);color:var(--success)}
+.mark-warning{background:var(--warning-soft);color:var(--warning)}
+.mark-danger{background:var(--danger-soft);color:var(--danger)}
+.eyebrow{color:var(--kraft-dark);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin-bottom:9px}
+.title{margin:0;color:#111;font-size:clamp(2.25rem,4vw,3.7rem);font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.description{max-width:650px;margin:17px auto 0;color:var(--muted);font-size:.98rem;line-height:1.65}
+.order-reference{margin:35px auto 0;padding:19px 0;max-width:560px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;justify-content:center;gap:14px}
+.order-reference-label{color:#777;font-size:.75rem}
+.order-reference-number{color:#171717;font-size:1.05rem;font-weight:800}
+.content{margin-top:55px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+.info-section{border-top:1px solid var(--border);padding-top:22px}
+.info-title{display:flex;align-items:center;gap:10px;color:#171717;font-size:.95rem;font-weight:800;margin-bottom:20px}
+.info-title i{color:var(--kraft-dark)}
+.detail-list{border-bottom:1px solid var(--border)}
+.detail-row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:13px 0;border-top:1px solid var(--border)}
+.detail-row:first-child{border-top:0}
+.detail-label{color:#888;font-size:.75rem}
+.detail-value{color:#222;font-size:.82rem;font-weight:650}
+.status{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;font-size:.68rem;font-weight:700;border-radius:4px}
+.status-success{color:var(--success);background:var(--success-soft)}
+.status-warning{color:var(--warning);background:var(--warning-soft)}
+.status-info{color:var(--blue);background:var(--blue-soft)}
+.status-danger{color:var(--danger);background:var(--danger-soft)}
+.status-neutral{color:#666;background:#f1f1f1}
+.total-label{color:#888;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.total-value{color:#111;font-size:2rem;font-weight:800;margin-top:4px}
+.payment-box{margin-top:25px;padding:22px;border-left:3px solid var(--kraft);background:var(--cream)}
+.payment-box.warning{background:var(--warning-soft);border-color:#d29a22}
+.payment-box.danger{background:var(--danger-soft);border-color:var(--danger)}
+.payment-box.success{background:var(--success-soft);border-color:var(--success)}
+.payment-title{font-size:.88rem;font-weight:800;margin-bottom:7px}
+.payment-text{font-size:.78rem;line-height:1.6;margin:0}
+.payment-amount{margin-top:18px;padding-top:17px;border-top:1px solid rgba(0,0,0,.1)}
+.payment-amount-label{font-size:.72rem;color:var(--muted);margin-bottom:4px}
+.payment-amount-value{font-size:1.55rem;font-weight:800}
+.bank-box{margin-top:25px;border:1px solid var(--border)}
+.bank-header{padding:17px 20px;background:var(--cream);border-bottom:1px solid var(--border);font-size:.85rem;font-weight:800}
+.bank-data{padding:5px 20px}
+.bank-row{display:grid;grid-template-columns:145px 1fr;gap:15px;padding:11px 0;border-bottom:1px solid var(--border)}
+.bank-row:last-child{border-bottom:0}
+.bank-label{color:#888;font-size:.74rem}
+.bank-value{color:#222;font-size:.8rem;font-weight:700;word-break:break-word}
+.reference-box{padding:17px 20px;background:#faf7f3;border-top:1px solid var(--border);color:#65584c;font-size:.76rem;line-height:1.55}
+.next-step{margin-top:25px;padding:21px 22px;background:var(--cream);border-left:3px solid var(--kraft)}
+.next-step-title{font-size:.85rem;font-weight:800;margin-bottom:7px}
+.next-step-text{color:#655c54;font-size:.78rem;line-height:1.6;margin:0}
+.process{margin-top:55px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.process-item{padding:25px 28px;border-right:1px solid var(--border)}
+.process-item:last-child{border-right:0}
+.process-number{color:var(--kraft);font-size:.72rem;font-weight:800;margin-bottom:8px}
+.process-title{font-size:.81rem;font-weight:750;margin-bottom:4px}
+.process-text{color:var(--muted);font-size:.71rem;line-height:1.5}
+.actions{padding:42px 0 5px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-kraft{background:var(--kraft);border:1px solid var(--kraft);color:#fff;border-radius:6px;font-weight:700}
+.btn-kraft:hover{background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff}
+.btn-webpay{background:#171717;border:1px solid #171717;color:#fff;border-radius:6px;font-weight:700}
+.btn-webpay:hover{background:#333;border-color:#333;color:#fff}
+.btn-outline-kraft{background:#fff;border:1px solid #c9c0b7;color:#252525;border-radius:6px;font-weight:650}
+.help{text-align:center;color:#888;font-size:.73rem;margin-top:21px}
+.footer{background:#f8f7f5;border-top:1px solid var(--border);padding:30px 0 22px;margin-top:70px;color:#777;font-size:.78rem}
+.footer-inner{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:991.98px){
+    .top-right,.desktop-nav{display:none}
+    .mobile-menu-button{display:inline-flex}
+    .navbar-inner{min-height:68px}
+    .nav-actions{margin-left:auto}
+    .layout{grid-template-columns:1fr;gap:40px}
+    .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:575.98px){
+    .top-strip{display:none}
+    .brand-subtitle{display:none}
+    .main{padding-top:40px}
+    .title{font-size:2.35rem}
+    .order-reference{flex-direction:column;gap:4px}
+    .detail-row,.bank-row{grid-template-columns:1fr;gap:4px}
+    .process-grid{grid-template-columns:1fr}
+    .process-item{padding:20px 0;border-right:0;border-bottom:1px solid var(--border)}
+    .process-item:last-child{border-bottom:0}
+    .actions{flex-direction:column}
+    .actions .btn{width:100%}
+    .footer-inner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+{% set es_transferencia = pago and pago.metodo == "transferencia" %}
+{% set es_webpay = pago and pago.metodo == "webpay" %}
+{% set pago_pagado = pago and pago.estado == "pagado" %}
+{% set pago_pendiente = pago and pago.estado in ["pendiente","en_revision"] %}
+{% set pago_rechazado = pago and pago.estado == "rechazado" %}
+{% set numero_pedido = pedido.numero if pedido.numero else "HK-" ~ "%06d"|format(pedido.id) %}
+
+<div class="top-strip">
+<div class="container">
+<div class="top-left">
+<span><i class="bi bi-box-seam me-1"></i>Handle Kraft</span>
+<span class="top-separator"></span>
+<span>Seguimiento de pedidos</span>
+</div>
+<div class="top-right">
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="text-white fw-semibold">Ver mis pedidos <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+</div>
+</div>
+
+<nav class="navbar-main">
+<div class="container">
+<div class="navbar-inner">
+<a href="{{ url_for('index') }}" class="brand notranslate" translate="no">
+<div class="brand-mark">HK</div>
+<div class="brand-text">
+<span class="brand-name">HANDLE KRAFT</span>
+<span class="brand-subtitle">Packaging</span>
+</div>
+</a>
+
+<div class="desktop-nav">
+<a href="{{ url_for('index') }}">Inicio</a>
+<a href="{{ url_for('index') }}#catalogo">Productos</a>
+<a href="{{ url_for('cliente.mis_pedidos') }}">Mis pedidos</a>
+</div>
+
+<div class="nav-actions">
+<div class="dropdown account-dropdown">
+<button class="nav-icon-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Mi cuenta">
+<i class="bi bi-person"></i>
+</button>
+<div class="dropdown-menu dropdown-menu-end">
+{% if current_user.is_authenticated %}
+<div class="account-name">
+<strong>{{ current_user.nombre }}</strong>
+<small>{{ current_user.email }}</small>
+</div>
+<div class="dropdown-divider"></div>
+<a href="{{ url_for('auth.perfil') }}" class="dropdown-item"><i class="bi bi-person-circle me-2"></i>Mi cuenta</a>
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="dropdown-item"><i class="bi bi-box-seam me-2"></i>Mis pedidos</a>
+{% if current_user.rol in ["admin","desarrollador"] %}
+<a href="{{ url_for('admin.panel_admin') }}" class="dropdown-item"><i class="bi bi-speedometer2 me-2"></i>Administración</a>
+{% endif %}
+<div class="dropdown-divider"></div>
+<a href="{{ url_for('auth.logout') }}" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a>
+{% endif %}
+</div>
+</div>
+
+<a href="{{ url_for('cart.ver_carrito') }}" class="nav-icon" title="Carrito"><i class="bi bi-bag"></i></a>
+<button class="nav-icon-button mobile-menu-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+</div>
+</div>
+</div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title fw-bold">HANDLE KRAFT</h5>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+</div>
+<div class="offcanvas-body">
+<div class="d-grid gap-2">
+<a href="{{ url_for('index') }}" class="btn btn-light text-start">Inicio</a>
+<a href="{{ url_for('index') }}#catalogo" class="btn btn-light text-start">Productos</a>
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="btn btn-light text-start">Mis pedidos</a>
+<a href="{{ url_for('auth.perfil') }}" class="btn btn-light text-start">Mi cuenta</a>
+</div>
+</div>
+</div>
+
+<main class="main">
+<div class="container">
+
+<div class="header">
+
+{% if es_transferencia and pago_pendiente %}
+<div class="state-mark mark-warning"><i class="bi bi-clock-history"></i></div>
+<div class="eyebrow">Pedido registrado</div>
+<h1 class="title">Transferencia pendiente</h1>
+<p class="description">Tu pedido fue registrado. Realiza la transferencia por el monto indicado y el pago quedará pendiente hasta que Handle Kraft confirme la recepción del dinero.</p>
+
+{% elif es_webpay and pago_pagado %}
+<div class="state-mark mark-success"><i class="bi bi-check-lg"></i></div>
+<div class="eyebrow">Pago aprobado</div>
+<h1 class="title">Pago confirmado</h1>
+<p class="description">Webpay confirmó correctamente tu pago. Puedes revisar el avance del pedido desde Mis pedidos.</p>
+
+{% elif es_webpay and pago_rechazado %}
+<div class="state-mark mark-danger"><i class="bi bi-x-lg"></i></div>
+<div class="eyebrow">Pago no completado</div>
+<h1 class="title">Webpay rechazó el pago</h1>
+<p class="description">Tu pedido continúa registrado, pero el pago no fue aprobado. Puedes volver a intentar el pago sin crear un pedido nuevo.</p>
+
+{% elif es_webpay and pago_pendiente %}
+<div class="state-mark mark-warning"><i class="bi bi-credit-card"></i></div>
+<div class="eyebrow">Pago pendiente</div>
+<h1 class="title">Completa el pago con Webpay</h1>
+<p class="description">Tu pedido ya fue registrado, pero todavía falta completar el pago mediante Webpay.</p>
+
+{% else %}
+<div class="state-mark mark-success"><i class="bi bi-check-lg"></i></div>
+<div class="eyebrow">Pedido recibido</div>
+<h1 class="title">Tu pedido fue registrado</h1>
+<p class="description">Recibimos correctamente tu solicitud. Puedes seguir su avance desde Mis pedidos.</p>
+{% endif %}
+
+<div class="order-reference">
+<div class="order-reference-label">Número de pedido</div>
+<div class="order-reference-number">{{ numero_pedido }}</div>
+</div>
+</div>
+
+<div class="content">
+<div class="layout">
+
+<section class="info-section">
+<div class="info-title"><i class="bi bi-receipt"></i>Información del pedido</div>
+<div class="detail-list">
+
+<div class="detail-row">
+<div class="detail-label">N° de pedido</div>
+<div class="detail-value">{{ numero_pedido }}</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">Estado del pedido</div>
+<div class="detail-value">
+{% if pedido.estado == "pagado" %}
+<span class="status status-success"><i class="bi bi-check-circle"></i>Pagado</span>
+{% elif pedido.estado == "recibido" %}
+<span class="status status-neutral"><i class="bi bi-inbox"></i>Recibido</span>
+{% elif pedido.estado == "abono_pendiente" %}
+<span class="status status-warning"><i class="bi bi-clock"></i>Abono pendiente</span>
+{% elif pedido.estado == "abono_confirmado" %}
+<span class="status status-info"><i class="bi bi-check-circle"></i>Abono confirmado</span>
+{% elif pedido.estado == "en_revision" %}
+<span class="status status-info"><i class="bi bi-search"></i>En revisión</span>
+{% elif pedido.estado == "esperando_aprobacion" %}
+<span class="status status-warning"><i class="bi bi-clock"></i>Esperando aprobación</span>
+{% elif pedido.estado == "diseno_aprobado" %}
+<span class="status status-info"><i class="bi bi-check2"></i>Diseño aprobado</span>
+{% elif pedido.estado == "saldo_pendiente" %}
+<span class="status status-warning"><i class="bi bi-clock"></i>Saldo pendiente</span>
+{% elif pedido.estado == "en_produccion" %}
+<span class="status status-info"><i class="bi bi-gear"></i>En producción</span>
+{% elif pedido.estado == "listo_para_retiro" %}
+<span class="status status-info"><i class="bi bi-box-seam"></i>Listo para retiro</span>
+{% elif pedido.estado == "en_camino" %}
+<span class="status status-info"><i class="bi bi-truck"></i>En camino</span>
+{% elif pedido.estado == "entregado" %}
+<span class="status status-success"><i class="bi bi-check-circle"></i>Entregado</span>
+{% elif pedido.estado == "cancelado" %}
+<span class="status status-danger"><i class="bi bi-x-circle"></i>Cancelado</span>
+{% else %}
+<span class="status status-neutral">{{ pedido.estado|replace("_"," ")|title }}</span>
+{% endif %}
+</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">Estado del pago</div>
+<div class="detail-value">
+{% if pago_pagado %}
+<span class="status status-success"><i class="bi bi-check-circle"></i>Pago confirmado</span>
+{% elif pago_rechazado %}
+<span class="status status-danger"><i class="bi bi-x-circle"></i>Rechazado</span>
+{% elif pago and pago.estado == "en_revision" %}
+<span class="status status-info"><i class="bi bi-search"></i>En revisión</span>
+{% else %}
+<span class="status status-warning"><i class="bi bi-clock"></i>Pendiente</span>
+{% endif %}
+</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">Método de pago</div>
+<div class="detail-value">
+{% if es_transferencia %}
+Transferencia bancaria
+{% elif es_webpay %}
+Webpay Plus
+{% else %}
+{{ pago.metodo|replace("_"," ")|title }}
+{% endif %}
+</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">Tipo de pago</div>
+<div class="detail-value">
+{% if pago.tipo == "abono" %}
+Abono inicial 10%
+{% elif pago.tipo == "saldo" %}
+Saldo restante
+{% else %}
+Pago total
+{% endif %}
+</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">Tipo de entrega</div>
+<div class="detail-value">{{ "Retiro coordinado" if pedido.tipo_entrega == "retiro" else "Despacho a domicilio" }}</div>
+</div>
+
+{% if pedido.direccion %}
+<div class="detail-row">
+<div class="detail-label">Dirección</div>
+<div class="detail-value">
+{{ pedido.direccion }}
+{% if pedido.comuna %}
+<div class="text-muted fw-normal mt-1">{{ pedido.comuna }}{% if pedido.region %} · {{ pedido.region }}{% endif %}</div>
+{% endif %}
+</div>
+</div>
+{% endif %}
+
+</div>
+</section>
+
+<section class="info-section">
+<div class="info-title"><i class="bi bi-credit-card"></i>Resumen de pago</div>
+<div class="total-label">Total del pedido</div>
+<div class="total-value">${{ pedido.total_clp|clp }}</div>
+
+{% if es_transferencia and pago_pendiente %}
+<div class="payment-box warning">
+<div class="payment-title"><i class="bi bi-bank me-1"></i>Transferencia pendiente</div>
+<p class="payment-text">
+{% if pago.tipo == "abono" %}
+Para comenzar la personalización debes realizar el abono inicial correspondiente al <strong>10% del pedido</strong>.
+{% elif pago.tipo == "saldo" %}
+Debes transferir el saldo restante antes de continuar con la producción.
+{% else %}
+Debes transferir el monto indicado para continuar con tu pedido.
+{% endif %}
+</p>
+<div class="payment-amount">
+<div class="payment-amount-label">Monto a transferir ahora</div>
+<div class="payment-amount-value">${{ pago.monto|clp }}</div>
+</div>
+</div>
+
+<div class="bank-box">
+<div class="bank-header"><i class="bi bi-bank me-1"></i>Datos para transferencia</div>
+<div class="bank-data">
+<div class="bank-row"><div class="bank-label">Banco</div><div class="bank-value">{{ config.get("HANDLEKRAFT_BANCO") or "Por definir" }}</div></div>
+<div class="bank-row"><div class="bank-label">Tipo de cuenta</div><div class="bank-value">{{ config.get("HANDLEKRAFT_TIPO_CUENTA") or "Por definir" }}</div></div>
+<div class="bank-row"><div class="bank-label">N° de cuenta</div><div class="bank-value">{{ config.get("HANDLEKRAFT_NUMERO_CUENTA") or "Por definir" }}</div></div>
+<div class="bank-row"><div class="bank-label">Titular</div><div class="bank-value">{{ config.get("HANDLEKRAFT_TITULAR_CUENTA") or "Por definir" }}</div></div>
+<div class="bank-row"><div class="bank-label">RUT</div><div class="bank-value">{{ config.get("HANDLEKRAFT_RUT_CUENTA") or "Por definir" }}</div></div>
+<div class="bank-row"><div class="bank-label">Correo</div><div class="bank-value">{{ config.get("HANDLEKRAFT_CORREO_TRANSFERENCIA") or "Por definir" }}</div></div>
+</div>
+<div class="reference-box">
+<strong>Referencia:</strong> {{ numero_pedido }}<br>
+El pago seguirá pendiente hasta que Handle Kraft confirme la recepción.
+</div>
+</div>
+
+{% elif es_webpay and pago_pagado %}
+<div class="payment-box success">
+<div class="payment-title"><i class="bi bi-check-circle me-1"></i>Pago confirmado por Webpay</div>
+<p class="payment-text">La transacción fue autorizada correctamente.</p>
+<div class="payment-amount">
+<div class="payment-amount-label">Monto pagado</div>
+<div class="payment-amount-value">${{ pago.monto|clp }}</div>
+</div>
+</div>
+
+{% elif es_webpay and pago_rechazado %}
+<div class="payment-box danger">
+<div class="payment-title"><i class="bi bi-x-circle me-1"></i>Pago no autorizado</div>
+<p class="payment-text">Webpay no autorizó esta transacción. Tu pedido sigue registrado y puedes volver a intentar el pago.</p>
+<div class="payment-amount">
+<div class="payment-amount-label">Monto a pagar</div>
+<div class="payment-amount-value">${{ pago.monto|clp }}</div>
+</div>
+<a href="{{ url_for('cart.iniciar_webpay', pago_id=pago.id) }}" class="btn btn-webpay w-100 mt-3">
+<i class="bi bi-credit-card me-1"></i>Intentar nuevamente con Webpay
+</a>
+</div>
+
+{% elif es_webpay and pago_pendiente %}
+<div class="payment-box warning">
+<div class="payment-title"><i class="bi bi-credit-card me-1"></i>Pago Webpay pendiente</div>
+<p class="payment-text">
+{% if pago.tipo == "abono" %}
+Debes pagar el abono inicial del 10% para comenzar el proceso de personalización.
+{% elif pago.tipo == "saldo" %}
+Debes completar el saldo restante antes de continuar con la producción.
+{% else %}
+Debes completar el pago para que Handle Kraft continúe con tu pedido.
+{% endif %}
+</p>
+<div class="payment-amount">
+<div class="payment-amount-label">Monto a pagar ahora</div>
+<div class="payment-amount-value">${{ pago.monto|clp }}</div>
+</div>
+<a href="{{ url_for('cart.iniciar_webpay', pago_id=pago.id) }}" class="btn btn-webpay w-100 mt-3">
+<i class="bi bi-credit-card me-1"></i>Pagar con Webpay
+</a>
+</div>
+
+{% elif pedido.personalizado %}
+<div class="next-step">
+<div class="next-step-title"><i class="bi bi-pencil me-1"></i>Tu pedido incluye personalización</div>
+<p class="next-step-text">Revisaremos el logo y la información enviada. Luego podrás revisar y aprobar la propuesta antes de iniciar la producción.</p>
+</div>
+
+{% else %}
+<div class="next-step">
+<div class="next-step-title"><i class="bi bi-check2-circle me-1"></i>Pedido registrado</div>
+<p class="next-step-text">Puedes revisar todos los cambios de estado desde Mis pedidos.</p>
+</div>
+{% endif %}
+
+</section>
+</div>
+
+<section class="process">
+<div class="process-grid">
+
+<div class="process-item">
+<div class="process-number">01</div>
+<div class="process-title">Pedido registrado</div>
+<div class="process-text">Handle Kraft recibe la información de tu compra.</div>
+</div>
+
+<div class="process-item">
+<div class="process-number">02</div>
+<div class="process-title">
+{% if not pago_pagado %}Confirmación de pago
+{% elif pedido.personalizado %}Diseño y aprobación
+{% else %}Preparación
+{% endif %}
+</div>
+<div class="process-text">
+{% if es_transferencia and not pago_pagado %}
+Handle Kraft verificará la recepción de la transferencia.
+{% elif es_webpay and not pago_pagado %}
+Completa el pago mediante Webpay.
+{% elif pedido.personalizado %}
+Revisamos tu logo y preparamos una propuesta.
+{% else %}
+Preparamos los productos de tu pedido.
+{% endif %}
+</div>
+</div>
+
+<div class="process-item">
+<div class="process-number">03</div>
+<div class="process-title">{{ "Diseño y producción" if pedido.personalizado else "Preparación" }}</div>
+<div class="process-text">
+{% if pedido.personalizado %}
+Una vez aprobado el diseño y completados los pagos, el pedido avanza a producción.
+{% else %}
+Luego de confirmar el pago, preparamos el pedido para su entrega.
+{% endif %}
+</div>
+</div>
+
+<div class="process-item">
+<div class="process-number">04</div>
+<div class="process-title">Entrega</div>
+<div class="process-text">Coordinamos el retiro o despacho según la opción seleccionada.</div>
+</div>
+
+</div>
+</section>
+
+<div class="actions">
+<a href="{{ url_for('cliente.mis_pedidos') }}" class="btn btn-kraft btn-lg px-4">
+Ver mis pedidos <i class="bi bi-arrow-right ms-2"></i>
+</a>
+<a href="{{ url_for('index') }}#catalogo" class="btn btn-outline-kraft btn-lg px-4">Seguir comprando</a>
+</div>
+
+<div class="help">Puedes consultar el estado de este pedido en cualquier momento desde tu cuenta.</div>
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="container footer-inner">
+<span>© 2026 Handle Kraft. Todos los derechos reservados.</span>
+<span>Packaging para tu marca</span>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

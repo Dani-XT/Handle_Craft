@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ producto.nombre }} | Handle Kraft</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --cream-2:#f1ede8;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#727272;
+    --white:#fff;
+    --border:#e6e2dd;
+    --green:#18794e;
+    --red:#b42318;
+}
+
+*{box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#fff;
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+a{text-decoration:none}
+
+.top-strip{
+    min-height:34px;
+    background:var(--kraft);
+    color:#fff;
+    font-size:.78rem;
+    display:flex;
+    align-items:center;
+}
+
+.top-strip .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.top-strip-left,
+.top-strip-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.top-separator{
+    width:1px;
+    height:13px;
+    background:rgba(255,255,255,.45);
+}
+
+.main-navbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1050;
+}
+
+.navbar-inner{
+    min-height:74px;
+    display:flex;
+    align-items:center;
+    gap:34px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--dark);
+    flex-shrink:0;
+}
+
+.brand:hover{
+    color:var(--dark);
+}
+
+.brand-mark{
+    color:var(--kraft);
+    font-size:1.65rem;
+    line-height:1;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    letter-spacing:-4px;
+    width:39px;
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+}
+
+.brand-name{
+    font-size:1.08rem;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+
+.brand-subtitle{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:.52rem;
+    text-transform:uppercase;
+    letter-spacing:.26em;
+}
+
+.desktop-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+    flex:1;
+}
+
+.desktop-nav a{
+    color:#333;
+    font-size:.9rem;
+    position:relative;
+    padding:27px 0 25px;
+}
+
+.desktop-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:18px;
+    height:2px;
+    background:var(--kraft);
+    transform:scaleX(0);
+    transition:.2s ease;
+}
+
+.desktop-nav a:hover::after{
+    transform:scaleX(1);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.nav-icon,
+.nav-icon-button{
+    width:41px;
+    height:41px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:transparent;
+    color:#111;
+    border-radius:8px;
+    font-size:1.22rem;
+    transition:.15s ease;
+}
+
+.nav-icon:hover,
+.nav-icon-button:hover{
+    background:var(--cream);
+    color:var(--kraft-dark);
+}
+
+.account-dropdown .dropdown-menu{
+    min-width:230px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:7px;
+    box-shadow:0 12px 32px rgba(0,0,0,.09);
+}
+
+.account-dropdown .dropdown-item{
+    border-radius:6px;
+    padding:10px 12px;
+    font-size:.9rem;
+}
+
+.account-dropdown .dropdown-item:active{
+    background:var(--kraft);
+}
+
+.account-name{
+    padding:10px 12px;
+}
+
+.account-name strong{
+    display:block;
+}
+
+.account-name small{
+    display:block;
+    color:var(--muted);
+    margin-top:3px;
+    max-width:190px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.mobile-menu-button{
+    display:none;
+}
+
+.flash-area{
+    position:relative;
+    z-index:20;
+}
+
+.product-breadcrumb{
+    padding:25px 0 20px;
+    border-bottom:1px solid var(--border);
+}
+
+.back-link{
+    color:#606060;
+    font-size:.86rem;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.back-link:hover{
+    color:var(--kraft-dark);
+}
+
+.product-main{
+    padding:42px 0 55px;
+}
+
+.product-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(430px,.95fr);
+    gap:0;
+    align-items:start;
+}
+
+.product-media{
+    background:#f4f1ed;
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.product-image{
+    width:100%;
+    height:650px;
+    object-fit:cover;
+    display:block;
+}
+
+.image-placeholder{
+    min-height:650px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#999;
+    font-size:.9rem;
+}
+
+.product-info{
+    padding:8px 0 0 55px;
+}
+
+.product-category{
+    color:var(--kraft-dark);
+    font-size:.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    margin-bottom:12px;
+}
+
+.product-title{
+    color:#111;
+    font-size:clamp(2.1rem,3.4vw,3.4rem);
+    font-weight:800;
+    line-height:1.04;
+    letter-spacing:-.04em;
+    margin:0 0 10px;
+}
+
+.product-code{
+    color:#8a8a8a;
+    font-size:.79rem;
+    margin-bottom:22px;
+}
+
+.product-description{
+    color:#555;
+    font-size:.98rem;
+    line-height:1.7;
+    max-width:600px;
+    margin-bottom:25px;
+}
+
+.price-main{
+    color:#151515;
+    font-size:1.8rem;
+    font-weight:750;
+}
+
+.price-note{
+    color:var(--muted);
+    font-size:.78rem;
+    margin-top:4px;
+}
+
+.volume-price-message{
+    margin-top:16px;
+    padding:14px 16px;
+    background:#f8f3ed;
+    border-left:3px solid var(--kraft);
+    display:flex;
+    align-items:flex-start;
+    gap:11px;
+}
+
+.volume-price-message i{
+    color:var(--kraft-dark);
+    font-size:1.05rem;
+    margin-top:1px;
+}
+
+.volume-price-message strong{
+    display:block;
+    color:#2a211a;
+    font-size:.82rem;
+    margin-bottom:2px;
+}
+
+.volume-price-message span{
+    display:block;
+    color:#6f655d;
+    font-size:.76rem;
+    line-height:1.45;
+}
+
+.purchase-form{
+    margin-top:30px;
+}
+
+.config-section{
+    padding:24px 0;
+    border-top:1px solid var(--border);
+}
+
+.config-section:last-of-type{
+    border-bottom:1px solid var(--border);
+}
+
+.config-title{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:#171717;
+    font-size:.93rem;
+    font-weight:750;
+    margin-bottom:15px;
+}
+
+.step-number{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:var(--kraft);
+    color:#fff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.72rem;
+    flex-shrink:0;
+}
+
+.form-select,
+.form-control{
+    min-height:47px;
+    border:1px solid #d8d3cd;
+    border-radius:5px;
+    color:#252525;
+}
+
+.form-select:focus,
+.form-control:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .18rem rgba(169,119,71,.12);
+}
+
+.variant-details{
+    margin-top:16px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:15px 0;
+}
+
+.variant-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px 25px;
+}
+
+.variant-label{
+    color:#8a8a8a;
+    font-size:.69rem;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    margin-bottom:3px;
+}
+
+.variant-value{
+    color:#242424;
+    font-size:.87rem;
+    font-weight:650;
+}
+
+.mode-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:1px solid var(--border);
+}
+
+.mode-card{
+    display:block;
+    padding:17px 18px;
+    cursor:pointer;
+    background:#fff;
+    transition:.15s ease;
+}
+
+.mode-card:first-child{
+    border-right:1px solid var(--border);
+}
+
+.mode-card:hover{
+    background:#faf8f5;
+}
+
+.mode-card:has(input:checked){
+    background:#f5ede5;
+}
+
+.mode-card .form-check{
+    margin:0;
+}
+
+.mode-card .form-check-input:checked{
+    background-color:var(--kraft);
+    border-color:var(--kraft);
+}
+
+.mode-name{
+    font-weight:700;
+    color:#1d1d1d;
+}
+
+.mode-description{
+    color:var(--muted);
+    font-size:.76rem;
+    margin:6px 0 0 24px;
+}
+
+.personalization-upload-box{
+    margin-top:18px;
+    background:var(--cream);
+    padding:21px;
+    border-left:3px solid var(--kraft);
+}
+
+.upload-title{
+    font-weight:750;
+    color:#1a1a1a;
+    margin-bottom:5px;
+}
+
+.upload-description{
+    color:var(--muted);
+    font-size:.8rem;
+    line-height:1.55;
+    margin-bottom:16px;
+}
+
+.logo-preview-wrapper{
+    margin-top:16px;
+    background:#fff;
+    border:1px solid var(--border);
+    padding:18px;
+    text-align:center;
+}
+
+.logo-preview-image{
+    display:block;
+    max-width:220px;
+    max-height:200px;
+    width:100%;
+    object-fit:contain;
+    margin:0 auto;
+}
+
+.design-note{
+    border-top:1px solid var(--border);
+    margin-top:18px;
+    padding-top:15px;
+    color:#666;
+    font-size:.79rem;
+    line-height:1.55;
+}
+
+.quantity-row{
+    display:grid;
+    grid-template-columns:145px 1fr;
+    gap:18px;
+    align-items:center;
+}
+
+.quantity-help{
+    color:var(--muted);
+    font-size:.78rem;
+}
+
+.volume-pricing-box{
+    margin-top:16px;
+    border:1px solid var(--border);
+    background:#fff;
+}
+
+.volume-pricing-title{
+    padding:11px 14px;
+    background:var(--cream);
+    border-bottom:1px solid var(--border);
+    color:#33271e;
+    font-size:.78rem;
+    font-weight:750;
+}
+
+.volume-pricing-list{
+    display:grid;
+}
+
+.volume-price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:10px 14px;
+    border-bottom:1px solid #eeeae5;
+    color:#555;
+    font-size:.78rem;
+}
+
+.volume-price-row:last-child{
+    border-bottom:0;
+}
+
+.volume-price-row strong{
+    color:#222;
+}
+
+.volume-price-row.active{
+    background:#f5ede5;
+    color:var(--kraft-dark);
+}
+
+.volume-price-row.active strong{
+    color:var(--kraft-dark);
+}
+
+.price-preview{
+    margin-top:20px;
+    background:#f4ede6;
+    padding:20px 22px;
+}
+
+.price-preview-label{
+    color:#76502f;
+    font-size:.73rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+
+.price-preview-value{
+    color:#171717;
+    font-size:1.6rem;
+    font-weight:800;
+    margin-top:3px;
+}
+
+.price-total{
+    color:#555;
+    font-size:.88rem;
+    margin-top:5px;
+}
+
+.btn-kraft{
+    background:var(--kraft);
+    border:1px solid var(--kraft);
+    color:#fff;
+    border-radius:6px;
+    font-weight:700;
+}
+
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+
+.buy-button{
+    min-height:54px;
+    margin-top:20px;
+}
+
+.product-benefits{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    margin-top:10px;
+}
+
+.product-benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.product-benefit{
+    padding:26px 30px;
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    border-right:1px solid var(--border);
+}
+
+.product-benefit:first-child{
+    padding-left:0;
+}
+
+.product-benefit:last-child{
+    border-right:0;
+    padding-right:0;
+}
+
+.product-benefit-icon{
+    color:var(--kraft-dark);
+    font-size:1.25rem;
+    flex-shrink:0;
+}
+
+.product-benefit-title{
+    font-size:.84rem;
+    font-weight:750;
+    color:#222;
+    margin-bottom:4px;
+}
+
+.product-benefit-text{
+    color:var(--muted);
+    font-size:.76rem;
+    line-height:1.5;
+}
+
+.footer{
+    background:#f8f7f5;
+    border-top:1px solid var(--border);
+    padding:42px 0 22px;
+    margin-top:70px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr repeat(3,1fr);
+    gap:50px;
+}
+
+.footer-brand{
+    margin-bottom:16px;
+}
+
+.footer-description{
+    color:var(--muted);
+    max-width:340px;
+    line-height:1.6;
+    font-size:.86rem;
+}
+
+.footer-title{
+    color:#222;
+    font-size:.84rem;
+    font-weight:750;
+    margin-bottom:13px;
+}
+
+.footer-link,
+.footer-text{
+    display:block;
+    color:#777;
+    font-size:.8rem;
+    margin-bottom:8px;
+}
+
+.footer-link:hover{
+    color:var(--kraft-dark);
+}
+
+.footer-bottom{
+    margin-top:35px;
+    padding-top:19px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    color:#888;
+    font-size:.72rem;
+}
+
+@media(max-width:991.98px){
+    .top-strip-right{
+        display:none;
+    }
+
+    .desktop-nav{
+        display:none;
+    }
+
+    .mobile-menu-button{
+        display:inline-flex;
+    }
+
+    .navbar-inner{
+        min-height:68px;
+        gap:10px;
+    }
+
+    .nav-actions{
+        margin-left:auto;
+    }
+
+    .product-layout{
+        grid-template-columns:1fr;
+    }
+
+    .product-media{
+        min-height:auto;
+    }
+
+    .product-image{
+        height:auto;
+        max-height:620px;
+    }
+
+    .image-placeholder{
+        min-height:400px;
+    }
+
+    .product-info{
+        padding:38px 0 0;
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:575.98px){
+    .top-strip{
+        display:none;
+    }
+
+    .brand-subtitle{
+        display:none;
+    }
+
+    .brand-name{
+        font-size:.92rem;
+    }
+
+    .brand-mark{
+        font-size:1.4rem;
+        width:34px;
+    }
+
+    .nav-icon,
+    .nav-icon-button{
+        width:36px;
+        height:36px;
+    }
+
+    .product-main{
+        padding-top:25px;
+    }
+
+    .product-title{
+        font-size:2.25rem;
+    }
+
+    .mode-options{
+        grid-template-columns:1fr;
+    }
+
+    .mode-card:first-child{
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .variant-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .quantity-row{
+        grid-template-columns:1fr;
+        gap:8px;
+    }
+
+    .product-benefits-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-benefit,
+    .product-benefit:first-child,
+    .product-benefit:last-child{
+        padding:20px 0;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .product-benefit:last-child{
+        border-bottom:0;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">
+<div class="container">
+
+<div class="top-strip-left">
+
+<span>
+<i class="bi bi-truck me-1"></i>
+Despachos a todo Chile
+</span>
+
+<span class="top-separator"></span>
+
+<span>
+<i class="bi bi-credit-card me-1"></i>
+Compra online de forma segura
+</span>
+
+</div>
+
+<div class="top-strip-right">
+
+<span>
+¿Necesitas más productos?
+</span>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="text-white fw-semibold"
+>
+Ver catálogo
+<i class="bi bi-arrow-right ms-1"></i>
+</a>
+
+</div>
+
+</div>
+</div>
+
+<nav class="main-navbar">
+
+<div class="container">
+
+<div class="navbar-inner">
+
+<a
+href="{{ url_for('index') }}"
+class="brand notranslate"
+translate="no"
+>
+
+<div class="brand-mark">
+HK
+</div>
+
+<div class="brand-text">
+
+<span class="brand-name">
+HANDLE KRAFT
+</span>
+
+<span class="brand-subtitle">
+Packaging
+</span>
+
+</div>
+
+</a>
+
+<div class="desktop-nav">
+
+<a href="{{ url_for('index') }}">
+Inicio
+</a>
+
+<a href="{{ url_for('index') }}#catalogo">
+Productos
+</a>
+
+<a href="{{ url_for('index') }}#catalogo">
+Personalizados
+</a>
+
+</div>
+
+<div class="nav-actions">
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="nav-icon"
+title="Buscar productos"
+aria-label="Buscar productos"
+>
+<i class="bi bi-search"></i>
+</a>
+
+<div class="dropdown account-dropdown">
+
+<button
+class="nav-icon-button"
+type="button"
+data-bs-toggle="dropdown"
+aria-expanded="false"
+title="Mi cuenta"
+aria-label="Mi cuenta"
+>
+<i class="bi bi-person"></i>
+</button>
+
+<div class="dropdown-menu dropdown-menu-end">
+
+{% if current_user.is_authenticated %}
+
+<div class="account-name">
+
+<strong>
+{{ current_user.nombre }}
+</strong>
+
+<small>
+{{ current_user.email }}
+</small>
+
+</div>
+
+<div class="dropdown-divider"></div>
+
+<a
+href="{{ url_for('auth.perfil') }}"
+class="dropdown-item"
+>
+<i class="bi bi-person-circle me-2"></i>
+Mi cuenta
+</a>
+
+<a
+href="{{ url_for('cliente.mis_pedidos') }}"
+class="dropdown-item"
+>
+<i class="bi bi-box-seam me-2"></i>
+Mis pedidos
+</a>
+
+{% if current_user.rol == "admin"
+or current_user.rol == "desarrollador" %}
+
+<a
+href="{{ url_for('admin.panel_admin') }}"
+class="dropdown-item"
+>
+<i class="bi bi-speedometer2 me-2"></i>
+Administración
+</a>
+
+{% endif %}
+
+<div class="dropdown-divider"></div>
+
+<a
+href="{{ url_for('auth.logout') }}"
+class="dropdown-item text-danger"
+>
+<i class="bi bi-box-arrow-right me-2"></i>
+Cerrar sesión
+</a>
+
+{% else %}
+
+<a
+href="{{ url_for('auth.login') }}"
+class="dropdown-item"
+>
+<i class="bi bi-box-arrow-in-right me-2"></i>
+Iniciar sesión
+</a>
+
+<a
+href="{{ url_for('auth.register') }}"
+class="dropdown-item"
+>
+<i class="bi bi-person-plus me-2"></i>
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+</div>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="nav-icon"
+title="Carrito"
+aria-label="Carrito"
+>
+<i class="bi bi-bag"></i>
+</a>
+
+<button
+class="nav-icon-button mobile-menu-button"
+type="button"
+data-bs-toggle="offcanvas"
+data-bs-target="#mobileMenu"
+aria-label="Abrir menú"
+>
+<i class="bi bi-list"></i>
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<div
+class="offcanvas offcanvas-end"
+tabindex="-1"
+id="mobileMenu"
+>
+
+<div class="offcanvas-header">
+
+<h5
+class="offcanvas-title fw-bold notranslate"
+translate="no"
+>
+HANDLE KRAFT
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="offcanvas"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+<div class="offcanvas-body">
+
+<div class="d-grid gap-2">
+
+<a
+href="{{ url_for('index') }}"
+class="btn btn-light text-start"
+>
+Inicio
+</a>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="btn btn-light text-start"
+>
+Productos
+</a>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="btn btn-light text-start"
+>
+Carrito
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flash-area">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+<div class="container pt-3">
+
+{% for category, message in messages %}
+
+<div
+class="alert alert-{{ category }} alert-dismissible fade show"
+role="alert"
+>
+
+{{ message }}
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="alert"
+aria-label="Cerrar"
+></button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+</div>
+
+<div class="product-breadcrumb">
+
+<div class="container">
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="back-link"
+>
+
+<i class="bi bi-arrow-left"></i>
+
+Volver al catálogo
+
+</a>
+
+</div>
+
+</div>
+
+<main class="product-main">
+
+<div class="container">
+
+<section class="product-layout">
+
+<div class="product-media">
+
+<img
+id="imagenPrincipalProducto"
+src="{% if producto.imagen_url %}{{ url_for('static', filename=producto.imagen_url) }}{% endif %}"
+data-imagen-original="{% if producto.imagen_url %}{{ url_for('static', filename=producto.imagen_url) }}{% endif %}"
+alt="{{ producto.nombre }}"
+class="product-image{% if not producto.imagen_url %} d-none{% endif %}"
+>
+
+<div
+id="placeholderImagenProducto"
+class="image-placeholder{% if producto.imagen_url %} d-none{% endif %}"
+>
+Imagen no disponible
+</div>
+
+</div>
+
+<div class="product-info">
+
+<div class="product-category">
+
+{% if producto.categoria %}
+{{ producto.categoria.nombre }}
+{% else %}
+Handle Kraft
+{% endif %}
+
+</div>
+
+<h1 class="product-title">
+{{ producto.nombre }}
+</h1>
+
+<div class="product-code">
+Código {{ producto.codigo }}
+</div>
+
+{% if producto.descripcion %}
+
+<p class="product-description">
+{{ producto.descripcion }}
+</p>
+
+{% endif %}
+
+<div class="price-main" id="precioDesdeProducto">
+Precio según cantidad
+</div>
+
+<div class="price-note" id="notaPrecioProducto">
+El precio unitario disminuye según la cantidad que compres.
+</div>
+
+<div class="volume-price-message">
+<i class="bi bi-graph-down-arrow"></i>
+<div>
+<strong>Precio por volumen</strong>
+<span>Mientras más unidades compres, menor puede ser el precio por unidad.</span>
+</div>
+</div>
+
+{% if variantes %}
+
+<form
+method="POST"
+action="{{ url_for('cart.agregar_producto') }}"
+id="formCompra"
+enctype="multipart/form-data"
+class="purchase-form"
+>
+
+<input
+type="hidden"
+name="csrf_token"
+value="{{ csrf_token() }}"
+>
+
+<div class="config-section">
+
+<div class="config-title">
+
+<span class="step-number">
+1
+</span>
+
+Elige una presentación
+
+</div>
+
+<select
+class="form-select"
+id="variante_id"
+name="variante_id"
+required
+>
+
+<option value="">
+Selecciona una opción
+</option>
+
+{% for variante in variantes %}
+
+{% if variante.stock > 0 %}
+
+<option
+value="{{ variante.id }}"
+data-color="{{ variante.color }}"
+data-ancho="{{ variante.ancho_cm }}"
+data-alto="{{ variante.alto_cm }}"
+data-fuelle="{{ variante.fuelle_cm or 0 }}"
+data-asa="{{ variante.tipo_asa or '' }}"
+data-gramaje="{{ variante.gramaje or '' }}"
+data-stock="{{ variante.stock }}"
+data-min-normal="{{ variante.cantidad_minima_sin_logo or 10 }}"
+data-min-personal="{{ variante.cantidad_minima_con_logo or 100 }}"
+data-max="{{ variante.cantidad_maxima or 1000 }}"
+data-imagen="{% if variante.imagen_url %}{{ url_for('static', filename=variante.imagen_url) }}{% elif producto.imagen_url %}{{ url_for('static', filename=producto.imagen_url) }}{% endif %}"
+>
+
+{{ variante.color }}
+·
+{{ variante.ancho_cm }}
+×
+{{ variante.alto_cm }}
+
+{% if variante.fuelle_cm %}
+× {{ variante.fuelle_cm }}
+{% endif %}
+
+cm
+
+{% if variante.tipo_asa %}
+· {{ variante.tipo_asa }}
+{% endif %}
+
+· Stock {{ variante.stock }}
+
+</option>
+
+{% endif %}
+
+{% endfor %}
+
+</select>
+
+<div
+id="detalleVariante"
+class="variant-details d-none"
+>
+
+<div class="variant-grid">
+
+<div>
+
+<div class="variant-label">
+Color
+</div>
+
+<div
+class="variant-value"
+id="detalleColor"
+>
+-
+</div>
+
+</div>
+
+<div>
+
+<div class="variant-label">
+Medidas
+</div>
+
+<div
+class="variant-value"
+id="detalleMedidas"
+>
+-
+</div>
+
+</div>
+
+<div>
+
+<div class="variant-label">
+Tipo de asa
+</div>
+
+<div
+class="variant-value"
+id="detalleAsa"
+>
+-
+</div>
+
+</div>
+
+<div>
+
+<div class="variant-label">
+Gramaje
+</div>
+
+<div
+class="variant-value"
+id="detalleGramaje"
+>
+-
+</div>
+
+</div>
+
+<div>
+
+<div class="variant-label">
+Stock disponible
+</div>
+
+<div
+class="variant-value"
+id="detalleStock"
+>
+-
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="config-section">
+
+<div class="config-title">
+
+<span class="step-number">
+2
+</span>
+
+¿La quieres personalizada?
+
+</div>
+
+<div class="mode-options">
+
+<label class="mode-card">
+
+<div class="form-check">
+
+<input
+class="form-check-input"
+type="radio"
+name="personalizado"
+id="sinLogo"
+value="0"
+checked
+>
+
+<span class="mode-name">
+Sin logo
+</span>
+
+</div>
+
+<div class="mode-description">
+
+Compra mínima:
+<strong id="minimoNormal">10</strong>
+unidades.
+
+</div>
+
+</label>
+
+{% if producto.personalizable %}
+
+<label class="mode-card">
+
+<div class="form-check">
+
+<input
+class="form-check-input"
+type="radio"
+name="personalizado"
+id="conLogo"
+value="1"
+>
+
+<span class="mode-name">
+Con logo
+</span>
+
+</div>
+
+<div class="mode-description">
+
+Compra mínima:
+<strong id="minimoPersonal">100</strong>
+unidades.
+
+</div>
+
+</label>
+
+{% endif %}
+
+</div>
+
+{% if producto.personalizable %}
+
+<div
+id="bloquePersonalizacion"
+class="personalization-upload-box d-none"
+>
+
+<div class="upload-title">
+Sube el logo de tu marca
+</div>
+
+<p class="upload-description">
+
+Utiliza preferentemente un PNG de buena calidad.
+También puedes utilizar JPG, JPEG o WEBP.
+El archivo puede pesar hasta 5 MB.
+
+</p>
+
+<label
+for="logo"
+class="form-label fw-semibold small"
+>
+Archivo del logo
+</label>
+
+<input
+type="file"
+class="form-control"
+id="logo"
+name="logo"
+accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+>
+
+<div
+id="mensajeLogo"
+class="form-text"
+>
+
+El logo será utilizado por Handle Kraft
+para preparar tu propuesta de diseño.
+
+</div>
+
+<div
+id="logoPreviewWrapper"
+class="logo-preview-wrapper d-none"
+>
+
+<div class="small fw-semibold mb-2">
+Vista previa
+</div>
+
+<img
+id="logoPreview"
+class="logo-preview-image"
+alt="Vista previa del logo"
+>
+
+<div
+id="logoNombre"
+class="small text-muted mt-2"
+></div>
+
+</div>
+
+<div class="mt-3">
+
+<label
+for="observaciones_personalizacion"
+class="form-label fw-semibold small"
+>
+Indicaciones para el diseño
+</label>
+
+<textarea
+class="form-control"
+id="observaciones_personalizacion"
+name="observaciones_personalizacion"
+rows="3"
+maxlength="500"
+placeholder="Ej: logo centrado, impresión en negro, dejar espacio alrededor del logo."
+></textarea>
+
+<div class="form-text">
+Opcional · Máximo 500 caracteres.
+</div>
+
+</div>
+
+<div class="design-note">
+
+<i class="bi bi-check2-circle me-1"></i>
+
+Antes de iniciar la producción,
+Handle Kraft preparará una propuesta
+para que puedas revisar y aprobar el diseño.
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="config-section">
+
+<div class="config-title">
+
+<span class="step-number">
+3
+</span>
+
+Cantidad
+
+</div>
+
+<div class="quantity-row">
+
+<input
+type="number"
+class="form-control"
+id="cantidad"
+name="cantidad"
+value="10"
+min="10"
+max="1000"
+required
+>
+
+<div
+id="ayudaCantidad"
+class="quantity-help"
+>
+Selecciona primero una presentación.
+</div>
+
+</div>
+
+<div id="tramosPrecioBox" class="volume-pricing-box d-none">
+<div class="volume-pricing-title">
+Precios por cantidad
+</div>
+<div id="tramosPrecioLista" class="volume-pricing-list"></div>
+</div>
+
+<div
+id="precioPreview"
+class="price-preview d-none"
+>
+
+<div class="price-preview-label">
+Precio para esta configuración
+</div>
+
+<div
+id="precioUnitario"
+class="price-preview-value"
+>
+-
+</div>
+
+<div
+id="precioTotal"
+class="price-total"
+></div>
+
+</div>
+
+</div>
+
+{% if current_user.is_authenticated %}
+
+<button
+type="submit"
+class="btn btn-kraft btn-lg w-100 buy-button"
+id="botonAgregar"
+disabled
+>
+
+Agregar al carrito
+
+<i class="bi bi-bag-plus ms-2"></i>
+
+</button>
+
+{% else %}
+
+<a
+href="{{ url_for('auth.login') }}"
+class="btn btn-kraft btn-lg w-100 buy-button"
+>
+
+Inicia sesión para comprar
+
+<i class="bi bi-arrow-right ms-2"></i>
+
+</a>
+
+{% endif %}
+
+</form>
+
+{% else %}
+
+<div class="alert alert-warning mt-4">
+
+Este producto todavía no tiene
+presentaciones disponibles.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+<section class="product-benefits">
+
+<div class="product-benefits-grid">
+
+<div class="product-benefit">
+
+<div class="product-benefit-icon">
+<i class="bi bi-box-seam"></i>
+</div>
+
+<div>
+
+<div class="product-benefit-title">
+Compra por cantidad
+</div>
+
+<div class="product-benefit-text">
+
+El precio unitario cambia según
+la cantidad seleccionada.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="product-benefit">
+
+<div class="product-benefit-icon">
+<i class="bi bi-pencil"></i>
+</div>
+
+<div>
+
+<div class="product-benefit-title">
+Personalización
+</div>
+
+<div class="product-benefit-text">
+
+Sube tu logo y recibe una propuesta
+para aprobar antes de producir.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="product-benefit">
+
+<div class="product-benefit-icon">
+<i class="bi bi-truck"></i>
+</div>
+
+<div>
+
+<div class="product-benefit-title">
+Despachos a todo Chile
+</div>
+
+<div class="product-benefit-text">
+
+Puedes solicitar despacho o coordinar
+el retiro de tu pedido.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<a
+href="{{ url_for('index') }}"
+class="brand footer-brand notranslate"
+translate="no"
+>
+
+<div class="brand-mark">
+HK
+</div>
+
+<div class="brand-text">
+
+<span class="brand-name">
+HANDLE KRAFT
+</span>
+
+<span class="brand-subtitle">
+Packaging
+</span>
+
+</div>
+
+</a>
+
+<p class="footer-description">
+
+Packaging para emprendedores,
+marcas y comercios que buscan presentar
+sus productos de forma profesional.
+
+</p>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Tienda
+</div>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="footer-link"
+>
+Productos
+</a>
+
+<a
+href="{{ url_for('index') }}#catalogo"
+class="footer-link"
+>
+Personalizados
+</a>
+
+<a
+href="{{ url_for('cart.ver_carrito') }}"
+class="footer-link"
+>
+Carrito
+</a>
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Mi cuenta
+</div>
+
+{% if current_user.is_authenticated %}
+
+<a
+href="{{ url_for('auth.perfil') }}"
+class="footer-link"
+>
+Mi perfil
+</a>
+
+<a
+href="{{ url_for('cliente.mis_pedidos') }}"
+class="footer-link"
+>
+Mis pedidos
+</a>
+
+{% else %}
+
+<a
+href="{{ url_for('auth.login') }}"
+class="footer-link"
+>
+Iniciar sesión
+</a>
+
+<a
+href="{{ url_for('auth.register') }}"
+class="footer-link"
+>
+Crear cuenta
+</a>
+
+{% endif %}
+
+</div>
+
+<div>
+
+<div class="footer-title">
+Handle Kraft
+</div>
+
+<span class="footer-text">
+Despachos a todo Chile
+</span>
+
+<span class="footer-text">
+Venta online
+</span>
+
+<span class="footer-text">
+Packaging personalizado
+</span>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© 2026 Handle Kraft. Todos los derechos reservados.
+</span>
+
+<span>
+Packaging para tu marca
+</span>
+
+</div>
+
+</div>
+
+</footer>
+
+<div
+id="datosPrecios"
+class="d-none"
+>
+
+{% for variante in variantes %}
+
+{% for tramo in variante.tramos_precios %}
+
+{% if tramo.activo %}
+
+<span
+class="dato-precio"
+data-variante="{{ variante.id }}"
+data-desde="{{ tramo.cantidad_desde }}"
+data-hasta="{{ tramo.cantidad_hasta }}"
+data-precio="{{ tramo.precio_unitario }}"
+data-personalizado="{{ 1 if tramo.personalizado else 0 }}"
+></span>
+
+{% endif %}
+
+{% endfor %}
+
+{% endfor %}
+
+</div>
+
+<script>
+
+const preciosPorVariante={};
+
+document
+    .querySelectorAll(".dato-precio")
+    .forEach(function(elemento){
+
+        const varianteId=
+            elemento.dataset.variante;
+
+        if(!preciosPorVariante[varianteId]){
+            preciosPorVariante[varianteId]=[];
+        }
+
+        preciosPorVariante[varianteId].push({
+            desde:Number(elemento.dataset.desde),
+            hasta:Number(elemento.dataset.hasta),
+            precio:Number(elemento.dataset.precio),
+            personalizado:
+                elemento.dataset.personalizado==="1"
+        });
+
+    });
+
+const selectorVariante=
+    document.getElementById("variante_id");
+
+const imagenPrincipalProducto=
+    document.getElementById("imagenPrincipalProducto");
+
+const placeholderImagenProducto=
+    document.getElementById("placeholderImagenProducto");
+
+const imagenOriginalProducto=
+    imagenPrincipalProducto
+        ? (imagenPrincipalProducto.dataset.imagenOriginal || "")
+        : "";
+
+const inputCantidad=
+    document.getElementById("cantidad");
+
+const radioSinLogo=
+    document.getElementById("sinLogo");
+
+const radioConLogo=
+    document.getElementById("conLogo");
+
+const detalleVariante=
+    document.getElementById("detalleVariante");
+
+const precioPreview=
+    document.getElementById("precioPreview");
+
+const precioUnitarioElemento=
+    document.getElementById("precioUnitario");
+
+const precioTotalElemento=
+    document.getElementById("precioTotal");
+
+const precioDesdeProducto=
+    document.getElementById("precioDesdeProducto");
+
+const notaPrecioProducto=
+    document.getElementById("notaPrecioProducto");
+
+const tramosPrecioBox=
+    document.getElementById("tramosPrecioBox");
+
+const tramosPrecioLista=
+    document.getElementById("tramosPrecioLista");
+
+const ayudaCantidad=
+    document.getElementById("ayudaCantidad");
+
+const botonAgregar=
+    document.getElementById("botonAgregar");
+
+const bloquePersonalizacion=
+    document.getElementById("bloquePersonalizacion");
+
+const inputLogo=
+    document.getElementById("logo");
+
+const mensajeLogo=
+    document.getElementById("mensajeLogo");
+
+const logoPreviewWrapper=
+    document.getElementById("logoPreviewWrapper");
+
+const logoPreview=
+    document.getElementById("logoPreview");
+
+const logoNombre=
+    document.getElementById("logoNombre");
+
+function obtenerOpcionSeleccionada(){
+
+    if(
+        !selectorVariante ||
+        selectorVariante.selectedIndex<=0
+    ){
+        return null;
+    }
+
+    return selectorVariante.options[
+        selectorVariante.selectedIndex
+    ];
+
+}
+
+function esPersonalizado(){
+
+    return Boolean(
+        radioConLogo &&
+        radioConLogo.checked
+    );
+
+}
+
+function limpiarVistaPreviaLogo(){
+
+    if(logoPreview){
+        logoPreview.removeAttribute("src");
+    }
+
+    if(logoNombre){
+        logoNombre.textContent="";
+    }
+
+    if(logoPreviewWrapper){
+        logoPreviewWrapper.classList.add("d-none");
+    }
+
+}
+
+function actualizarCamposPersonalizacion(){
+
+    const personalizado=
+        esPersonalizado();
+
+    if(bloquePersonalizacion){
+
+        bloquePersonalizacion
+            .classList
+            .toggle(
+                "d-none",
+                !personalizado
+            );
+
+    }
+
+    if(inputLogo){
+
+        inputLogo.required=
+            personalizado;
+
+        if(!personalizado){
+
+            inputLogo.value="";
+            limpiarVistaPreviaLogo();
+
+        }
+
+    }
+
+    if(
+        mensajeLogo &&
+        !personalizado
+    ){
+
+        mensajeLogo.textContent=
+            "El logo será utilizado por Handle Kraft para preparar tu propuesta de diseño.";
+
+        mensajeLogo.classList.remove(
+            "text-danger"
+        );
+
+    }
+
+}
+
+function actualizarVistaPreviaLogo(){
+
+    if(!inputLogo){
+        return;
+    }
+
+    const archivo=
+        inputLogo.files &&
+        inputLogo.files[0];
+
+    if(!archivo){
+
+        limpiarVistaPreviaLogo();
+        return;
+
+    }
+
+    const tiposPermitidos=[
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+    ];
+
+    const tamanoMaximo=
+        5*1024*1024;
+
+    if(
+        !tiposPermitidos.includes(
+            archivo.type
+        )
+    ){
+
+        inputLogo.value="";
+        limpiarVistaPreviaLogo();
+
+        if(mensajeLogo){
+
+            mensajeLogo.textContent=
+                "Selecciona un archivo PNG, JPG, JPEG o WEBP.";
+
+            mensajeLogo.classList.add(
+                "text-danger"
+            );
+
+        }
+
+        return;
+
+    }
+
+    if(
+        archivo.size>
+        tamanoMaximo
+    ){
+
+        inputLogo.value="";
+        limpiarVistaPreviaLogo();
+
+        if(mensajeLogo){
+
+            mensajeLogo.textContent=
+                "El logo no puede superar los 5 MB.";
+
+            mensajeLogo.classList.add(
+                "text-danger"
+            );
+
+        }
+
+        return;
+
+    }
+
+    if(mensajeLogo){
+
+        mensajeLogo.textContent=
+            "Logo seleccionado correctamente.";
+
+        mensajeLogo.classList.remove(
+            "text-danger"
+        );
+
+    }
+
+    if(logoNombre){
+
+        logoNombre.textContent=
+            archivo.name;
+
+    }
+
+    const lector=
+        new FileReader();
+
+    lector.addEventListener(
+        "load",
+        function(evento){
+
+            if(
+                logoPreview &&
+                evento.target
+            ){
+
+                logoPreview.src=
+                    evento.target.result;
+
+            }
+
+            if(logoPreviewWrapper){
+
+                logoPreviewWrapper
+                    .classList
+                    .remove("d-none");
+
+            }
+
+        }
+    );
+
+    lector.readAsDataURL(
+        archivo
+    );
+
+}
+
+function formatearCLP(valor){
+    return new Intl.NumberFormat("es-CL").format(Number(valor || 0));
+}
+
+function obtenerTramosModo(varianteId,personalizado){
+    return (preciosPorVariante[varianteId] || [])
+        .filter(function(item){
+            return item.personalizado===personalizado;
+        })
+        .sort(function(a,b){
+            return a.desde-b.desde;
+        });
+}
+
+function obtenerTramoParaCantidad(varianteId,cantidad,personalizado){
+    return obtenerTramosModo(varianteId,personalizado).find(function(item){
+        return cantidad>=item.desde && cantidad<=item.hasta;
+    }) || null;
+}
+
+function actualizarPrecioCabecera(){
+    if(!precioDesdeProducto || !notaPrecioProducto){
+        return;
+    }
+
+    const opcion=obtenerOpcionSeleccionada();
+    const formatoCLP=new Intl.NumberFormat("es-CL");
+
+    if(opcion){
+        const personalizado=esPersonalizado();
+
+        const minimo=Number(
+            personalizado
+                ? (opcion.dataset.minPersonal || 100)
+                : (opcion.dataset.minNormal || 10)
+        );
+
+        const tramo=
+            obtenerTramoParaCantidad(
+                opcion.value,
+                minimo,
+                personalizado
+            );
+
+        if(tramo){
+            precioDesdeProducto.textContent=
+                "Desde $"+
+                formatoCLP.format(
+                    Number(tramo.precio)
+                )+
+                " c/u";
+
+            notaPrecioProducto.textContent=
+                "Compra mínima: "+
+                minimo+
+                " unidades. El precio unitario disminuye según la cantidad que compres.";
+
+            return;
+        }
+    }
+
+    let mejor=null;
+
+    if(selectorVariante){
+
+        Array
+            .from(selectorVariante.options)
+            .forEach(function(item){
+
+                if(!item.value){
+                    return;
+                }
+
+                const stock=
+                    Number(
+                        item.dataset.stock || 0
+                    );
+
+                if(stock<=0){
+                    return;
+                }
+
+                const minimo=
+                    Number(
+                        item.dataset.minNormal || 10
+                    );
+
+                const tramo=
+                    obtenerTramoParaCantidad(
+                        item.value,
+                        minimo,
+                        false
+                    );
+
+                if(!tramo){
+                    return;
+                }
+
+                const precio=
+                    Number(
+                        tramo.precio
+                    );
+
+                if(
+                    !mejor ||
+                    precio<mejor.precio
+                ){
+                    mejor={
+                        precio:precio,
+                        minimo:minimo
+                    };
+                }
+
+            });
+
+    }
+
+    if(mejor){
+
+        precioDesdeProducto.textContent=
+            "Desde $"+
+            formatoCLP.format(
+                mejor.precio
+            )+
+            " c/u";
+
+        notaPrecioProducto.textContent=
+            "Compra mínima desde "+
+            mejor.minimo+
+            " unidades. El precio unitario disminuye según la cantidad que compres.";
+
+    }else{
+
+        precioDesdeProducto.textContent=
+            "Precio según cantidad";
+
+        notaPrecioProducto.textContent=
+            "Selecciona una presentación para consultar el precio por volumen.";
+
+    }
+}
+
+function actualizarTramosVisibles(){
+
+    if(
+        !tramosPrecioBox ||
+        !tramosPrecioLista
+    ){
+        return;
+    }
+
+    const opcion=
+        obtenerOpcionSeleccionada();
+
+    if(!opcion){
+
+        tramosPrecioBox
+            .classList
+            .add("d-none");
+
+        tramosPrecioLista.innerHTML="";
+
+        return;
+    }
+
+    const personalizado=
+        esPersonalizado();
+
+    const cantidad=
+        Number(
+            inputCantidad
+                ? inputCantidad.value || 0
+                : 0
+        );
+
+    const tramos=
+        obtenerTramosModo(
+            opcion.value,
+            personalizado
+        );
+
+    tramosPrecioLista.innerHTML="";
+
+    if(!tramos.length){
+
+        tramosPrecioBox
+            .classList
+            .add("d-none");
+
+        return;
+    }
+
+    tramos.forEach(function(tramo){
+
+        const fila=
+            document.createElement("div");
+
+        fila.className=
+            "volume-price-row";
+
+        if(
+            cantidad>=tramo.desde &&
+            cantidad<=tramo.hasta
+        ){
+            fila.classList.add("active");
+        }
+
+        const rango=
+            document.createElement("span");
+
+        rango.textContent=
+            tramo.desde+
+            " a "+
+            tramo.hasta+
+            " unidades";
+
+        const precio=
+            document.createElement("strong");
+
+        precio.textContent=
+            "$"+
+            formatearCLP(
+                tramo.precio
+            )+
+            " c/u";
+
+        fila.appendChild(rango);
+        fila.appendChild(precio);
+
+        tramosPrecioLista
+            .appendChild(fila);
+
+    });
+
+    tramosPrecioBox
+        .classList
+        .remove("d-none");
+
+}
+
+function actualizarImagenProducto(opcion){
+
+    if(!imagenPrincipalProducto){
+        return;
+    }
+
+    const rutaImagen=
+        opcion
+            ? (opcion.dataset.imagen || imagenOriginalProducto)
+            : imagenOriginalProducto;
+
+    if(rutaImagen){
+
+        imagenPrincipalProducto.src=
+            rutaImagen;
+
+        imagenPrincipalProducto
+            .classList
+            .remove("d-none");
+
+        if(placeholderImagenProducto){
+            placeholderImagenProducto
+                .classList
+                .add("d-none");
+        }
+
+    }else{
+
+        imagenPrincipalProducto
+            .removeAttribute("src");
+
+        imagenPrincipalProducto
+            .classList
+            .add("d-none");
+
+        if(placeholderImagenProducto){
+            placeholderImagenProducto
+                .classList
+                .remove("d-none");
+        }
+
+    }
+
+}
+
+function actualizarPresentacion(){
+
+    const opcion=
+        obtenerOpcionSeleccionada();
+
+    if(!opcion){
+
+        if(detalleVariante){
+            detalleVariante.classList.add("d-none");
+        }
+
+        if(precioPreview){
+            precioPreview.classList.add("d-none");
+        }
+
+        if(ayudaCantidad){
+            ayudaCantidad.textContent=
+                "Selecciona primero una presentación.";
+        }
+
+        if(botonAgregar){
+            botonAgregar.disabled=true;
+        }
+
+        actualizarImagenProducto(null);
+        actualizarPrecioCabecera();
+        actualizarTramosVisibles();
+
+        return;
+    }
+
+    if(detalleVariante){
+        detalleVariante.classList.remove("d-none");
+    }
+
+    actualizarImagenProducto(opcion);
+
+    const color=
+        opcion.dataset.color || "-";
+
+    const ancho=
+        opcion.dataset.ancho || "-";
+
+    const alto=
+        opcion.dataset.alto || "-";
+
+    const fuelle=
+        opcion.dataset.fuelle || "0";
+
+    const asa=
+        opcion.dataset.asa || "-";
+
+    const gramaje=
+        opcion.dataset.gramaje || "";
+
+    const stock=
+        Number(
+            opcion.dataset.stock || 0
+        );
+
+    const minimoNormal=
+        Number(
+            opcion.dataset.minNormal || 10
+        );
+
+    const minimoPersonal=
+        Number(
+            opcion.dataset.minPersonal || 100
+        );
+
+    const detalleColor=
+        document.getElementById("detalleColor");
+
+    const detalleMedidas=
+        document.getElementById("detalleMedidas");
+
+    const detalleAsa=
+        document.getElementById("detalleAsa");
+
+    const detalleGramaje=
+        document.getElementById("detalleGramaje");
+
+    const detalleStock=
+        document.getElementById("detalleStock");
+
+    const minimoNormalElemento=
+        document.getElementById("minimoNormal");
+
+    const minimoPersonalElemento=
+        document.getElementById("minimoPersonal");
+
+    if(detalleColor){
+        detalleColor.textContent=color;
+    }
+
+    let medidas=
+        ancho+" × "+alto;
+
+    if(
+        fuelle &&
+        Number(fuelle)>0
+    ){
+        medidas+=" × "+fuelle;
+    }
+
+    medidas+=" cm";
+
+    if(detalleMedidas){
+        detalleMedidas.textContent=medidas;
+    }
+
+    if(detalleAsa){
+        detalleAsa.textContent=asa;
+    }
+
+    if(detalleGramaje){
+
+        detalleGramaje.textContent=
+            gramaje
+                ? gramaje+" g"
+                : "-";
+
+    }
+
+    if(detalleStock){
+        detalleStock.textContent=
+            stock+" unidades";
+    }
+
+    if(minimoNormalElemento){
+        minimoNormalElemento.textContent=
+            minimoNormal;
+    }
+
+    if(minimoPersonalElemento){
+        minimoPersonalElemento.textContent=
+            minimoPersonal;
+    }
+
+    actualizarPrecioCabecera();
+    actualizarCantidad();
+    actualizarTramosVisibles();
+}
+
+function actualizarCantidad(){
+
+    const opcion=
+        obtenerOpcionSeleccionada();
+
+    if(
+        !opcion ||
+        !inputCantidad
+    ){
+        return;
+    }
+
+    const personalizado=
+        esPersonalizado();
+
+    const minimoNormal=
+        Number(
+            opcion.dataset.minNormal || 10
+        );
+
+    const minimoPersonal=
+        Number(
+            opcion.dataset.minPersonal || 100
+        );
+
+    const stock=
+        Number(
+            opcion.dataset.stock || 0
+        );
+
+    const maximoConfigurado=
+        Number(
+            opcion.dataset.max || 1000
+        );
+
+    const minimo=
+        personalizado
+            ? minimoPersonal
+            : minimoNormal;
+
+    const maximo=
+        Math.min(
+            stock,
+            maximoConfigurado
+        );
+
+    inputCantidad.min=
+        String(minimo);
+
+    inputCantidad.max=
+        String(maximo);
+
+    if(maximo<minimo){
+
+        if(ayudaCantidad){
+
+            ayudaCantidad.textContent=
+                "No hay stock suficiente para el mínimo requerido.";
+
+        }
+
+        if(botonAgregar){
+            botonAgregar.disabled=true;
+        }
+
+        if(precioPreview){
+            precioPreview.classList.add("d-none");
+        }
+
+        actualizarPrecioCabecera();
+        actualizarTramosVisibles();
+
+        return;
+    }
+
+    let cantidadActual=
+        Number(
+            inputCantidad.value || 0
+        );
+
+    if(
+        !cantidadActual ||
+        cantidadActual<minimo
+    ){
+
+        cantidadActual=minimo;
+
+        inputCantidad.value=
+            String(minimo);
+    }
+
+    if(
+        maximo>0 &&
+        cantidadActual>maximo
+    ){
+
+        cantidadActual=maximo;
+
+        inputCantidad.value=
+            String(maximo);
+    }
+
+    if(ayudaCantidad){
+
+        ayudaCantidad.textContent=
+            "Mínimo "+
+            minimo+
+            " · Máximo disponible "+
+            maximo+
+            " unidades.";
+
+    }
+
+    actualizarPrecioCabecera();
+    actualizarPrecio();
+    actualizarTramosVisibles();
+}
+
+function actualizarPrecio(){
+
+    const opcion=
+        obtenerOpcionSeleccionada();
+
+    if(
+        !opcion ||
+        !inputCantidad ||
+        !precioPreview
+    ){
+
+        if(precioPreview){
+            precioPreview.classList.add("d-none");
+        }
+
+        if(botonAgregar){
+            botonAgregar.disabled=true;
+        }
+
+        return;
+    }
+
+    const varianteId=
+        opcion.value;
+
+    const cantidad=
+        Number(
+            inputCantidad.value || 0
+        );
+
+    const personalizado=
+        esPersonalizado();
+
+    const tramos=
+        preciosPorVariante[varianteId] || [];
+
+    const tramo=
+        tramos.find(
+            function(item){
+
+                return(
+                    item.personalizado===
+                    personalizado &&
+                    cantidad>=item.desde &&
+                    cantidad<=item.hasta
+                );
+
+            }
+        );
+
+    precioPreview
+        .classList
+        .remove("d-none");
+
+    if(!tramo){
+
+        if(precioUnitarioElemento){
+
+            precioUnitarioElemento.textContent=
+                "Sin precio configurado";
+
+        }
+
+        if(precioTotalElemento){
+
+            precioTotalElemento.textContent=
+                "No existe un rango de precio para esta cantidad.";
+
+        }
+
+        if(botonAgregar){
+            botonAgregar.disabled=true;
+        }
+
+        return;
+    }
+
+    const precioUnitario=
+        Number(
+            tramo.precio
+        );
+
+    const total=
+        precioUnitario*cantidad;
+
+    const formatoCLP=
+        new Intl.NumberFormat(
+            "es-CL"
+        );
+
+    if(precioUnitarioElemento){
+
+        precioUnitarioElemento.textContent=
+            "$"+
+            formatoCLP.format(
+                precioUnitario
+            )+
+            " por unidad";
+
+    }
+
+    if(precioTotalElemento){
+
+        precioTotalElemento.textContent=
+            cantidad+
+            " unidades × $"+
+            formatoCLP.format(
+                precioUnitario
+            )+
+            " c/u = $"+
+            formatoCLP.format(
+                total
+            );
+
+    }
+
+    if(botonAgregar){
+        botonAgregar.disabled=false;
+    }
+}
+
+if(selectorVariante){
+
+    selectorVariante.addEventListener(
+        "change",
+        actualizarPresentacion
+    );
+
+}
+
+if(inputCantidad){
+
+    inputCantidad.addEventListener(
+        "input",
+        function(){
+
+            actualizarPrecio();
+            actualizarTramosVisibles();
+
+        }
+    );
+
+    inputCantidad.addEventListener(
+        "change",
+        actualizarCantidad
+    );
+
+}
+
+if(radioSinLogo){
+
+    radioSinLogo.addEventListener(
+        "change",
+        function(){
+
+            actualizarCamposPersonalizacion();
+            actualizarCantidad();
+
+        }
+    );
+
+}
+
+if(radioConLogo){
+
+    radioConLogo.addEventListener(
+        "change",
+        function(){
+
+            actualizarCamposPersonalizacion();
+            actualizarCantidad();
+
+        }
+    );
+
+}
+
+if(inputLogo){
+
+    inputLogo.addEventListener(
+        "change",
+        actualizarVistaPreviaLogo
+    );
+
+}
+
+actualizarCamposPersonalizacion();
+actualizarPrecioCabecera();
+actualizarTramosVisibles();
+
+if(
+    selectorVariante &&
+    selectorVariante.selectedIndex>0
+){
+
+    actualizarPresentacion();
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

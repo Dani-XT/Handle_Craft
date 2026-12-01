@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión | Handle Kraft</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --cream:#f8f6f3;
+    --surface:#f6f6f4;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#747474;
+    --white:#ffffff;
+    --border:#e5e2de;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:var(--cream);
+}
+
+a{text-decoration:none}
+
+.auth-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:42% 58%;
+}
+
+/* LADO MARCA */
+
+.brand-panel{
+    position:relative;
+    min-height:100vh;
+    background:var(--kraft);
+    color:#fff;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:34px 42px 40px;
+}
+
+.brand-panel::before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:50%;
+    right:-210px;
+    top:90px;
+}
+
+.brand-panel::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50%;
+    left:-150px;
+    bottom:-100px;
+}
+
+.brand{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:#fff;
+}
+
+.brand-mark{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:var(--kraft-dark);
+    font-size:.79rem;
+    font-weight:800;
+    letter-spacing:.06em;
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.05;
+}
+
+.brand-name{
+    font-size:.92rem;
+    font-weight:800;
+    letter-spacing:.13em;
+}
+
+.brand-subtitle{
+    margin-top:4px;
+    font-size:.6rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    opacity:.75;
+}
+
+.brand-content{
+    position:relative;
+    z-index:2;
+    max-width:440px;
+}
+
+.brand-eyebrow{
+    font-size:.66rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    opacity:.72;
+    margin-bottom:14px;
+}
+
+.brand-title{
+    margin:0;
+    max-width:410px;
+    font-size:clamp(2.4rem,4vw,4.2rem);
+    font-weight:800;
+    line-height:1.02;
+    letter-spacing:-.055em;
+}
+
+.brand-title span{
+    color:#f2dfca;
+}
+
+.brand-description{
+    max-width:390px;
+    margin:20px 0 0;
+    color:rgba(255,255,255,.77);
+    font-size:.82rem;
+    line-height:1.7;
+}
+
+.brand-features{
+    display:grid;
+    gap:13px;
+    margin-top:34px;
+}
+
+.brand-feature{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-size:.76rem;
+    font-weight:600;
+}
+
+.brand-feature-icon{
+    width:30px;
+    height:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.25);
+    color:#fff;
+    flex-shrink:0;
+}
+
+.brand-footer{
+    position:relative;
+    z-index:2;
+    color:rgba(255,255,255,.6);
+    font-size:.66rem;
+}
+
+/* LOGIN */
+
+.auth-content{
+    min-height:100vh;
+    background:#fcfbf9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px 8%;
+}
+
+.login-wrapper{
+    width:100%;
+    max-width:455px;
+}
+
+.back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#888;
+    font-size:.7rem;
+    margin-bottom:36px;
+}
+
+.back-link:hover{
+    color:var(--kraft-dark);
+}
+
+.auth-eyebrow{
+    color:var(--kraft-dark);
+    font-size:.64rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    margin-bottom:8px;
+}
+
+.login-title{
+    margin:0;
+    color:var(--dark);
+    font-size:2.15rem;
+    font-weight:800;
+    letter-spacing:-.045em;
+}
+
+.login-subtitle{
+    margin:9px 0 31px;
+    max-width:390px;
+    color:var(--muted);
+    font-size:.77rem;
+    line-height:1.6;
+}
+
+.alert{
+    border-radius:4px;
+    font-size:.75rem;
+}
+
+.form-label{
+    margin-bottom:7px;
+    color:#333;
+    font-size:.73rem;
+    font-weight:750;
+}
+
+.form-control{
+    min-height:49px;
+    border:1px solid #d8d3ce;
+    border-radius:4px;
+    padding:.75rem .85rem;
+    background:#fff;
+    color:#222;
+    font-size:.82rem;
+}
+
+.form-control:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .15rem rgba(169,119,71,.11);
+}
+
+.password-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.password-field{
+    position:relative;
+}
+
+.password-field .form-control{
+    padding-right:44px;
+}
+
+.password-toggle{
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:transparent;
+    padding:0;
+    color:#999;
+    font-size:.95rem;
+}
+
+.password-toggle:hover{
+    color:var(--kraft-dark);
+}
+
+.forgot-link{
+    color:var(--kraft-dark);
+    font-size:.68rem;
+    font-weight:700;
+}
+
+.forgot-link:hover{
+    color:#51351f;
+}
+
+.btn-kraft{
+    min-height:49px;
+    border-radius:4px;
+    background:var(--kraft);
+    border-color:var(--kraft);
+    color:#fff;
+    font-size:.81rem;
+    font-weight:700;
+}
+
+.btn-kraft:hover{
+    background:var(--kraft-dark);
+    border-color:var(--kraft-dark);
+    color:#fff;
+}
+
+.login-info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:23px;
+    padding-top:21px;
+    border-top:1px solid var(--border);
+}
+
+.login-info-item{
+    color:#777;
+    font-size:.64rem;
+    line-height:1.4;
+}
+
+.login-info-item i{
+    display:block;
+    color:var(--kraft);
+    font-size:.9rem;
+    margin-bottom:6px;
+}
+
+.register-row{
+    margin-top:26px;
+    padding-top:21px;
+    border-top:1px solid var(--border);
+    color:#777;
+    font-size:.71rem;
+}
+
+.register-row a{
+    color:var(--kraft-dark);
+    font-weight:750;
+}
+
+.register-row a:hover{
+    color:#51351f;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .auth-page{
+        grid-template-columns:38% 62%;
+    }
+
+    .brand-panel{
+        padding:30px;
+    }
+
+    .brand-title{
+        font-size:2.5rem;
+    }
+
+    .auth-content{
+        padding:45px 7%;
+    }
+}
+
+@media(max-width:800px){
+    .auth-page{
+        grid-template-columns:1fr;
+    }
+
+    .brand-panel{
+        min-height:auto;
+        padding:26px 24px;
+    }
+
+    .brand-content{
+        margin-top:55px;
+        margin-bottom:35px;
+    }
+
+    .brand-title{
+        max-width:500px;
+        font-size:2.2rem;
+    }
+
+    .brand-description{
+        max-width:520px;
+    }
+
+    .brand-features{
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+    }
+
+    .brand-feature{
+        align-items:flex-start;
+        font-size:.67rem;
+    }
+
+    .brand-footer{
+        display:none;
+    }
+
+    .auth-content{
+        min-height:auto;
+        padding:40px 22px 50px;
+    }
+
+    .login-wrapper{
+        max-width:520px;
+    }
+
+    .back-link{
+        margin-bottom:28px;
+    }
+}
+
+@media(max-width:575px){
+    .brand-panel{
+        padding:22px 18px;
+    }
+
+    .brand-content{
+        margin-top:42px;
+        margin-bottom:20px;
+    }
+
+    .brand-eyebrow,
+    .brand-description,
+    .brand-features{
+        display:none;
+    }
+
+    .brand-title{
+        font-size:1.85rem;
+    }
+
+    .auth-content{
+        padding:32px 18px 42px;
+    }
+
+    .login-title{
+        font-size:1.75rem;
+    }
+
+    .login-info{
+        grid-template-columns:1fr;
+        gap:9px;
+    }
+
+    .login-info-item{
+        display:flex;
+        align-items:center;
+        gap:8px;
+    }
+
+    .login-info-item i{
+        margin:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-page">
+
+<section class="brand-panel">
+
+<a
+    href="{{ url_for('index') }}"
+    class="brand notranslate"
+    translate="no"
+>
+    <div class="brand-mark">
+        HK
+    </div>
+
+    <div class="brand-text">
+        <span class="brand-name">
+            HANDLE KRAFT
+        </span>
+
+        <span class="brand-subtitle">
+            Packaging
+        </span>
+    </div>
+</a>
+
+<div class="brand-content">
+
+<div class="brand-eyebrow">
+Packaging para negocios
+</div>
+
+<h2 class="brand-title">
+Packaging pensado para
+<span>tu marca.</span>
+</h2>
+
+<p class="brand-description">
+Encuentra soluciones de packaging para productos, regalos y emprendimientos, con opciones personalizadas para tu negocio.
+</p>
+
+<div class="brand-features">
+
+<div class="brand-feature">
+    <div class="brand-feature-icon">
+        <i class="bi bi-box-seam"></i>
+    </div>
+    Productos para distintos tipos de negocio
+</div>
+
+<div class="brand-feature">
+    <div class="brand-feature-icon">
+        <i class="bi bi-pencil"></i>
+    </div>
+    Personalización con tu logo
+</div>
+
+<div class="brand-feature">
+    <div class="brand-feature-icon">
+        <i class="bi bi-truck"></i>
+    </div>
+    Despachos a todo Chile
+</div>
+
+</div>
+
+</div>
+
+<div class="brand-footer">
+© 2026 Handle Kraft
+</div>
+
+</section>
+
+<main class="auth-content">
+
+<div class="login-wrapper">
+
+<a
+    href="{{ url_for('index') }}"
+    class="back-link"
+>
+    <i class="bi bi-arrow-left"></i>
+    Volver a la tienda
+</a>
+
+<div class="auth-eyebrow">
+Cuenta Handle Kraft
+</div>
+
+<h1 class="login-title">
+Iniciar sesión
+</h1>
+
+<p class="login-subtitle">
+Ingresa con tu correo y contraseña para revisar tus pedidos y personalizaciones.
+</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+
+<div
+    class="alert alert-{{ category }} alert-dismissible fade show"
+    role="alert"
+>
+    {{ msg }}
+
+    <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Cerrar"
+    ></button>
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+
+<div class="mb-3">
+
+<label
+    for="email"
+    class="form-label"
+>
+Correo electrónico
+</label>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    class="form-control"
+    autocomplete="email"
+    placeholder="tu@correo.cl"
+    required
+>
+
+</div>
+
+<div class="mb-2">
+
+<div class="password-header">
+
+<label
+    for="password"
+    class="form-label"
+>
+Contraseña
+</label>
+
+<a
+    href="{{ url_for('auth.recuperar_password') }}"
+    class="forgot-link"
+>
+¿La olvidaste?
+</a>
+
+</div>
+
+<div class="password-field">
+
+<input
+    type="password"
+    id="password"
+    name="password"
+    class="form-control"
+    autocomplete="current-password"
+    required
+>
+
+<button
+    type="button"
+    class="password-toggle"
+    id="passwordToggle"
+    aria-label="Mostrar contraseña"
+>
+    <i class="bi bi-eye"></i>
+</button>
+
+</div>
+
+</div>
+
+<button
+    type="submit"
+    class="btn btn-kraft w-100 mt-4"
+>
+Entrar
+</button>
+
+</form>
+
+<div class="login-info">
+
+<div class="login-info-item">
+    <i class="bi bi-shield-check"></i>
+    Acceso seguro
+</div>
+
+<div class="login-info-item">
+    <i class="bi bi-box-seam"></i>
+    Sigue tus pedidos
+</div>
+
+<div class="login-info-item">
+    <i class="bi bi-pencil-square"></i>
+    Revisa tus diseños
+</div>
+
+</div>
+
+<div class="register-row">
+¿Aún no tienes una cuenta?
+
+<a href="{{ url_for('auth.register') }}">
+Crear cuenta
+</a>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const password=document.getElementById("password");
+const passwordToggle=document.getElementById("passwordToggle");
+
+passwordToggle.addEventListener("click",()=>{
+    const visible=password.type==="text";
+
+    password.type=visible
+        ?"password"
+        :"text";
+
+    passwordToggle.innerHTML=visible
+        ?'<i class="bi bi-eye"></i>'
+        :'<i class="bi bi-eye-slash"></i>';
+
+    passwordToggle.setAttribute(
+        "aria-label",
+        visible
+            ?"Mostrar contraseña"
+            :"Ocultar contraseña"
+    );
+});
+</script>
+
+</body>
+</html>

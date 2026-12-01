@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo producto | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --surface:#f6f6f4;
+    --text:#252525;
+    --muted:#747474;
+    --border:#e5e2de;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+.admin-layout{min-height:100vh;display:flex}
+.sidebar{
+    position:fixed;inset:0 auto 0 0;width:238px;background:#fff;
+    border-right:1px solid var(--border);padding:24px 16px;
+    overflow-y:auto;z-index:1000;
+}
+.main-content{width:calc(100% - 238px);margin-left:238px;min-height:100vh}
+.brand{padding:0 10px 22px;border-bottom:1px solid var(--border)}
+.brand-name{color:#111;font-size:1.05rem;font-weight:800;letter-spacing:.16em}
+.brand-subtitle{color:var(--muted);font-size:.7rem;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+.sidebar-menu{margin-top:19px}
+.menu-label{
+    padding:0 10px;margin:22px 0 8px;color:#aaa39d;
+    font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+}
+.menu-link{
+    display:flex;align-items:center;gap:11px;padding:10px 11px;
+    margin-bottom:2px;border-radius:5px;color:#555;font-size:.83rem;transition:.15s;
+}
+.menu-link:hover{background:#f5f2ee;color:#111}
+.menu-link.active{background:#f3ece5;color:var(--kraft-dark);font-weight:700}
+.menu-icon{width:20px;text-align:center;color:#8b827a;font-size:1rem}
+.menu-link.active .menu-icon{color:var(--kraft)}
+.disabled-link{opacity:.42;cursor:not-allowed}
+.sidebar-user{margin-top:30px;padding:16px 10px 0;border-top:1px solid var(--border)}
+.sidebar-user-name{color:#222;font-weight:700;font-size:.82rem}
+.sidebar-user-role{color:var(--muted);font-size:.7rem;margin-top:2px}
+.topbar{
+    min-height:72px;padding:13px 30px;background:#fff;
+    border-bottom:1px solid var(--border);display:flex;
+    align-items:center;justify-content:space-between;gap:20px;
+    position:sticky;top:0;z-index:900;
+}
+.topbar-title{margin:0;color:#151515;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.topbar-description{color:var(--muted);font-size:.76rem;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.mobile-menu-button{display:none;border-color:#d8d3ce;border-radius:5px}
+.page-content{padding:32px}
+.page-intro{padding-bottom:25px;margin-bottom:28px;border-bottom:1px solid var(--border)}
+.page-eyebrow{
+    color:var(--kraft-dark);font-size:.67rem;text-transform:uppercase;
+    letter-spacing:.14em;font-weight:800;margin-bottom:7px;
+}
+.page-title{margin:0;color:#111;font-size:1.95rem;font-weight:800;letter-spacing:-.035em}
+.page-description{
+    color:var(--muted);font-size:.84rem;line-height:1.6;
+    max-width:700px;margin:8px 0 0;
+}
+.page-layout{
+    display:grid;
+    grid-template-columns:minmax(0,900px) 270px;
+    gap:45px;
+    align-items:start;
+}
+.product-form{width:100%}
+.form-section{padding:27px 0;border-bottom:1px solid var(--border)}
+.form-section:first-child{padding-top:0}
+.form-section-header{
+    display:grid;grid-template-columns:34px minmax(0,1fr);
+    gap:13px;align-items:start;margin-bottom:22px;
+}
+.section-number{
+    width:29px;height:29px;border-radius:50%;background:var(--kraft);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:.7rem;font-weight:800;
+}
+.section-title{color:#171717;font-size:1rem;font-weight:800;margin:2px 0 3px}
+.section-description{color:var(--muted);font-size:.76rem;line-height:1.5;margin:0}
+.form-label{color:#333;font-size:.76rem;font-weight:750;margin-bottom:7px}
+.form-control,.form-select{
+    min-height:46px;border:1px solid #d8d3ce;border-radius:5px;
+    background:#fff;color:#222;font-size:.83rem;
+}
+textarea.form-control{min-height:120px;resize:vertical}
+.form-control:focus,.form-select:focus{
+    border-color:var(--kraft);
+    box-shadow:0 0 0 .16rem rgba(169,119,71,.12);
+}
+.form-text{color:#8a8a8a;font-size:.69rem;line-height:1.5;margin-top:6px}
+.product-type-row{
+    display:grid;grid-template-columns:55px minmax(0,1fr);
+    gap:16px;align-items:center;
+}
+.type-icon{
+    width:55px;height:55px;background:#f3ece5;color:var(--kraft-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.45rem;border:1px solid #e1d3c6;border-radius:6px;
+}
+.check-option{
+    border:1px solid var(--border);background:#fff;padding:17px 18px;
+    cursor:pointer;display:block;transition:.15s;
+}
+.check-option:hover{background:#faf8f5;border-color:#d8c2ad}
+.check-option:has(input:checked){background:#f7f0e9;border-color:#d6b99d}
+.form-check-input:checked{background-color:var(--kraft);border-color:var(--kraft)}
+.check-title{color:#222;font-size:.82rem;font-weight:750}
+.check-description{
+    color:var(--muted);font-size:.72rem;line-height:1.5;
+    margin:5px 0 0 25px;
+}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.image-upload{
+    border:1px dashed #ccb9a7;
+    background:#faf8f5;
+    padding:22px;
+    border-radius:6px;
+}
+.image-upload-row{
+    display:grid;
+    grid-template-columns:64px minmax(0,1fr);
+    gap:18px;
+    align-items:center;
+}
+.image-upload-icon{
+    width:64px;height:64px;border-radius:6px;
+    background:#f3ece5;color:var(--kraft-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;
+}
+.image-preview-wrapper{
+    display:none;
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--border);
+}
+.image-preview-wrapper.visible{display:block}
+.image-preview{
+    max-width:230px;
+    max-height:230px;
+    object-fit:contain;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:6px;
+}
+.image-file-name{
+    color:#555;
+    font-size:.72rem;
+    margin-top:8px;
+    word-break:break-word;
+}
+.next-step{
+    margin-top:31px;padding:22px 23px;
+    background:#f7f2ec;border-left:3px solid var(--kraft);
+}
+.next-step-header{display:flex;align-items:flex-start;gap:13px}
+.next-step h3{color:#222;font-size:.9rem;font-weight:800;margin:1px 0 5px}
+.next-step p{color:var(--muted);font-size:.74rem;line-height:1.5;margin:0}
+.next-list{
+    margin-top:18px;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;
+}
+.next-item{display:flex;align-items:center;gap:9px;color:#555;font-size:.74rem}
+.next-icon{
+    width:23px;height:23px;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:#e7d8c9;color:var(--kraft-dark);
+    font-size:.63rem;font-weight:800;
+}
+.form-actions{display:flex;align-items:center;gap:10px;margin-top:28px}
+.btn-kraft{background:var(--kraft);border-color:var(--kraft);color:#fff;border-radius:5px;font-weight:700}
+.btn-kraft:hover{background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff}
+.save-button{min-height:48px;padding:0 22px;font-size:.85rem}
+.btn-outline-secondary{border-radius:5px}
+.side-help{
+    position:sticky;top:103px;background:#fff;
+    border:1px solid var(--border);padding:21px;
+}
+.side-help-title{color:#222;font-size:.82rem;font-weight:800;margin-bottom:15px}
+.side-help-item{padding:12px 0;border-top:1px solid var(--border)}
+.side-help-item:first-of-type{border-top:0;padding-top:0}
+.side-help-label{color:#555;font-size:.73rem;font-weight:750}
+.side-help-text{color:#8a8a8a;font-size:.68rem;line-height:1.5;margin-top:3px}
+@media(max-width:1200px){
+    .page-layout{grid-template-columns:1fr}
+    .side-help{position:static;max-width:900px}
+}
+@media(max-width:991.98px){
+    .sidebar{transform:translateX(-100%);transition:.25s;box-shadow:10px 0 35px rgba(0,0,0,.08)}
+    .sidebar.open{transform:translateX(0)}
+    .main-content{width:100%;margin-left:0}
+    .mobile-menu-button{display:inline-block}
+    .page-content{padding:22px 16px 35px}
+    .topbar{padding:12px 16px}
+}
+@media(max-width:767.98px){
+    .options-grid,.next-list{grid-template-columns:1fr}
+}
+@media(max-width:575.98px){
+    .topbar-description{display:none}
+    .topbar-actions .btn-kraft{display:none}
+    .page-title{font-size:1.65rem}
+    .product-type-row,.image-upload-row{grid-template-columns:1fr}
+    .type-icon,.image-upload-icon{width:48px;height:48px}
+    .form-actions{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+    <div class="brand-name notranslate" translate="no">HANDLE KRAFT</div>
+    <div class="brand-subtitle">Panel de administración</div>
+</div>
+<nav class="sidebar-menu">
+<div class="menu-label">Principal</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}">
+    <span class="menu-icon"><i class="bi bi-grid"></i></span>
+    Dashboard
+</a>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#productos">
+    <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
+    Productos
+</a>
+<a class="menu-link active" href="{{ url_for('admin.nuevo_producto') }}">
+    <span class="menu-icon"><i class="bi bi-plus-lg"></i></span>
+    Crear producto
+</a>
+<a class="menu-link" href="{{ url_for('admin.listar_categorias') }}">
+    <span class="menu-icon"><i class="bi bi-tags"></i></span>
+    Tipos de producto
+</a>
+<div class="menu-label">Operaciones</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#pedidos">
+    <span class="menu-icon"><i class="bi bi-receipt"></i></span>
+    Pedidos
+</a>
+<a class="menu-link" href="{{ url_for('admin.pedidos_anteriores') }}">
+    <span class="menu-icon"><i class="bi bi-archive"></i></span>
+    Pedidos anteriores
+</a>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-people"></i></span>
+    Clientes
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-pencil"></i></span>
+    Personalizaciones
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-truck"></i></span>
+    Despachos
+</span>
+<div class="menu-label">Sistema</div>
+<a class="menu-link" href="{{ url_for('index') }}">
+    <span class="menu-icon"><i class="bi bi-box-arrow-up-right"></i></span>
+    Ver tienda
+</a>
+</nav>
+<div class="sidebar-user">
+    <div class="sidebar-user-name">{{ current_user.nombre }}</div>
+    <div class="sidebar-user-role">{{ current_user.rol|title }}</div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-secondary btn-sm w-100 mt-3">Cerrar sesión</a>
+</div>
+</aside>
+<div class="main-content">
+<header class="topbar">
+<div class="d-flex align-items-center gap-3">
+<button type="button" class="btn btn-outline-dark mobile-menu-button" id="menuButton">
+    <i class="bi bi-list"></i>
+</button>
+<div>
+    <h1 class="topbar-title">Nuevo producto</h1>
+    <div class="topbar-description">Administración de catálogo</div>
+</div>
+</div>
+<div class="topbar-actions">
+<a href="{{ url_for('admin.panel_admin') }}" class="btn btn-outline-secondary btn-sm">Volver al panel</a>
+<a href="{{ url_for('index') }}" class="btn btn-kraft btn-sm">Ver tienda</a>
+</div>
+</header>
+<main class="page-content">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<section class="page-intro">
+<div class="page-eyebrow">Administración de productos</div>
+<h2 class="page-title">Agregar producto</h2>
+<p class="page-description">
+Crea la ficha general del producto. Después podrás configurar sus presentaciones, medidas, cantidades, stock y precios.
+</p>
+</section>
+<div class="page-layout">
+<form method="POST" enctype="multipart/form-data" id="productoForm" class="product-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" id="codigo" name="codigo">
+<input type="hidden" name="activo" value="on">
+<section class="form-section">
+<div class="form-section-header">
+<div class="section-number">1</div>
+<div>
+    <h3 class="section-title">Información básica</h3>
+    <p class="section-description">Define a qué familia pertenece y cómo se mostrará en la tienda.</p>
+</div>
+</div>
+<div class="mb-4">
+<label for="categoria_id" class="form-label">Tipo de producto</label>
+<div class="product-type-row">
+<div class="type-icon" id="typeIcon">
+    <i class="bi bi-box-seam"></i>
+</div>
+<div>
+<select class="form-select" id="categoria_id" name="categoria_id" required>
+    <option value="" selected disabled>Selecciona el tipo de producto</option>
+    {% for categoria in categorias %}
+    <option value="{{ categoria.id }}" data-nombre="{{ categoria.nombre }}">{{ categoria.nombre }}</option>
+    {% endfor %}
+</select>
+<div class="form-text" id="tipoAyuda">Selecciona la familia de packaging.</div>
+</div>
+</div>
+</div>
+<div class="mb-4">
+<label for="nombre" class="form-label">Nombre del producto</label>
+<input
+    type="text"
+    class="form-control"
+    id="nombre"
+    name="nombre"
+    maxlength="200"
+    placeholder="Ej: Bolsa Courier"
+    required
+>
+<div class="form-text">Este es el nombre que verá el cliente en el catálogo.</div>
+</div>
+<div>
+<label for="descripcion" class="form-label">Descripción</label>
+<textarea
+    class="form-control"
+    id="descripcion"
+    name="descripcion"
+    rows="4"
+    placeholder="Describe brevemente el producto, material y principales usos."
+></textarea>
+<div class="form-text">Puedes modificarla posteriormente desde la edición del producto.</div>
+</div>
+</section>
+<section class="form-section">
+<div class="form-section-header">
+<div class="section-number">2</div>
+<div>
+    <h3 class="section-title">Configuración comercial</h3>
+    <p class="section-description">Define si este producto admite personalización y si tendrá mayor visibilidad.</p>
+</div>
+</div>
+<div class="options-grid">
+<label class="check-option" for="personalizable">
+<div class="form-check">
+<input
+    class="form-check-input"
+    type="checkbox"
+    name="personalizable"
+    id="personalizable"
+    checked
+>
+<span class="check-title">Personalizable</span>
+</div>
+<div class="check-description">
+Permite crear precios y pedidos personalizados con el logo del cliente.
+</div>
+</label>
+<label class="check-option" for="destacado">
+<div class="form-check">
+<input
+    class="form-check-input"
+    type="checkbox"
+    name="destacado"
+    id="destacado"
+>
+<span class="check-title">Producto destacado</span>
+</div>
+<div class="check-description">
+Le da mayor prioridad visual dentro del catálogo.
+</div>
+</label>
+</div>
+</section>
+<section class="form-section">
+<div class="form-section-header">
+<div class="section-number">3</div>
+<div>
+    <h3 class="section-title">Imagen del producto</h3>
+    <p class="section-description">
+        Selecciona una imagen directamente desde tu computador. Handle Kraft la almacenará automáticamente.
+    </p>
+</div>
+</div>
+<div class="image-upload">
+<div class="image-upload-row">
+<div class="image-upload-icon">
+    <i class="bi bi-image"></i>
+</div>
+<div>
+<label for="imagen_producto" class="form-label">Seleccionar imagen</label>
+<input
+    type="file"
+    class="form-control"
+    id="imagen_producto"
+    name="imagen_producto"
+    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+>
+<div class="form-text">
+PNG, JPG, JPEG o WEBP. Tamaño máximo: 5 MB. La imagen es opcional y también podrás cambiarla posteriormente.
+</div>
+</div>
+</div>
+<div class="image-preview-wrapper" id="imagePreviewWrapper">
+<div class="form-label">Vista previa</div>
+<img id="imagePreview" class="image-preview" alt="Vista previa del producto">
+<div class="image-file-name" id="imageFileName"></div>
+</div>
+</div>
+</section>
+<div class="next-step">
+<div class="next-step-header">
+<div class="section-number">4</div>
+<div class="flex-grow-1">
+<h3>Después configurarás las presentaciones</h3>
+<p>Al crear el producto pasarás automáticamente a su edición para agregar variantes.</p>
+<div class="next-list">
+<div class="next-item">
+    <div class="next-icon">1</div>
+    Medidas y acabado
+</div>
+<div class="next-item">
+    <div class="next-icon">2</div>
+    Stock disponible
+</div>
+<div class="next-item">
+    <div class="next-icon">3</div>
+    Mínimos y máximos
+</div>
+<div class="next-item">
+    <div class="next-icon">4</div>
+    Precios por cantidad
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="form-actions">
+<button type="submit" class="btn btn-kraft save-button">
+Crear producto y continuar
+<i class="bi bi-arrow-right ms-2"></i>
+</button>
+<a
+    href="{{ url_for('admin.panel_admin') }}"
+    class="btn btn-outline-secondary save-button d-flex align-items-center justify-content-center"
+>
+Cancelar
+</a>
+</div>
+</form>
+<aside class="side-help">
+<div class="side-help-title">Flujo de creación</div>
+<div class="side-help-item">
+<div class="side-help-label">1. Tipo de producto</div>
+<div class="side-help-text">Elige una familia creada previamente desde Tipos de producto.</div>
+</div>
+<div class="side-help-item">
+<div class="side-help-label">2. Producto</div>
+<div class="side-help-text">Define nombre, descripción y si admite personalización.</div>
+</div>
+<div class="side-help-item">
+<div class="side-help-label">3. Presentaciones</div>
+<div class="side-help-text">Después podrás agregar diferentes tamaños, colores o acabados.</div>
+</div>
+<div class="side-help-item">
+<div class="side-help-label">4. Precios</div>
+<div class="side-help-text">Cada presentación puede tener sus propios rangos de cantidad y precios.</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const menuButton=document.getElementById("menuButton");
+const sidebar=document.getElementById("sidebar");
+const categoriaSelect=document.getElementById("categoria_id");
+const typeIcon=document.getElementById("typeIcon");
+const tipoAyuda=document.getElementById("tipoAyuda");
+const formulario=document.getElementById("productoForm");
+const nombreInput=document.getElementById("nombre");
+const codigoInput=document.getElementById("codigo");
+const imagenInput=document.getElementById("imagen_producto");
+const imagePreviewWrapper=document.getElementById("imagePreviewWrapper");
+const imagePreview=document.getElementById("imagePreview");
+const imageFileName=document.getElementById("imageFileName");
+
+if(menuButton&&sidebar){
+    menuButton.addEventListener("click",()=>{
+        sidebar.classList.toggle("open");
+    });
+}
+
+function actualizarTipo(){
+    const opcion=categoriaSelect.options[categoriaSelect.selectedIndex];
+    const nombre=(opcion?.dataset.nombre||"").toLowerCase();
+    let icono="bi-box-seam";
+    let ayuda="Selecciona la familia de packaging.";
+
+    if(nombre.includes("caja")){
+        icono="bi-box-seam";
+        ayuda="Producto de tipo caja. Sus dimensiones y presentaciones se configuran después.";
+    }else if(nombre.includes("vino")){
+        icono="bi-bag";
+        ayuda="Packaging para botellas o productos relacionados.";
+    }else if(nombre.includes("zipper")||nombre.includes("zip")){
+        icono="bi-bag";
+        ayuda="Packaging tipo zipper con presentaciones configurables.";
+    }else if(nombre.includes("courier")){
+        icono="bi-bag";
+        ayuda="Bolsa courier para ecommerce y despachos con medidas configurables.";
+    }else if(nombre.includes("bolsa")){
+        icono="bi-bag";
+        ayuda="Producto tipo bolsa con tamaños y características configurables.";
+    }else if(nombre.includes("sobre")){
+        icono="bi-envelope";
+        ayuda="Producto tipo sobre con tamaños y acabados configurables.";
+    }else if(nombre.includes("etiqueta")){
+        icono="bi-tag";
+        ayuda="Producto tipo etiqueta con formatos configurables.";
+    }
+
+    typeIcon.innerHTML=`<i class="bi ${icono}"></i>`;
+    tipoAyuda.textContent=ayuda;
+}
+
+function limpiarParaCodigo(texto){
+    return texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g,"-")
+        .replace(/^-+|-+$/g,"")
+        .substring(0,18);
+}
+
+function generarCodigo(){
+    const nombre=limpiarParaCodigo(nombreInput.value);
+    const identificador=Date.now().toString(36).toUpperCase();
+    codigoInput.value=`HK-${nombre||"PRODUCTO"}-${identificador}`;
+}
+
+function limpiarVistaPrevia(){
+    imagePreview.removeAttribute("src");
+    imageFileName.textContent="";
+    imagePreviewWrapper.classList.remove("visible");
+}
+
+categoriaSelect.addEventListener("change",actualizarTipo);
+
+imagenInput.addEventListener("change",()=>{
+    const archivo=imagenInput.files[0];
+
+    if(!archivo){
+        limpiarVistaPrevia();
+        return;
+    }
+
+    const tiposPermitidos=["image/png","image/jpeg","image/webp"];
+    const maximo=5*1024*1024;
+
+    if(!tiposPermitidos.includes(archivo.type)){
+        alert("La imagen debe ser PNG, JPG, JPEG o WEBP.");
+        imagenInput.value="";
+        limpiarVistaPrevia();
+        return;
+    }
+
+    if(archivo.size>maximo){
+        alert("La imagen no puede superar los 5 MB.");
+        imagenInput.value="";
+        limpiarVistaPrevia();
+        return;
+    }
+
+    const lector=new FileReader();
+
+    lector.onload=evento=>{
+        imagePreview.src=evento.target.result;
+        imageFileName.textContent=archivo.name;
+        imagePreviewWrapper.classList.add("visible");
+    };
+
+    lector.readAsDataURL(archivo);
+});
+
+formulario.addEventListener("submit",()=>{
+    if(!codigoInput.value){
+        generarCodigo();
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar producto | Handle Kraft</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{
+    --kraft:#a97747;
+    --kraft-dark:#76502f;
+    --kraft-soft:#eee2d5;
+    --surface:#f6f6f4;
+    --dark:#171717;
+    --text:#252525;
+    --muted:#747474;
+    --border:#e5e2de;
+    --success:#18794e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none}
+.admin-layout{min-height:100vh;display:flex}
+.sidebar{
+    position:fixed;inset:0 auto 0 0;width:238px;background:#fff;
+    border-right:1px solid var(--border);padding:24px 16px;
+    overflow-y:auto;z-index:1000;
+}
+.main-content{width:calc(100% - 238px);margin-left:238px;min-height:100vh}
+.brand{padding:0 10px 22px;border-bottom:1px solid var(--border)}
+.brand-name{color:#111;font-size:1.05rem;font-weight:800;letter-spacing:.16em}
+.brand-subtitle{color:var(--muted);font-size:.7rem;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+.sidebar-menu{margin-top:19px}
+.menu-label{
+    padding:0 10px;margin:22px 0 8px;color:#aaa39d;
+    font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+}
+.menu-link{
+    display:flex;align-items:center;gap:11px;padding:10px 11px;
+    margin-bottom:2px;border-radius:5px;color:#555;font-size:.83rem;transition:.15s;
+}
+.menu-link:hover{background:#f5f2ee;color:#111}
+.menu-link.active{background:#f3ece5;color:var(--kraft-dark);font-weight:700}
+.menu-icon{width:20px;text-align:center;color:#8b827a;font-size:1rem}
+.menu-link.active .menu-icon{color:var(--kraft)}
+.disabled-link{opacity:.42;cursor:not-allowed}
+.sidebar-user{margin-top:30px;padding:16px 10px 0;border-top:1px solid var(--border)}
+.sidebar-user-name{color:#222;font-weight:700;font-size:.82rem}
+.sidebar-user-role{color:var(--muted);font-size:.7rem;margin-top:2px}
+.topbar{
+    min-height:72px;padding:13px 30px;background:#fff;
+    border-bottom:1px solid var(--border);display:flex;
+    align-items:center;justify-content:space-between;gap:20px;
+    position:sticky;top:0;z-index:900;
+}
+.topbar-title{margin:0;color:#151515;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.topbar-description{color:var(--muted);font-size:.76rem;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.mobile-menu-button{display:none;border-color:#d8d3ce;border-radius:5px}
+.page-content{padding:30px 32px 45px}
+.page-header{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:25px;padding-bottom:24px;margin-bottom:22px;border-bottom:1px solid var(--border);
+}
+.page-eyebrow{
+    color:var(--kraft-dark);font-size:.67rem;font-weight:800;
+    text-transform:uppercase;letter-spacing:.14em;margin-bottom:7px;
+}
+.page-title{margin:0;color:#111;font-size:1.9rem;font-weight:800;letter-spacing:-.035em}
+.page-description{color:var(--muted);font-size:.78rem;margin-top:6px}
+.status-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 10px;
+    border-radius:4px;font-size:.69rem;font-weight:750;white-space:nowrap;
+}
+.status-active{background:#edf7f1;color:var(--success)}
+.status-inactive{background:#eee;color:#666}
+.metrics{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    margin-bottom:30px;
+}
+.metric{padding:20px 24px;border-right:1px solid var(--border)}
+.metric:first-child{padding-left:0}
+.metric:last-child{border-right:0}
+.metric-label{color:#888;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.metric-value{color:#111;font-size:1.55rem;font-weight:800;margin-top:5px}
+.admin-section{
+    background:#fff;border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);margin-bottom:26px;
+}
+.section-header{display:flex;align-items:flex-start;gap:13px;padding:20px 22px;border-bottom:1px solid var(--border)}
+.section-number{
+    width:29px;height:29px;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:var(--kraft);color:#fff;font-size:.7rem;font-weight:800;flex-shrink:0;
+}
+.section-title{font-size:.98rem;font-weight:800;color:#171717;margin:2px 0 3px}
+.section-description{color:var(--muted);font-size:.74rem;margin:0;line-height:1.5}
+.section-body{padding:24px 22px}
+.form-label{font-size:.75rem;font-weight:750;color:#333}
+.form-control,.form-select{
+    min-height:45px;border:1px solid #d8d3ce;border-radius:5px;
+    font-size:.81rem;color:#222;background:#fff;
+}
+textarea.form-control{min-height:115px}
+.form-control:focus,.form-select:focus{
+    border-color:var(--kraft);box-shadow:0 0 0 .16rem rgba(169,119,71,.12);
+}
+.form-check-input:checked{background-color:var(--kraft);border-color:var(--kraft)}
+.form-text,.field-help{color:#888;font-size:.68rem;line-height:1.5;margin-top:5px}
+.input-group-text{border-color:#d8d3ce;background:#f7f6f4;font-size:.76rem}
+.type-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:15px;align-items:center;margin-bottom:22px}
+.type-icon{
+    width:52px;height:52px;border:1px solid #e2d4c6;border-radius:6px;
+    background:#f4ede6;display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+}
+.options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.option-card{display:block;border:1px solid var(--border);background:#fff;padding:16px;cursor:pointer}
+.option-card:hover{background:#faf8f5}
+.option-card:has(input:checked){background:#f7f0e9;border-color:#d7baa0}
+.option-title{font-size:.79rem;font-weight:750;color:#222}
+.option-text{font-size:.69rem;color:var(--muted);margin:5px 0 0 24px;line-height:1.45}
+.advanced-toggle{margin-top:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.advanced-toggle button{
+    width:100%;border:0;background:transparent;padding:15px 0;
+    display:flex;align-items:center;justify-content:space-between;
+    color:#444;font-size:.77rem;font-weight:750;
+}
+.advanced-content{padding:5px 0 18px}
+.product-image-preview{
+    display:block;
+    max-width:260px;
+    max-height:260px;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:#fff;
+    padding:6px;
+}
+.btn-kraft{background:var(--kraft);border-color:var(--kraft);color:#fff;border-radius:5px;font-weight:700}
+.btn-kraft:hover{background:var(--kraft-dark);border-color:var(--kraft-dark);color:#fff}
+.btn-outline-secondary,.btn-outline-danger{border-radius:5px}
+.presentation-intro{
+    padding:15px 17px;background:#f7f2ec;border-left:3px solid var(--kraft);
+    color:#65584c;font-size:.75rem;line-height:1.5;margin-bottom:22px;
+}
+.subsection{margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}
+.subsection-title{font-size:.84rem;font-weight:800;color:#222;margin-bottom:3px}
+.subsection-description{color:var(--muted);font-size:.69rem;margin-bottom:15px}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.rule{border:1px solid #e5d8ca;background:#faf6f1;padding:6px 9px;color:#725538;font-size:.67rem;font-weight:650}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.price-column{border-top:2px solid var(--kraft);background:#faf9f7;padding:18px}
+.price-column-title{font-size:.84rem;font-weight:800;color:#222}
+.price-column-description{font-size:.67rem;color:var(--muted);margin-top:3px;margin-bottom:15px}
+.price-row{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;padding:10px 0;border-top:1px solid var(--border)}
+.price-row:first-of-type{border-top:0}
+.price-range-label{
+    grid-column:1/-1;color:#999;font-size:.62rem;
+    text-transform:uppercase;letter-spacing:.05em;font-weight:800;
+}
+.price-row .form-label{font-size:.65rem}
+.variants-header{display:flex;align-items:flex-start;gap:13px;margin:34px 0 15px}
+.variant{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:18px}
+.variant-header{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:20px;padding:18px 20px;background:#faf9f7;border-bottom:1px solid var(--border);
+}
+.variant-name{font-size:.91rem;font-weight:800;color:#222}
+.variant-meta{font-size:.7rem;color:var(--muted);margin-top:4px}
+.variant-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.variant-badges{display:flex;flex-wrap:wrap;gap:6px}
+.variant-edit-panel{background:#fffdfb;border-bottom:1px solid var(--border)}
+.variant-edit-form{padding:20px}
+.variant-edit-title{font-size:.82rem;font-weight:800;color:#222;margin-bottom:4px}
+.variant-edit-description{color:var(--muted);font-size:.69rem;margin-bottom:17px}
+.variant-image-section{padding:16px;background:#faf9f7;border:1px solid var(--border);margin-bottom:18px}
+.variant-edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.variant-body{padding:20px}
+.variant-prices th{
+    background:#faf9f7!important;color:#777;font-size:.64rem;
+    text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);
+}
+.variant-prices td{font-size:.75rem;vertical-align:middle;border-color:#efedea}
+.price-add{margin-top:18px;padding-top:17px;border-top:1px solid var(--border)}
+.price-add-title{font-size:.78rem;font-weight:800;color:#333}
+.empty-box{
+    background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding:40px 20px;text-align:center;color:var(--muted);
+}
+.final-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+@media(max-width:991.98px){
+    .sidebar{transform:translateX(-100%);transition:.25s;box-shadow:10px 0 35px rgba(0,0,0,.08)}
+    .sidebar.open{transform:translateX(0)}
+    .main-content{width:100%;margin-left:0}
+    .mobile-menu-button{display:inline-block}
+    .page-content{padding:22px 16px 35px}
+    .topbar{padding:12px 16px}
+    .options-grid{grid-template-columns:1fr}
+}
+@media(max-width:767.98px){
+    .page-header{flex-direction:column}
+    .metrics{grid-template-columns:1fr}
+    .metric,.metric:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--border)}
+    .metric:last-child{border-bottom:0}
+    .price-grid{grid-template-columns:1fr}
+    .variant-header{flex-direction:column}
+}
+@media(max-width:575.98px){
+    .topbar-description{display:none}
+    .topbar-actions .btn-kraft{display:none}
+    .page-title{font-size:1.6rem}
+    .type-row{grid-template-columns:1fr}
+    .price-row{grid-template-columns:1fr}
+    .price-range-label{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+    <div class="brand-name notranslate" translate="no">HANDLE KRAFT</div>
+    <div class="brand-subtitle">Panel de administración</div>
+</div>
+<nav class="sidebar-menu">
+<div class="menu-label">Principal</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}">
+    <span class="menu-icon"><i class="bi bi-grid"></i></span>
+    Dashboard
+</a>
+<a class="menu-link active" href="{{ url_for('admin.panel_admin') }}#productos">
+    <span class="menu-icon"><i class="bi bi-box-seam"></i></span>
+    Productos
+</a>
+<a class="menu-link" href="{{ url_for('admin.nuevo_producto') }}">
+    <span class="menu-icon"><i class="bi bi-plus-lg"></i></span>
+    Crear producto
+</a>
+<a class="menu-link" href="{{ url_for('admin.listar_categorias') }}">
+    <span class="menu-icon"><i class="bi bi-tags"></i></span>
+    Tipos de producto
+</a>
+<div class="menu-label">Operaciones</div>
+<a class="menu-link" href="{{ url_for('admin.panel_admin') }}#pedidos">
+    <span class="menu-icon"><i class="bi bi-receipt"></i></span>
+    Pedidos
+</a>
+<a class="menu-link" href="{{ url_for('admin.pedidos_anteriores') }}">
+    <span class="menu-icon"><i class="bi bi-archive"></i></span>
+    Pedidos anteriores
+</a>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-people"></i></span>
+    Clientes
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-pencil"></i></span>
+    Personalizaciones
+</span>
+<span class="menu-link disabled-link">
+    <span class="menu-icon"><i class="bi bi-truck"></i></span>
+    Despachos
+</span>
+<div class="menu-label">Sistema</div>
+<a class="menu-link" href="{{ url_for('index') }}">
+    <span class="menu-icon"><i class="bi bi-box-arrow-up-right"></i></span>
+    Ver tienda
+</a>
+</nav>
+<div class="sidebar-user">
+    <div class="sidebar-user-name">{{ current_user.nombre }}</div>
+    <div class="sidebar-user-role">{{ current_user.rol|title }}</div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-secondary btn-sm w-100 mt-3">
+        Cerrar sesión
+    </a>
+</div>
+</aside>
+<div class="main-content">
+<header class="topbar">
+<div class="d-flex align-items-center gap-3">
+<button type="button" class="btn btn-outline-dark mobile-menu-button" id="menuButton">
+    <i class="bi bi-list"></i>
+</button>
+<div>
+    <h1 class="topbar-title">Editar producto</h1>
+    <div class="topbar-description">Administración de catálogo</div>
+</div>
+</div>
+<div class="topbar-actions">
+<a href="{{ url_for('admin.panel_admin') }}" class="btn btn-outline-secondary btn-sm">
+    Volver al panel
+</a>
+<a href="{{ url_for('index') }}" class="btn btn-kraft btn-sm">
+    Ver tienda
+</a>
+</div>
+</header>
+<main class="page-content">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, msg in messages %}
+<div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+<section class="page-header">
+<div>
+    <div class="page-eyebrow">Administración de productos</div>
+    <h2 class="page-title">{{ producto.nombre }}</h2>
+    <div class="page-description">
+        Código interno: {{ producto.codigo }}
+    </div>
+</div>
+{% if producto.activo %}
+<span class="status-badge status-active">
+    <i class="bi bi-check-circle"></i>
+    Producto activo
+</span>
+{% else %}
+<span class="status-badge status-inactive">
+    <i class="bi bi-eye-slash"></i>
+    Producto inactivo
+</span>
+{% endif %}
+</section>
+<section class="metrics">
+<div class="metric">
+    <div class="metric-label">Precio publicado desde</div>
+    <div class="metric-value">${{ producto.precio|clp }}</div>
+</div>
+<div class="metric">
+    <div class="metric-label">Stock total</div>
+    <div class="metric-value">{{ producto.stock }}</div>
+</div>
+<div class="metric">
+    <div class="metric-label">Presentaciones</div>
+    <div class="metric-value">{{ producto.variantes|length }}</div>
+</div>
+</section>
+<section class="admin-section">
+<div class="section-header">
+    <div class="section-number">1</div>
+    <div>
+        <h3 class="section-title">Información del producto</h3>
+        <p class="section-description">
+            Edita los datos generales que verá el cliente.
+        </p>
+    </div>
+</div>
+<div class="section-body">
+<form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="codigo" value="{{ producto.codigo }}">
+<div class="type-row">
+<div class="type-icon" id="typeIcon">
+    <i class="bi bi-box"></i>
+</div>
+<div>
+<label for="categoria_id" class="form-label">
+Tipo de producto
+</label>
+<select class="form-select" name="categoria_id" id="categoria_id" required>
+    <option value="">
+        Selecciona el tipo de producto
+    </option>
+    {% for categoria in categorias %}
+    <option value="{{ categoria.id }}" {% if producto.categoria_id == categoria.id %}selected{% endif %}>
+        {{ categoria.nombre }}
+    </option>
+    {% endfor %}
+</select>
+<div class="field-help">
+Define la familia de packaging a la que pertenece.
+</div>
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="nombre">
+Nombre del producto
+</label>
+<input
+    type="text"
+    class="form-control"
+    id="nombre"
+    name="nombre"
+    value="{{ producto.nombre }}"
+    required
+>
+<div class="field-help">
+Este es el nombre que verá el cliente.
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="descripcion">
+Descripción
+</label>
+<textarea
+    class="form-control"
+    id="descripcion"
+    name="descripcion"
+    rows="4"
+    placeholder="Describe el producto, materiales y principales usos."
+>{{ producto.descripcion or '' }}</textarea>
+</div>
+<div class="options-grid">
+<label class="option-card" for="personalizable">
+    <div class="form-check">
+        <input
+            class="form-check-input"
+            type="checkbox"
+            name="personalizable"
+            id="personalizable"
+            {% if producto.personalizable %}checked{% endif %}
+        >
+        <span class="option-title">
+            Personalizable
+        </span>
+    </div>
+    <div class="option-text">
+        Permite ofrecer esta presentación con el logo del cliente.
+    </div>
+</label>
+<label class="option-card" for="destacado">
+    <div class="form-check">
+        <input
+            class="form-check-input"
+            type="checkbox"
+            name="destacado"
+            id="destacado"
+            {% if producto.destacado %}checked{% endif %}
+        >
+        <span class="option-title">
+            Destacado
+        </span>
+    </div>
+    <div class="option-text">
+        Le da mayor prioridad visual dentro de la tienda.
+    </div>
+</label>
+<label class="option-card" for="activo">
+    <div class="form-check">
+        <input
+            class="form-check-input"
+            type="checkbox"
+            name="activo"
+            id="activo"
+            {% if producto.activo %}checked{% endif %}
+        >
+        <span class="option-title">
+            Disponible
+        </span>
+    </div>
+    <div class="option-text">
+        Desactívalo para ocultarlo de la tienda.
+    </div>
+</label>
+</div>
+<div class="advanced-toggle">
+<button
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#collapseImagen"
+>
+    <span>
+        <i class="bi bi-image me-2"></i>
+        Imagen del producto
+    </span>
+    <i class="bi bi-plus-lg"></i>
+</button>
+<div class="collapse" id="collapseImagen">
+<div class="advanced-content">
+<label class="form-label" for="imagen_producto">
+    Imagen del producto
+</label>
+{% if producto.imagen_url %}
+<div class="mb-3">
+    <img
+        src="{{ url_for('static', filename=producto.imagen_url) }}"
+        alt="{{ producto.nombre }}"
+        id="imagenActualProducto"
+        class="product-image-preview"
+    >
+    <div class="field-help">
+        Imagen actual del producto.
+    </div>
+</div>
+{% else %}
+<div class="mb-3">
+    <div class="field-help">
+        Este producto todavía no tiene una imagen cargada.
+    </div>
+</div>
+{% endif %}
+<input
+    type="file"
+    class="form-control"
+    id="imagen_producto"
+    name="imagen_producto"
+    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+>
+<div class="field-help">
+    Selecciona una nueva imagen solo si deseas reemplazar la actual.
+    Formatos permitidos: PNG, JPG, JPEG o WEBP.
+    Máximo 5 MB.
+</div>
+{% if producto.imagen_url %}
+<div class="form-check mt-3">
+    <input
+        class="form-check-input"
+        type="checkbox"
+        name="eliminar_imagen"
+        id="eliminar_imagen"
+    >
+    <label
+        class="form-check-label small"
+        for="eliminar_imagen"
+    >
+        Eliminar imagen actual
+    </label>
+    <div class="field-help">
+        Marca esta opción si deseas dejar el producto sin imagen.
+        Si seleccionas una imagen nueva, la nueva imagen tendrá prioridad.
+    </div>
+</div>
+{% endif %}
+<div
+    class="mt-3"
+    id="contenedorVistaPrevia"
+    style="display:none"
+>
+    <div class="form-label">
+        Vista previa de la nueva imagen
+    </div>
+    <img
+        id="vistaPreviaProducto"
+        class="product-image-preview"
+        alt="Vista previa de la nueva imagen"
+    >
+</div>
+</div>
+</div>
+</div>
+<button
+    type="submit"
+    class="btn btn-kraft mt-4 px-4"
+>
+Guardar cambios
+</button>
+</form>
+</div>
+</section>
+<section class="admin-section">
+<div class="section-header">
+<div class="section-number">
+2
+</div>
+<div>
+    <h3 class="section-title">
+        Agregar presentación
+    </h3>
+    <p class="section-description">
+        Crea una variante con sus medidas, stock, cantidades y precios.
+    </p>
+</div>
+</div>
+<div class="section-body">
+<form
+    method="POST"
+    action="{{ url_for('admin.nueva_variante', producto_id=producto.id) }}"
+    id="formPresentacion"
+    enctype="multipart/form-data"
+>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="sku" id="sku">
+<div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-3">
+<div>
+    <div class="subsection-title">
+        Datos de la presentación
+    </div>
+    <div class="subsection-description" id="tipoAyuda">
+        Completa los datos necesarios.
+    </div>
+</div>
+<span class="badge text-bg-light border align-self-start" id="tipoBadge">
+Producto
+</span>
+</div>
+<div class="presentation-intro">
+Una presentación es una versión concreta del producto. Puede variar en tamaño, color, material, stock y precio.
+</div>
+<div class="subsection mt-0 pt-0 border-0">
+<div class="subsection-title">
+Imagen de la presentación
+</div>
+<div class="subsection-description">
+Puedes cargar una imagen específica para esta variante. Si no cargas una, se utilizará la imagen principal del producto.
+</div>
+<div class="row g-3 align-items-start">
+<div class="col-lg-7">
+<label class="form-label" for="imagen_variante">
+Imagen de la variante
+</label>
+<input
+    type="file"
+    class="form-control variant-image-input"
+    id="imagen_variante"
+    name="imagen_variante"
+    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+    data-preview-target="vistaPreviaVarianteNueva"
+    data-container-target="contenedorVistaPreviaVarianteNueva"
+>
+<div class="field-help">
+Formatos permitidos: PNG, JPG, JPEG o WEBP. Máximo 5 MB.
+</div>
+</div>
+<div class="col-lg-5">
+<div
+    id="contenedorVistaPreviaVarianteNueva"
+    style="display:none"
+>
+<div class="form-label">
+Vista previa
+</div>
+<img
+    id="vistaPreviaVarianteNueva"
+    class="product-image-preview"
+    alt="Vista previa de la variante"
+>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="color">
+Color / acabado
+</label>
+<input
+    type="text"
+    class="form-control"
+    name="color"
+    id="color"
+    placeholder="Ej: Kraft, negro, blanco, transparente"
+>
+<div class="field-help">
+Puedes escribir cualquier color o acabado.
+</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="stock">
+Stock disponible
+</label>
+<input
+    type="number"
+    min="0"
+    class="form-control"
+    id="stock"
+    name="stock"
+    value="0"
+    required
+>
+</div>
+<div class="col-6 col-lg-4">
+<label
+    class="form-label"
+    id="labelAncho"
+    for="ancho_cm"
+>
+Ancho
+</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0.1"
+    class="form-control"
+    id="ancho_cm"
+    name="ancho_cm"
+    required
+>
+<span class="input-group-text">
+cm
+</span>
+</div>
+</div>
+<div class="col-6 col-lg-4">
+<label
+    class="form-label"
+    id="labelAlto"
+    for="alto_cm"
+>
+Alto
+</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0.1"
+    class="form-control"
+    id="alto_cm"
+    name="alto_cm"
+    required
+>
+<span class="input-group-text">
+cm
+</span>
+</div>
+</div>
+<div class="col-12 col-lg-4">
+<label
+    class="form-label"
+    id="labelFuelle"
+    for="fuelle_cm"
+>
+Profundidad / tercera medida
+</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0"
+    class="form-control"
+    id="fuelle_cm"
+    name="fuelle_cm"
+>
+<span class="input-group-text">
+cm
+</span>
+</div>
+<div class="field-help" id="ayudaFuelle">
+Opcional cuando el producto solo requiere dos medidas.
+</div>
+</div>
+</div>
+<div class="subsection" id="camposBolsa">
+<div class="subsection-title">
+Características adicionales
+</div>
+<div class="subsection-description">
+Estos campos aparecen para tipos de producto donde corresponden.
+</div>
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="tipo_asa">
+Tipo de asa
+</label>
+<select class="form-select" name="tipo_asa" id="tipo_asa">
+    <option value="">No aplica</option>
+    <option value="Asa retorcida">Asa retorcida</option>
+    <option value="Asa plana">Asa plana</option>
+    <option value="Sin asa">Sin asa</option>
+    <option value="Asa troquelada">Asa troquelada</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="gramaje">
+Gramaje
+</label>
+<div class="input-group">
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="gramaje"
+    name="gramaje"
+>
+<span class="input-group-text">
+g
+</span>
+</div>
+<div class="field-help">
+Opcional.
+</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">
+Cantidades de venta
+</div>
+<div class="subsection-description">
+Define los límites comerciales de esta presentación.
+</div>
+<div class="row g-3">
+<div class="col-md-4">
+<label class="form-label" for="cantidad_minima_sin_logo">
+Mínimo estándar
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="cantidad_minima_sin_logo"
+    name="cantidad_minima_sin_logo"
+    value="10"
+    required
+>
+</div>
+<div class="col-md-4" id="campoMinimoLogo">
+<label class="form-label" for="cantidad_minima_con_logo">
+Mínimo personalizado
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="cantidad_minima_con_logo"
+    name="cantidad_minima_con_logo"
+    value="100"
+>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="cantidad_maxima">
+Máximo por pedido
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="cantidad_maxima"
+    name="cantidad_maxima"
+    value="1000"
+    required
+>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">
+Precios por cantidad
+</div>
+<div class="subsection-description">
+Define el precio unitario según el volumen comprado.
+</div>
+<div class="rules">
+<span class="rule" id="reglaNormal">
+Mínimo estándar: 10
+</span>
+<span class="rule" id="reglaPersonal">
+Mínimo personalizado: 100
+</span>
+<span class="rule" id="reglaMaximo">
+Máximo: 1.000
+</span>
+</div>
+<div class="price-grid">
+<div class="price-column">
+<div class="price-column-title">
+Precio estándar
+</div>
+<div class="price-column-description">
+Precio unitario sin personalización.
+</div>
+{% for i in range(1, 4) %}
+<div class="price-row">
+<div class="price-range-label">
+Rango {{ i }}
+</div>
+<div>
+<label class="form-label">
+Desde
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control rango-normal"
+    name="normal_desde_{{ i }}"
+>
+</div>
+<div>
+<label class="form-label">
+Hasta
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control rango-normal"
+    name="normal_hasta_{{ i }}"
+>
+</div>
+<div>
+<label class="form-label">
+$ unidad
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    name="normal_precio_{{ i }}"
+>
+</div>
+</div>
+{% endfor %}
+</div>
+<div class="price-column" id="preciosPersonalizados">
+<div class="price-column-title">
+Precio personalizado
+</div>
+<div class="price-column-description">
+Precio unitario cuando incluye personalización.
+</div>
+{% for i in range(1, 4) %}
+<div class="price-row">
+<div class="price-range-label">
+Rango {{ i }}
+</div>
+<div>
+<label class="form-label">
+Desde
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control rango-personal"
+    name="personal_desde_{{ i }}"
+>
+</div>
+<div>
+<label class="form-label">
+Hasta
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control rango-personal"
+    name="personal_hasta_{{ i }}"
+>
+</div>
+<div>
+<label class="form-label">
+$ unidad
+</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    name="personal_precio_{{ i }}"
+>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+<button
+    type="submit"
+    class="btn btn-kraft mt-4"
+>
+Guardar presentación
+</button>
+</form>
+</div>
+</section>
+<div class="variants-header">
+<div class="section-number">
+3
+</div>
+<div>
+    <h3 class="section-title">
+        Presentaciones registradas
+    </h3>
+    <p class="section-description">
+        Revisa stock, medidas y precios actuales.
+    </p>
+</div>
+</div>
+{% if producto.variantes %}
+{% for variante in producto.variantes %}
+<article class="variant">
+<div class="variant-header">
+<div>
+<div class="variant-name">
+{{ variante.color }}
+· {{ variante.ancho_cm }} × {{ variante.alto_cm }}
+{% if variante.fuelle_cm %}
+× {{ variante.fuelle_cm }}
+{% endif %}
+cm
+</div>
+<div class="variant-meta">
+SKU {{ variante.sku }}
+{% if variante.tipo_asa %}
+· {{ variante.tipo_asa }}
+{% endif %}
+{% if variante.gramaje %}
+· {{ variante.gramaje }} g
+{% endif %}
+· min. {{ variante.cantidad_minima_sin_logo }}
+{% if producto.personalizable %}
+· personal. {{ variante.cantidad_minima_con_logo }}
+{% endif %}
+· máx. {{ variante.cantidad_maxima }}
+</div>
+</div>
+<div class="variant-actions">
+<div class="variant-badges">
+<span class="badge text-bg-light border">
+Stock: {{ variante.stock }}
+</span>
+{% if variante.activa %}
+<span class="badge bg-success">
+Activa
+</span>
+{% else %}
+<span class="badge bg-secondary">
+Inactiva
+</span>
+{% endif %}
+</div>
+<button
+    type="button"
+    class="btn btn-outline-secondary btn-sm"
+    data-bs-toggle="collapse"
+    data-bs-target="#editarVariante{{ variante.id }}"
+    aria-expanded="false"
+    aria-controls="editarVariante{{ variante.id }}"
+>
+<i class="bi bi-pencil-square me-1"></i>
+Editar presentación
+</button>
+</div>
+</div>
+<div class="collapse variant-edit-panel" id="editarVariante{{ variante.id }}">
+<form
+    method="POST"
+    action="{{ url_for('admin.editar_variante', variante_id=variante.id) }}"
+    class="variant-edit-form"
+    enctype="multipart/form-data"
+>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="variant-edit-title">
+Editar datos de la presentación
+</div>
+<div class="variant-edit-description">
+Modifica medidas, stock, imagen y límites de venta. Los rangos de precio se administran por separado más abajo.
+</div>
+<div class="variant-image-section">
+<div class="row g-3 align-items-start">
+<div class="col-lg-5">
+<div class="form-label">
+Imagen actual
+</div>
+{% if variante.imagen_url %}
+<img
+    src="{{ url_for('static', filename=variante.imagen_url) }}"
+    alt="{{ producto.nombre }} - {{ variante.color }}"
+    class="product-image-preview"
+>
+<div class="field-help">
+Esta imagen pertenece específicamente a esta presentación.
+</div>
+{% elif producto.imagen_url %}
+<img
+    src="{{ url_for('static', filename=producto.imagen_url) }}"
+    alt="{{ producto.nombre }}"
+    class="product-image-preview"
+>
+<div class="field-help">
+Esta presentación todavía no tiene imagen propia. Actualmente utiliza la imagen principal del producto.
+</div>
+{% else %}
+<div class="field-help">
+Esta presentación no tiene imagen propia y el producto tampoco tiene una imagen principal.
+</div>
+{% endif %}
+</div>
+<div class="col-lg-7">
+<label class="form-label" for="imagen_variante_editar_{{ variante.id }}">
+Cambiar imagen de la presentación
+</label>
+<input
+    type="file"
+    class="form-control variant-image-input"
+    id="imagen_variante_editar_{{ variante.id }}"
+    name="imagen_variante"
+    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+    data-preview-target="vistaPreviaVarianteEditar{{ variante.id }}"
+    data-container-target="contenedorVistaPreviaVarianteEditar{{ variante.id }}"
+>
+<div class="field-help">
+Selecciona una imagen solo si deseas asignar o reemplazar la imagen propia de esta variante. Máximo 5 MB.
+</div>
+{% if variante.imagen_url %}
+<div class="form-check mt-3">
+<input
+    class="form-check-input"
+    type="checkbox"
+    name="eliminar_imagen_variante"
+    id="eliminar_imagen_variante_{{ variante.id }}"
+>
+<label
+    class="form-check-label small"
+    for="eliminar_imagen_variante_{{ variante.id }}"
+>
+Eliminar imagen propia de esta presentación
+</label>
+<div class="field-help">
+Al eliminarla, esta variante volverá a utilizar la imagen principal del producto.
+</div>
+</div>
+{% endif %}
+<div
+    class="mt-3"
+    id="contenedorVistaPreviaVarianteEditar{{ variante.id }}"
+    style="display:none"
+>
+<div class="form-label">
+Vista previa de la nueva imagen
+</div>
+<img
+    id="vistaPreviaVarianteEditar{{ variante.id }}"
+    class="product-image-preview"
+    alt="Vista previa de la nueva imagen de la variante"
+>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="sku_editar_{{ variante.id }}">SKU</label>
+<input
+    type="text"
+    class="form-control"
+    id="sku_editar_{{ variante.id }}"
+    name="sku"
+    value="{{ variante.sku }}"
+    required
+>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="color_editar_{{ variante.id }}">Color / acabado</label>
+<input
+    type="text"
+    class="form-control"
+    id="color_editar_{{ variante.id }}"
+    name="color"
+    value="{{ variante.color }}"
+>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="stock_editar_{{ variante.id }}">Stock disponible</label>
+<input
+    type="number"
+    min="0"
+    class="form-control"
+    id="stock_editar_{{ variante.id }}"
+    name="stock"
+    value="{{ variante.stock }}"
+    required
+>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="tipo_asa_editar_{{ variante.id }}">Tipo de asa</label>
+<select
+    class="form-select"
+    id="tipo_asa_editar_{{ variante.id }}"
+    name="tipo_asa"
+>
+<option value="" {% if not variante.tipo_asa %}selected{% endif %}>No aplica</option>
+<option value="Asa retorcida" {% if variante.tipo_asa == 'Asa retorcida' %}selected{% endif %}>Asa retorcida</option>
+<option value="Asa plana" {% if variante.tipo_asa == 'Asa plana' %}selected{% endif %}>Asa plana</option>
+<option value="Sin asa" {% if variante.tipo_asa == 'Sin asa' %}selected{% endif %}>Sin asa</option>
+<option value="Asa troquelada" {% if variante.tipo_asa == 'Asa troquelada' %}selected{% endif %}>Asa troquelada</option>
+</select>
+</div>
+<div class="col-6 col-lg-4">
+<label class="form-label" for="ancho_editar_{{ variante.id }}">Ancho</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0.1"
+    class="form-control"
+    id="ancho_editar_{{ variante.id }}"
+    name="ancho_cm"
+    value="{{ variante.ancho_cm }}"
+    required
+>
+<span class="input-group-text">cm</span>
+</div>
+</div>
+<div class="col-6 col-lg-4">
+<label class="form-label" for="alto_editar_{{ variante.id }}">Alto</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0.1"
+    class="form-control"
+    id="alto_editar_{{ variante.id }}"
+    name="alto_cm"
+    value="{{ variante.alto_cm }}"
+    required
+>
+<span class="input-group-text">cm</span>
+</div>
+</div>
+<div class="col-12 col-lg-4">
+<label class="form-label" for="fuelle_editar_{{ variante.id }}">Fuelle / profundidad</label>
+<div class="input-group">
+<input
+    type="number"
+    step="0.1"
+    min="0"
+    class="form-control"
+    id="fuelle_editar_{{ variante.id }}"
+    name="fuelle_cm"
+    value="{{ variante.fuelle_cm or '' }}"
+>
+<span class="input-group-text">cm</span>
+</div>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="gramaje_editar_{{ variante.id }}">Gramaje</label>
+<div class="input-group">
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="gramaje_editar_{{ variante.id }}"
+    name="gramaje"
+    value="{{ variante.gramaje or '' }}"
+>
+<span class="input-group-text">g</span>
+</div>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="minimo_estandar_editar_{{ variante.id }}">Mínimo estándar</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="minimo_estandar_editar_{{ variante.id }}"
+    name="cantidad_minima_sin_logo"
+    value="{{ variante.cantidad_minima_sin_logo }}"
+    required
+>
+</div>
+{% if producto.personalizable %}
+<div class="col-md-4">
+<label class="form-label" for="minimo_personal_editar_{{ variante.id }}">Mínimo personalizado</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="minimo_personal_editar_{{ variante.id }}"
+    name="cantidad_minima_con_logo"
+    value="{{ variante.cantidad_minima_con_logo }}"
+    required
+>
+</div>
+{% else %}
+<input
+    type="hidden"
+    name="cantidad_minima_con_logo"
+    value="{{ variante.cantidad_minima_sin_logo }}"
+>
+{% endif %}
+<div class="col-md-4">
+<label class="form-label" for="maximo_editar_{{ variante.id }}">Máximo por pedido</label>
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    id="maximo_editar_{{ variante.id }}"
+    name="cantidad_maxima"
+    value="{{ variante.cantidad_maxima }}"
+    required
+>
+</div>
+</div>
+<div class="variant-edit-actions">
+<button type="submit" class="btn btn-kraft btn-sm">
+<i class="bi bi-check-lg me-1"></i>
+Guardar cambios
+</button>
+<button
+    type="button"
+    class="btn btn-outline-secondary btn-sm"
+    data-bs-toggle="collapse"
+    data-bs-target="#editarVariante{{ variante.id }}"
+>
+Cancelar
+</button>
+</div>
+</form>
+</div>
+<div class="variant-body">
+{% set tramos_activos = variante.tramos_precios|selectattr('activo')|list %}
+{% if tramos_activos %}
+<div class="table-responsive">
+<table class="table table-hover variant-prices mb-0">
+<thead>
+<tr>
+    <th>Modalidad</th>
+    <th>Cantidad</th>
+    <th>Precio unitario</th>
+    <th>Acción</th>
+</tr>
+</thead>
+<tbody>
+{% for tramo in tramos_activos %}
+<tr>
+<td>
+{% if tramo.personalizado %}
+<span class="badge bg-warning text-dark">
+Personalizado
+</span>
+{% else %}
+<span class="badge text-bg-light border">
+Estándar
+</span>
+{% endif %}
+</td>
+<td>
+{{ tramo.cantidad_desde }} – {{ tramo.cantidad_hasta }}
+</td>
+<td class="fw-bold">
+${{ tramo.precio_unitario|clp }}
+</td>
+<td>
+<form
+    method="POST"
+    action="{{ url_for('admin.eliminar_tramo_precio', tramo_id=tramo.id) }}"
+    onsubmit="return confirm('¿Eliminar este precio?');"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<button
+    type="submit"
+    class="btn btn-sm btn-outline-danger"
+>
+Eliminar
+</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-warning mb-0">
+Esta presentación no tiene precios activos configurados.
+</div>
+{% endif %}
+<div class="price-add">
+<div class="price-add-title">
+Agregar otro rango de precio
+</div>
+<div class="field-help mb-3">
+Úsalo cuando necesites ampliar la escala de precios.
+</div>
+<form
+    method="POST"
+    action="{{ url_for('admin.nuevo_tramo_precio', variante_id=variante.id) }}"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<div class="row g-2">
+<div class="col-md-3">
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    name="cantidad_desde"
+    placeholder="Desde"
+    required
+>
+</div>
+<div class="col-md-3">
+<input
+    type="number"
+    min="1"
+    max="{{ variante.cantidad_maxima }}"
+    class="form-control"
+    name="cantidad_hasta"
+    placeholder="Hasta"
+    required
+>
+</div>
+<div class="col-md-3">
+<input
+    type="number"
+    min="1"
+    class="form-control"
+    name="precio_unitario"
+    placeholder="$ por unidad"
+    required
+>
+</div>
+<div class="col-md-3">
+<button
+    type="submit"
+    class="btn btn-kraft w-100"
+>
+Agregar
+</button>
+</div>
+</div>
+{% if producto.personalizable %}
+<div class="form-check mt-3">
+<input
+    class="form-check-input"
+    type="checkbox"
+    name="personalizado"
+    id="personalizado_{{ variante.id }}"
+>
+<label
+    class="form-check-label small"
+    for="personalizado_{{ variante.id }}"
+>
+Este precio corresponde a unidades personalizadas
+</label>
+</div>
+{% endif %}
+</form>
+</div>
+{% if variante.activa %}
+<form
+    method="POST"
+    class="mt-3"
+    action="{{ url_for('admin.eliminar_variante', variante_id=variante.id) }}"
+    onsubmit="return confirm('¿Desactivar esta presentación?');"
+>
+<input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token() }}"
+>
+<button
+    type="submit"
+    class="btn btn-outline-danger btn-sm"
+>
+Desactivar presentación
+</button>
+</form>
+{% endif %}
+</div>
+</article>
+{% endfor %}
+{% else %}
+<div class="empty-box">
+<i class="bi bi-box-seam fs-3"></i>
+<h3 class="h6 fw-bold mt-3">
+No hay presentaciones todavía
+</h3>
+<p class="mb-0">
+Utiliza el formulario de arriba para crear la primera presentación.
+</p>
+</div>
+{% endif %}
+<div class="final-actions">
+<a href="{{ url_for('admin.panel_admin') }}" class="btn btn-kraft">
+    <i class="bi bi-arrow-left me-2"></i>
+    Volver al panel
+</a>
+<a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+    Ver tienda
+</a>
+</div>
+</main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const menuButton=document.getElementById("menuButton");
+const sidebar=document.getElementById("sidebar");
+const tipoSelect=document.getElementById("categoria_id");
+const typeIcon=document.getElementById("typeIcon");
+const tipoBadge=document.getElementById("tipoBadge");
+const tipoAyuda=document.getElementById("tipoAyuda");
+const camposBolsa=document.getElementById("camposBolsa");
+const labelFuelle=document.getElementById("labelFuelle");
+const ayudaFuelle=document.getElementById("ayudaFuelle");
+const personalizable=document.getElementById("personalizable");
+const campoMinimoLogo=document.getElementById("campoMinimoLogo");
+const preciosPersonalizados=document.getElementById("preciosPersonalizados");
+const minimoNormal=document.getElementById("cantidad_minima_sin_logo");
+const minimoPersonal=document.getElementById("cantidad_minima_con_logo");
+const maximo=document.getElementById("cantidad_maxima");
+const reglaNormal=document.getElementById("reglaNormal");
+const reglaPersonal=document.getElementById("reglaPersonal");
+const reglaMaximo=document.getElementById("reglaMaximo");
+const formPresentacion=document.getElementById("formPresentacion");
+const skuInput=document.getElementById("sku");
+const imagenProducto=document.getElementById("imagen_producto");
+const contenedorVistaPrevia=document.getElementById("contenedorVistaPrevia");
+const vistaPreviaProducto=document.getElementById("vistaPreviaProducto");
+
+if(menuButton&&sidebar){
+    menuButton.addEventListener("click",()=>{
+        sidebar.classList.toggle("open");
+    });
+}
+
+function obtenerTipoProducto(){
+    if(!tipoSelect||tipoSelect.selectedIndex<0)return "";
+    return tipoSelect.options[tipoSelect.selectedIndex].text.trim().toLowerCase();
+}
+
+function actualizarTipoProducto(){
+    const tipo=obtenerTipoProducto();
+    let icono="bi-box";
+    let nombreVisual="Producto";
+    let ayuda="Configura medidas, stock y precios.";
+    let mostrarCamposBolsa=false;
+    let terceraMedida="Profundidad / tercera medida";
+    let ayudaTercera="Opcional cuando no corresponda.";
+
+    if(tipo.includes("caja")){
+        icono="bi-box-seam";
+        nombreVisual="Caja";
+        ayuda="Configura las dimensiones, acabado, stock y precios de esta caja.";
+        terceraMedida="Profundidad";
+        ayudaTercera="Profundidad de la caja.";
+    }else if(tipo.includes("vino")){
+        icono="bi-bag";
+        nombreVisual="Packaging para vino";
+        ayuda="Configura las dimensiones y características del packaging para botella.";
+        mostrarCamposBolsa=true;
+        terceraMedida="Fuelle";
+        ayudaTercera="Fuelle lateral o inferior.";
+    }else if(tipo.includes("zipper")||tipo.includes("zip")){
+        icono="bi-bag";
+        nombreVisual="Zipper";
+        ayuda="Configura las dimensiones, acabado, stock y precios.";
+        terceraMedida="Fuelle / profundidad";
+        ayudaTercera="Opcional según el formato.";
+    }else if(tipo.includes("bolsa")){
+        icono="bi-bag";
+        nombreVisual="Bolsa";
+        ayuda="Configura medidas, color, asa, gramaje, stock y precios.";
+        mostrarCamposBolsa=true;
+        terceraMedida="Fuelle";
+        ayudaTercera="Fuelle lateral o inferior de la bolsa.";
+    }else if(tipo.includes("sobre")){
+        icono="bi-envelope";
+        nombreVisual="Sobre";
+        ayuda="Configura tamaño, acabado, stock y precios.";
+        terceraMedida="Profundidad";
+    }else if(tipo.includes("etiqueta")){
+        icono="bi-tag";
+        nombreVisual="Etiqueta";
+        ayuda="Configura tamaño, acabado, stock y precios.";
+        terceraMedida="Espesor / profundidad";
+    }
+
+    typeIcon.innerHTML=`<i class="bi ${icono}"></i>`;
+    tipoBadge.textContent=nombreVisual;
+    tipoAyuda.textContent=ayuda;
+    labelFuelle.textContent=terceraMedida;
+    ayudaFuelle.textContent=ayudaTercera;
+    camposBolsa.style.display=mostrarCamposBolsa?"":"none";
+
+    if(!mostrarCamposBolsa){
+        document.getElementById("tipo_asa").value="";
+        document.getElementById("gramaje").value="";
+    }
+}
+
+function actualizarPersonalizacion(){
+    const permite=personalizable.checked;
+    campoMinimoLogo.style.display=permite?"":"none";
+    preciosPersonalizados.style.display=permite?"":"none";
+    reglaPersonal.style.display=permite?"":"none";
+    minimoPersonal.required=permite;
+
+    if(!permite){
+        preciosPersonalizados.querySelectorAll("input").forEach(input=>{
+            input.value="";
+        });
+    }
+}
+
+function actualizarReglas(){
+    const minNormal=parseInt(minimoNormal.value||10);
+    const minPersonal=parseInt(minimoPersonal.value||100);
+    const max=parseInt(maximo.value||1000);
+
+    reglaNormal.textContent=`Mínimo estándar: ${minNormal}`;
+    reglaPersonal.textContent=`Mínimo personalizado: ${minPersonal}`;
+    reglaMaximo.textContent=`Máximo: ${max.toLocaleString("es-CL")}`;
+
+    document.querySelectorAll(".rango-normal").forEach(input=>{
+        input.min=minNormal;
+        input.max=max;
+    });
+
+    document.querySelectorAll(".rango-personal").forEach(input=>{
+        input.min=minPersonal;
+        input.max=max;
+    });
+}
+
+function generarSku(){
+    const codigoProducto="{{ producto.codigo }}"
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g,"");
+
+    const marcaTiempo=Date.now()
+        .toString(36)
+        .toUpperCase();
+
+    const aleatorio=Math.random()
+        .toString(36)
+        .substring(2,5)
+        .toUpperCase();
+
+    return `${codigoProducto}-${marcaTiempo}-${aleatorio}`;
+}
+
+function configurarVistaPreviaImagen(input,contenedor,imagen){
+    if(!input||!contenedor||!imagen)return;
+
+    input.addEventListener("change",()=>{
+        const archivo=input.files&&input.files[0];
+
+        if(!archivo){
+            contenedor.style.display="none";
+            imagen.removeAttribute("src");
+            return;
+        }
+
+        const formatosPermitidos=["image/png","image/jpeg","image/webp"];
+
+        if(!formatosPermitidos.includes(archivo.type)){
+            input.value="";
+            contenedor.style.display="none";
+            imagen.removeAttribute("src");
+            alert("Selecciona una imagen PNG, JPG, JPEG o WEBP.");
+            return;
+        }
+
+        if(archivo.size>5*1024*1024){
+            input.value="";
+            contenedor.style.display="none";
+            imagen.removeAttribute("src");
+            alert("La imagen no puede superar los 5 MB.");
+            return;
+        }
+
+        const lector=new FileReader();
+
+        lector.onload=evento=>{
+            imagen.src=evento.target.result;
+            contenedor.style.display="";
+        };
+
+        lector.readAsDataURL(archivo);
+    });
+}
+
+if(imagenProducto&&contenedorVistaPrevia&&vistaPreviaProducto){
+    imagenProducto.addEventListener("change",()=>{
+        const archivo=imagenProducto.files&&imagenProducto.files[0];
+
+        if(!archivo){
+            contenedorVistaPrevia.style.display="none";
+            vistaPreviaProducto.removeAttribute("src");
+            return;
+        }
+
+        const formatosPermitidos=[
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+        ];
+
+        if(!formatosPermitidos.includes(archivo.type)){
+            imagenProducto.value="";
+            contenedorVistaPrevia.style.display="none";
+            vistaPreviaProducto.removeAttribute("src");
+            alert("Selecciona una imagen PNG, JPG, JPEG o WEBP.");
+            return;
+        }
+
+        if(archivo.size>5*1024*1024){
+            imagenProducto.value="";
+            contenedorVistaPrevia.style.display="none";
+            vistaPreviaProducto.removeAttribute("src");
+            alert("La imagen no puede superar los 5 MB.");
+            return;
+        }
+
+        const lector=new FileReader();
+
+        lector.onload=evento=>{
+            vistaPreviaProducto.src=evento.target.result;
+            contenedorVistaPrevia.style.display="";
+        };
+
+        lector.readAsDataURL(archivo);
+    });
+}
+
+document.querySelectorAll(".variant-image-input").forEach(input=>{
+    const previewId=input.dataset.previewTarget;
+    const containerId=input.dataset.containerTarget;
+    const preview=document.getElementById(previewId);
+    const container=document.getElementById(containerId);
+
+    configurarVistaPreviaImagen(input,container,preview);
+});
+
+tipoSelect.addEventListener("change",actualizarTipoProducto);
+personalizable.addEventListener("change",actualizarPersonalizacion);
+minimoNormal.addEventListener("input",actualizarReglas);
+minimoPersonal.addEventListener("input",actualizarReglas);
+maximo.addEventListener("input",actualizarReglas);
+
+formPresentacion.addEventListener("submit",()=>{
+    if(!skuInput.value){
+        skuInput.value=generarSku();
+    }
+});
+
+actualizarTipoProducto();
+actualizarPersonalizacion();
+actualizarReglas();
+</script>
+</body>
+</html>
